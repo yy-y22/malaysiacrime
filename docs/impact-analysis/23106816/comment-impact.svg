@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="820" viewBox="0 0 1800 820" role="img" aria-labelledby="title description">
+  <title id="title">Comment submission impact ripple graph</title>
+  <desc id="description">A left-to-right dependency graph from the report comment form through the Django comments handler and saved comment to report displays, the recently-commented helper, page, and GeoRSS feed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+    </marker>
+    <style>
+      .title { font: 700 27px sans-serif; fill: #17212b; }
+      .subtitle { font: 15px sans-serif; fill: #455a64; }
+      .level { font: 700 16px sans-serif; fill: #455a64; }
+      .node-title { font: 700 16px sans-serif; fill: #17212b; }
+      .node-text { font: 14px sans-serif; fill: #263238; }
+      .edge { fill: none; stroke: #455a64; stroke-width: 2.5; marker-end: url(#arrow); }
+      .node { stroke-width: 2; rx: 12; }
+      .sis { fill: #e3f2fd; stroke: #1e88e5; }
+      .l1 { fill: #ede7f6; stroke: #5e35b1; }
+      .l2 { fill: #fff8e1; stroke: #f9a825; }
+      .l3 { fill: #e8f5e9; stroke: #43a047; }
+      .l4 { fill: #e0f2f1; stroke: #00897b; }
+      .l5 { fill: #eceff1; stroke: #546e7a; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="820" fill="#ffffff"/>
+  <text class="title" x="35" y="42">Comment Submission Impact Graph</text>
+  <text class="subtitle" x="35" y="68">Ripple levels show dependencies from the Starting Impact Set (SIS); downstream components are expected to be retested.</text>
+
+  <text class="level" x="42" y="112">SIS</text>
+  <text class="level" x="323" y="112">Level 1</text>
+  <text class="level" x="608" y="112">Level 2</text>
+  <text class="level" x="893" y="112">Level 3</text>
+  <text class="level" x="1198" y="112">Level 4</text>
+  <text class="level" x="1513" y="112">Level 5</text>
+
+  <path class="edge" d="M260 400 L315 400"/>
+  <path class="edge" d="M545 400 L600 400"/>
+  <path class="edge" d="M830 400 L855 400 L855 175 L885 175"/>
+  <path class="edge" d="M830 400 L885 400"/>
+  <path class="edge" d="M830 400 L855 400 L855 625 L885 625"/>
+  <path class="edge" d="M1135 625 L1165 625 L1165 535 L1190 535"/>
+  <path class="edge" d="M1135 625 L1190 685"/>
+  <path class="edge" d="M1445 535 L1505 535"/>
+  <path class="edge" d="M1445 685 L1505 685"/>
+
+  <rect class="node sis" x="30" y="330" width="230" height="140"/>
+  <text x="50" y="367">
+    <tspan class="node-title" x="50" dy="0">Report page</tspan>
+    <tspan class="node-text" x="50" dy="25">comment form</tspan>
+    <tspan class="node-text" x="50" dy="21">+ submission test</tspan>
+    <tspan class="node-text" x="50" dy="25">Expected modification</tspan>
+  </text>
+
+  <rect class="node l1" x="315" y="330" width="230" height="140"/>
+  <text x="335" y="367">
+    <tspan class="node-title" x="335" dy="0">Django comments</tspan>
+    <tspan class="node-text" x="335" dy="25">POST handler</tspan>
+    <tspan class="node-text" x="335" dy="21">/comments/</tspan>
+    <tspan class="node-text" x="335" dy="25">Existing route</tspan>
+  </text>
+
+  <rect class="node l2" x="600" y="330" width="230" height="140"/>
+  <text x="620" y="367">
+    <tspan class="node-title" x="620" dy="0">Saved Comment</tspan>
+    <tspan class="node-text" x="620" dy="25">record associated</tspan>
+    <tspan class="node-text" x="620" dy="21">with the Crime</tspan>
+    <tspan class="node-text" x="620" dy="25">Data dependency</tspan>
+  </text>
+
+  <rect class="node l3" x="885" y="115" width="250" height="120"/>
+  <text x="905" y="151">
+    <tspan class="node-title" x="905" dy="0">Report display</tspan>
+    <tspan class="node-text" x="905" dy="25">get_comment_list()</tspan>
+    <tspan class="node-text" x="905" dy="21">get_comment_count()</tspan>
+  </text>
+
+  <rect class="node l3" x="885" y="340" width="250" height="120"/>
+  <text x="905" y="376">
+    <tspan class="node-title" x="905" dy="0">Other page counts</tspan>
+    <tspan class="node-text" x="905" dy="25">Homepage and</tspan>
+    <tspan class="node-text" x="905" dy="21">Recently Updated</tspan>
+  </text>
+
+  <rect class="node l3" x="885" y="565" width="250" height="120"/>
+  <text x="905" y="601">
+    <tspan class="node-title" x="905" dy="0">Shared helper</tspan>
+    <tspan class="node-text" x="905" dy="25">crime.models.</tspan>
+    <tspan class="node-text" x="905" dy="21">recently_commented()</tspan>
+  </text>
+
+  <rect class="node l4" x="1190" y="475" width="255" height="120"/>
+  <text x="1210" y="511">
+    <tspan class="node-title" x="1210" dy="0">Main page view</tspan>
+    <tspan class="node-text" x="1210" dy="25">main.views.</tspan>
+    <tspan class="node-text" x="1210" dy="21">recent_commented()</tspan>
+  </text>
+
+  <rect class="node l4" x="1190" y="625" width="255" height="120"/>
+  <text x="1210" y="661">
+    <tspan class="node-title" x="1210" dy="0">Commented feed</tspan>
+    <tspan class="node-text" x="1210" dy="25">CommentedEntries.</tspan>
+    <tspan class="node-text" x="1210" dy="21">items()</tspan>
+  </text>
+
+  <rect class="node l5" x="1505" y="475" width="265" height="120"/>
+  <text x="1525" y="511">
+    <tspan class="node-title" x="1525" dy="0">Recently-commented</tspan>
+    <tspan class="node-text" x="1525" dy="25">page</tspan>
+    <tspan class="node-text" x="1525" dy="21">/recent/commented/</tspan>
+  </text>
+
+  <rect class="node l5" x="1505" y="625" width="265" height="120"/>
+  <text x="1525" y="661">
+    <tspan class="node-title" x="1525" dy="0">GeoRSS feed</tspan>
+    <tspan class="node-text" x="1525" dy="25">/feeds/commented.xml</tspan>
+  </text>
+</svg>
