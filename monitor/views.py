@@ -8,11 +8,13 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, render_to_response, redirect
 from django.template import Context, RequestContext, Template
 from django.template.loader import get_template
+from django.views.decorators.http import require_http_methods
 
 from models import Moniton
 from forms import SubscribeForm
 
 
+@require_http_methods(['GET', 'POST'])
 def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscribe.html'):
     """
     Subscribe to monitor an area.
@@ -36,14 +38,13 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
             return redirect('monitor-subscribe-done')
     elif request.method == 'GET':
         form = form_class()
-    else:
-        return HttpResponseRedirect(request.path)
 
     context = RequestContext(request, {
         'form': form,
     })
     return render_to_response(template_name, context_instance=context)
 
+@require_http_methods(['GET', 'POST'])
 def unsubscribe(request, uuid, template_name='monitor/unsubscribe.html'):
     """
     Process unsubscribe.
@@ -55,22 +56,19 @@ def unsubscribe(request, uuid, template_name='monitor/unsubscribe.html'):
         return redirect('monitor-unsubscribe-done')
     elif request.method == 'GET':
         pass
-    else:
-        return HttpResponseRedirect(request.path)
 
     context = RequestContext(request, {
         'moniton': moniton,
     })
     return render_to_response(template_name, context_instance=context)
 
+@require_http_methods(['GET'])
 def information(request, uuid, template_name='monitor/information.html'):
     """
     Show the monitoring area.
     """
     if request.method == 'GET':
         moniton = get_object_or_404(Moniton, uuid=uuid)
-    else:
-        return HttpResponseRedirect(request.path)
 
     context = RequestContext(request, {
         'moniton': moniton,

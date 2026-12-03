@@ -8,6 +8,7 @@ from django.test import TestCase
 
 from crime.models import Crime
 from models import Moniton
+from monitor.request_method_tests import MonitorRequestMethodTestCase
 
 
 class MonitonTestCase(TestCase):
