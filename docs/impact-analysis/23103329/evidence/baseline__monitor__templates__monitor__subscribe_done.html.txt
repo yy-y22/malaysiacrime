@@ -1,0 +1,9 @@
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Path: monitor/templates/monitor/subscribe_done.html
+
+   1 | <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+   2 | 
+   3 | <body>
+   4 |     Thank you for subscribing to Malaysia Crime Monitor service. You will receive an email shortly.
+   5 | </body>
+   6 | </html>

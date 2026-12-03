@@ -1,0 +1,23 @@
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Path: monitor/models.py
+
+   1 | from django.db import models
+   2 | 
+   3 | class Moniton(models.Model):
+   4 |     """
+   5 |     A monitoring unit. Consist of the monitored area and email.
+   6 |     """
+   7 |     email      = models.EmailField()
+   8 |     lat        = models.FloatField()
+   9 |     lng        = models.FloatField()
+  10 |     top        = models.FloatField()
+  11 |     right      = models.FloatField()
+  12 |     bottom     = models.FloatField()
+  13 |     left       = models.FloatField()
+  14 |     zoom       = models.IntegerField()
+  15 |     uuid       = models.CharField(max_length=32, default='', blank=True)
+  16 |     created_at = models.DateTimeField(auto_now_add=True)
+  17 |     updated_at = models.DateTimeField(auto_now=True)
+  18 | 
+  19 |     def __unicode__(self):
+  20 |         return self.email

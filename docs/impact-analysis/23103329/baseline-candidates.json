@@ -1,0 +1,70 @@
+{
+  "CIS": [
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/views.py",
+      "evidence": "AST lines 16,23-36; baseline source verified",
+      "id": "S1",
+      "level": 0,
+      "type": "SIS"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "templates/monitor/subscribe_done.html",
+      "evidence": "baseline line7 unconditional email promise",
+      "id": "S2",
+      "level": 0,
+      "type": "SIS"
+    },
+    {
+      "action": "retest only",
+      "ai_suggested": true,
+      "component": "monitor/urls.py",
+      "evidence": "wildcard import at4; callable binding at8; done template binding at9",
+      "id": "C1",
+      "level": 1,
+      "type": "call/configuration"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/tests.py",
+      "evidence": "baseline MonitonTestCase.test_post_subscribe at33-52 sends request and follows redirect",
+      "id": "C2",
+      "level": 1,
+      "type": "call/data"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/templates/monitor/subscribe_done.html",
+      "evidence": "done template string monitor/urls.py:9; app loader settings_default.py:60; tests disable TEMPLATE_DIRS at monitor/tests.py:24",
+      "id": "C3",
+      "level": 2,
+      "type": "configuration"
+    }
+  ],
+  "SIS": [
+    "monitor/views.py",
+    "templates/monitor/subscribe_done.html"
+  ],
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "documentation_obligations": [
+    "README.md",
+    "docs/ARCHITECTURE.md"
+  ],
+  "implementation_was_already_known": true,
+  "regression_only_context": [
+    "monitor/forms.py",
+    "monitor/models.py",
+    "settings_default.py",
+    "templates/base.html",
+    "monitor/templates/monitor/subscribe_email.txt",
+    "templates/monitor/subscribe.html"
+  ],
+  "ripple_convention": "Level0 = SIS; Level1 = direct behavioral/import consumer; Level2 = consumer reached through level1 route configuration. This is an impact graph, not a Python-only call graph.",
+  "status": "Reconstructed baseline-informed candidate set; NOT an independent pre-implementation prediction",
+  "unit": "repository file (Python modules, templates and test module); documentation counted separately"
+}

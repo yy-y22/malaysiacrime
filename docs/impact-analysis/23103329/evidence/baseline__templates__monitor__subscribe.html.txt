@@ -1,0 +1,76 @@
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Path: templates/monitor/subscribe.html
+
+   1 | {% extends "base.html" %}
+   2 | 
+   3 | {% block map_script %}
+   4 |     <script type="text/javascript">
+   5 |         var map = null;
+   6 | 
+   7 |         // ----- setup map
+   8 |         function initialize() {
+   9 |             map = L.map('map_create', {
+  10 |                 scrollWheelZoom: false
+  11 |             });
+  12 |             map.setView(
+  13 |                 [parseFloat(+"{{ request.POST.lat }}") || 3.0, parseFloat(+"{{ request.POST.lng }}") || 102.2],
+  14 |                 parseInt(+"{{ request.POST.zoom }}") || 9);
+  15 | 
+  16 |             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  17 |                 attribution: '&copy; OpenStreetMap contributors'
+  18 |             }).addTo(map);
+  19 | 
+  20 |             setupHandler();
+  21 |         }
+  22 | 
+  23 |         // ----- copy the visible map area into the hidden form fields
+  24 |         function updateFields() {
+  25 |             var bounds = map.getBounds();
+  26 |             document.getElementById("id_lat").value = map.getCenter().lat;
+  27 |             document.getElementById("id_lng").value = map.getCenter().lng;
+  28 |             document.getElementById("id_top").value = bounds.getNorth();
+  29 |             document.getElementById("id_right").value = bounds.getEast();
+  30 |             document.getElementById("id_bottom").value = bounds.getSouth();
+  31 |             document.getElementById("id_left").value = bounds.getWest();
+  32 |             document.getElementById("id_zoom").value = map.getZoom();
+  33 |         }
+  34 | 
+  35 |         function setupHandler() {
+  36 |             updateFields();                 // fill once when the page loads
+  37 |             map.on('moveend', updateFields); // refill after every move or zoom
+  38 |         }
+  39 |         document.addEventListener('DOMContentLoaded', initialize);
+  40 |     </script>
+  41 | {% endblock %}
+  42 | 
+  43 | {% block title %}Monitor Service{% endblock %}
+  44 | 
+  45 | {% block tab3 %}<li><a class="active"><span>Monitor</span></a></li>{% endblock %}
+  46 | 
+  47 | {% block content %}
+  48 |     <div class="title span-24 last"><h1>Subscribe to Monitor Service</h1></div>
+  49 |     <div class="subtitle span-24 last">
+  50 |         <p>The Monitor service helps you to monitor crimes in areas of your interest. If a
+  51 |             crime happened in that area, our system will send you an email notifying you about the crime.</p>
+  52 |         <p>To subscribe to the Monitor service, you only have to <strong>choose the area</strong> you would like to monitor on the map.
+  53 |             And input your <strong>email address</strong> below. You can subscribe to as many areas as you want using the same email.</p>
+  54 |         <p><em>NOTE: We will only send you a maximum of ONE email a day. No email will be sent if no crime happen in your area of interest.</em></p>
+  55 |     </div>
+  56 |     <form action="." method="post">{% csrf_token %}
+  57 |         <div class="label span-4">Area to Monitor :</div>
+  58 |         <div id="map_create" class="span-20 last"></div>
+  59 | 
+  60 |         <div class="span-24 last">{{ form.lat }} {{ form.lng }} {{ form.top }} {{ form.right }} {{ form.bottom }} {{ form.left }} {{ form.zoom }}</div>
+  61 | 
+  62 |         <div class="label span-4">Email :</div>
+  63 |         <div class="field span-20 last">
+  64 |             {% if form.email.errors %}<span class="errors">{{ form.email.errors|join:" // " }}</span><br />{% endif %}
+  65 |             {{ form.email }}&nbsp;&nbsp;&nbsp;<em>Required. Notification will be sent to this email.</em>
+  66 |         </div>
+  67 | 
+  68 |         <div class="label span-4">&nbsp;</div>
+  69 |         <div class="field span-20 last">
+  70 |             <input type="submit" value="Subscribe">&nbsp;&nbsp;&nbsp;&nbsp;<a href="{% url main-index %}">Cancel</a>
+  71 |         </div>
+  72 |     </form>
+  73 | {% endblock %}

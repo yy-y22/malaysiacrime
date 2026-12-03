@@ -1,0 +1,106 @@
+STATIC ANALYSIS: Python 2.7 ast (custom deterministic extractor)
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Python: 2.7.18
+Parsed Python files: 43; parse errors: 0
+Call syntax is NOT proof of a resolved runtime dependency.
+Wildcard imports and string/template links require manual tracing.
+
+monitor/views.py
+  L1   from_import      <module>     datetime.datetime
+  L2   from_import      <module>     uuid.uuid1
+  L4   from_import      <module>     django.contrib.sites.models.Site
+  L5   from_import      <module>     django.core.mail.send_mail
+  L6   from_import      <module>     django.core.urlresolvers.reverse
+  L7   from_import      <module>     django.http.Http404
+  L8   from_import      <module>     django.shortcuts.get_object_or_404
+  L8   from_import      <module>     django.shortcuts.redirect
+  L8   from_import      <module>     django.shortcuts.render_to_response
+  L9   from_import      <module>     django.template.Context
+  L9   from_import      <module>     django.template.RequestContext
+  L9   from_import      <module>     django.template.Template
+  L10  from_import      <module>     django.template.loader.get_template
+  L12  from_import      <module>     models.Moniton
+  L13  from_import      <module>     forms.SubscribeForm
+  L16  function         <module>     subscribe
+  L16  relevant_string  subscribe    monitor/subscribe.html
+  L17  relevant_string  subscribe    \n    Subscribe to monitor an area.\n    
+  L21  call_syntax      subscribe    form_class
+  L22  call_syntax      subscribe    form.is_valid
+  L23  call_syntax      subscribe    form.save
+  L24  call_syntax      subscribe    uuid1
+  L25  call_syntax      subscribe    moniton.save
+  L29  call_syntax      subscribe    send_mail
+  L31  call_syntax      subscribe    <dynamic>.render
+  L31  call_syntax      subscribe    Context
+  L31  call_syntax      subscribe    get_template
+  L31  relevant_string  subscribe    monitor/subscribe_email.txt
+  L33  except_syntax    subscribe    smtplib.SMTPException
+  L36  call_syntax      subscribe    redirect
+  L36  relevant_string  subscribe    monitor-subscribe-done
+  L38  call_syntax      subscribe    form_class
+  L40  call_syntax      subscribe    HttpResponseRedirect
+  L42  call_syntax      subscribe    RequestContext
+  L45  call_syntax      subscribe    render_to_response
+
+monitor/urls.py
+  L1   from_import      <module>     django.conf.urls.defaults.*
+  L2   from_import      <module>     django.views.generic.simple.direct_to_template
+  L4   from_import      <module>     views.*
+  L7   call_syntax      <module>     patterns
+  L8   call_syntax      <module>     url
+  L8   relevant_string  <module>     monitor-subscribe
+  L9   call_syntax      <module>     url
+  L9   relevant_string  <module>     monitor-subscribe-done
+  L9   relevant_string  <module>     monitor/subscribe_done.html
+  L11  call_syntax      <module>     url
+  L11  relevant_string  <module>     monitor-unsubscribe
+  L12  call_syntax      <module>     url
+  L12  relevant_string  <module>     monitor-unsubscribe-done
+  L12  relevant_string  <module>     monitor/unsubscribe_done.html
+  L14  call_syntax      <module>     url
+  L14  relevant_string  <module>     monitor-info
+
+monitor/forms.py
+  L1   from_import      <module>     django.forms
+  L3   from_import      <module>     models.Moniton
+  L6   class            <module>     SubscribeForm
+  L6   inherits         <module>     forms.ModelForm
+  L7   relevant_string  SubscribeForm \n    Form for subscribing to monitor.\n    
+  L10  call_syntax      SubscribeForm forms.FloatField
+  L10  call_syntax      SubscribeForm forms.HiddenInput
+  L11  call_syntax      SubscribeForm forms.FloatField
+  L11  call_syntax      SubscribeForm forms.HiddenInput
+  L12  call_syntax      SubscribeForm forms.FloatField
+  L12  call_syntax      SubscribeForm forms.HiddenInput
+  L13  call_syntax      SubscribeForm forms.FloatField
+  L13  call_syntax      SubscribeForm forms.HiddenInput
+  L14  call_syntax      SubscribeForm forms.FloatField
+  L14  call_syntax      SubscribeForm forms.HiddenInput
+  L15  call_syntax      SubscribeForm forms.FloatField
+  L15  call_syntax      SubscribeForm forms.HiddenInput
+  L16  call_syntax      SubscribeForm forms.HiddenInput
+  L16  call_syntax      SubscribeForm forms.IntegerField
+  L18  class            SubscribeForm Meta
+  L18  inherits         SubscribeForm object
+
+monitor/models.py
+  L1   from_import      <module>     django.db.models
+  L3   class            <module>     Moniton
+  L3   inherits         <module>     models.Model
+  L4   relevant_string  Moniton      \n    A monitoring unit. Consist of the monitored area and email.\n    
+  L7   call_syntax      Moniton      models.EmailField
+  L8   call_syntax      Moniton      models.FloatField
+  L9   call_syntax      Moniton      models.FloatField
+  L10  call_syntax      Moniton      models.FloatField
+  L11  call_syntax      Moniton      models.FloatField
+  L12  call_syntax      Moniton      models.FloatField
+  L13  call_syntax      Moniton      models.FloatField
+  L14  call_syntax      Moniton      models.IntegerField
+  L15  call_syntax      Moniton      models.CharField
+  L16  call_syntax      Moniton      models.DateTimeField
+  L17  call_syntax      Moniton      models.DateTimeField
+  L19  function         Moniton      __unicode__
+
+Missing-import check (manual review of the printed inventory):
+  monitor/views.py:33 names smtplib.SMTPException; no smtplib import above.
+  This last observation is manually verified, not a name-resolution result.

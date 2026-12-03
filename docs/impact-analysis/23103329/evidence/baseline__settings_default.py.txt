@@ -1,0 +1,104 @@
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Path: settings_default.py
+
+   1 | # Django settings for malaysiacrime project.
+   2 | import os
+   3 | PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+   4 | 
+   5 | DEBUG = True
+   6 | TEMPLATE_DEBUG = DEBUG
+   7 | 
+   8 | ADMINS = (
+   9 |     ('Kegan Gan', 'kegan@kegan.info'),
+  10 | )
+  11 | 
+  12 | MANAGERS = ADMINS
+  13 | 
+  14 | DATABASE_ENGINE = 'sqlite3'    # 'postgresql_psycopg2', 'postgresql', 'mysql', 'sqlite3' or 'oracle'.
+  15 | DATABASE_NAME = os.path.join(PROJECT_DIR, 'dev.db')             # Or path to database file if using sqlite3.
+  16 | DATABASE_USER = ''             # Not used with sqlite3.
+  17 | DATABASE_PASSWORD = ''         # Not used with sqlite3.
+  18 | DATABASE_HOST = ''             # Set to empty string for localhost. Not used with sqlite3.
+  19 | DATABASE_PORT = ''             # Set to empty string for default. Not used with sqlite3.
+  20 | 
+  21 | # Local time zone for this installation. Choices can be found here:
+  22 | # http://en.wikipedia.org/wiki/List_of_tz_zones_by_name
+  23 | # although not all choices may be available on all operating systems.
+  24 | # If running in a Windows environment this must be set to the same as your
+  25 | # system time zone.
+  26 | TIME_ZONE = 'Asia/Kuala_Lumpur'
+  27 | 
+  28 | # Language code for this installation. All choices can be found here:
+  29 | # http://www.i18nguy.com/unicode/language-identifiers.html
+  30 | LANGUAGE_CODE = 'en-us'
+  31 | 
+  32 | SITE_ID = 1
+  33 | 
+  34 | # If you set this to False, Django will make some optimizations so as not
+  35 | # to load the internationalization machinery.
+  36 | USE_I18N = False
+  37 | 
+  38 | # Absolute path to the directory that holds media.
+  39 | # Example: "/home/media/media.lawrence.com/"
+  40 | MEDIA_ROOT = os.path.join(PROJECT_DIR, 'static')
+  41 | 
+  42 | # URL that handles the media served from MEDIA_ROOT. Make sure to use a
+  43 | # trailing slash if there is a path component (optional in other cases).
+  44 | # Examples: "http://media.lawrence.com", "http://example.com/media/"
+  45 | MEDIA_URL = '/static/'
+  46 | 
+  47 | # URL prefix for admin media -- CSS, JavaScript and images. Make sure to use a
+  48 | # trailing slash.
+  49 | # Examples: "http://foo.com/media/", "/media/".
+  50 | ADMIN_MEDIA_PREFIX = '/media/'
+  51 | 
+  52 | # Provide this value through the environment; never use a shared fallback key.
+  53 | SECRET_KEY = os.environ.get('SECRET_KEY')
+  54 | if not SECRET_KEY:
+  55 |     raise RuntimeError('The SECRET_KEY environment variable must be set.')
+  56 | 
+  57 | # List of callables that know how to import templates from various sources.
+  58 | TEMPLATE_LOADERS = (
+  59 |     'django.template.loaders.filesystem.load_template_source',
+  60 |     'django.template.loaders.app_directories.load_template_source',
+  61 | #     'django.template.loaders.eggs.load_template_source',
+  62 | )
+  63 | 
+  64 | MIDDLEWARE_CLASSES = (
+  65 |     'malaysiacrime.SetRemoteAddrFromForwardedFor',
+  66 |     'django.middleware.csrf.CsrfViewMiddleware',
+  67 |     'django.middleware.common.CommonMiddleware',
+  68 |     'django.contrib.sessions.middleware.SessionMiddleware',
+  69 |     'django.contrib.auth.middleware.AuthenticationMiddleware',
+  70 | )
+  71 | 
+  72 | TEMPLATE_CONTEXT_PROCESSORS = (
+  73 |     "django.core.context_processors.auth",
+  74 |     "django.core.context_processors.csrf",
+  75 |     "django.core.context_processors.debug",
+  76 |     "django.core.context_processors.media",
+  77 |     "django.core.context_processors.request",
+  78 | )
+  79 | 
+  80 | ROOT_URLCONF = 'malaysiacrime.urls'
+  81 | 
+  82 | TEMPLATE_DIRS = (
+  83 |     os.path.join(PROJECT_DIR, 'templates')
+  84 | )
+  85 | 
+  86 | INSTALLED_APPS = (
+  87 |     'django.contrib.admin',
+  88 |     'django.contrib.auth',
+  89 |     'django.contrib.contenttypes',
+  90 |     'django.contrib.sessions',
+  91 |     'django.contrib.sites',
+  92 |     'django.contrib.humanize',
+  93 |     'django.contrib.comments',
+  94 |     'django.contrib.markup',
+  95 |     'django.contrib.sitemaps',
+  96 |     'south',
+  97 |     'crime',
+  98 |     'main',
+  99 |     'feeds',
+ 100 |     'monitor',
+ 101 | )

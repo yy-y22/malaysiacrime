@@ -1,0 +1,16 @@
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Path: monitor/templates/monitor/subscribe_email.txt
+
+   1 | Thank you for subscribing to Malaysia Crime Monitor service.
+   2 | 
+   3 | You can view your subscription information using the link below:
+   4 | http://www.malaysiacrime.com{% url monitor-info uuid %}
+   5 | 
+   6 | You can, at anytime, unsubscribe using the link below:
+   7 | http://www.malaysiacrime.com{%url monitor-unsubscribe uuid %}
+   8 | 
+   9 | cheers,
+  10 | Malaysia Crime
+  11 | 
+  12 | http://www.malaysiacrime.com
+  13 | http://blog.malaysiacrime.com

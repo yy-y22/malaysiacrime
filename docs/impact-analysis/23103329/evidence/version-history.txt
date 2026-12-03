@@ -1,0 +1,80 @@
+$ git log --format=%h %ad %s --date=short 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.py templates/monitor/subscribe_done.html monitor/templates/monitor/subscribe_done.html
+76a1568 2026-11-14 fix(security): enforce CSRF protection on POST forms
+a469b05 2009-11-01 Created actual templates for monitor app. Updated the corresponding base.html and stylesheets.
+27e3aef 2009-10-31 Handled email sending failure during monitor subscription.
+51146b7 2009-10-27 Refactored monitor service to simple subscribe/unsubscribe. Took out confirmation, etc.
+04338a9 2009-05-21 Updated all moniton skeleton templates.
+b2ebce9 2009-05-21 Refactored context data to return Moniton instance instead of just email string.
+77cadc6 2009-05-21 Fixed context data.
+21737db 2009-05-20 Refactored urls to handle uuid NOT as request parameter.
+5812aa2 2009-05-20 Added area view, urls, and skeleton template.
+74d0362 2009-05-20 Added unsubscribe_done and unsubscribe_confirm views, urls, and skeleton template.
+2801872 2009-05-20 Added subscribe_confirm views, urls, and skeleton template.
+11e5dc5 2009-05-20 Updated view 'subscribe' and 'subscribe_done' with better comments.
+897025f 2009-05-20 Added view, urls, and skeleton templates for monitor 'subscribe' and 'subscribe done'.
+3f9a896 2009-05-20 Create monitor app.
+
+$ git show --format=short --stat 27e3aef
+commit 27e3aefd6cd9be35256e9e817c71869082035fa4
+Author: Kegan Gan <kegan@kebook.local>
+
+    Handled email sending failure during monitor subscription.
+
+ monitor/views.py | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+$ git show --format=short --name-only 51146b7
+commit 51146b703b10bb252d1f2c9da02915f559ac30e9
+Author: Kegan Gan <kegan@kebook.local>
+
+    Refactored monitor service to simple subscribe/unsubscribe. Took out confirmation, etc.
+
+monitor/fixtures/monitons.json
+monitor/forms.py
+monitor/models.py
+monitor/templates/monitor/information.html
+monitor/templates/monitor/subscribe_confirm.html
+monitor/templates/monitor/subscribe_done.html
+monitor/templates/monitor/subscribe_email.txt
+monitor/templates/monitor/unsubscribe.html
+monitor/templates/monitor/unsubscribe_confirm.html
+monitor/templates/monitor/unsubscribe_done.html
+monitor/templates/monitor/unsubscribe_email.txt
+monitor/tests.py
+monitor/urls.py
+monitor/views.py
+
+$ git blame -L 20,36 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.py
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 20)     if request.method == 'POST':
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 21)         form = form_class(request.POST)
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 22)         if form.is_valid():
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 23)             moniton = form.save(commit=False)
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 24)             moniton.uuid = uuid1().hex # uuid used for unsubscribe.
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 25)             moniton.save()
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 26) 
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 27)             # Send notification email.
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 28)             try:
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 29)                 send_mail(
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 30)                     'Malaysia Crime Monitor subscription',
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 31)                     get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 32)                     'noreply@malaysiacrime.com', [moniton.email])
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 33)             except smtplib.SMTPException, e:
+27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 34)                 pass # Email sending is unreliable service anyway. So don't bother handling it.
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 35) 
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 36)             return redirect('monitor-subscribe-done')
+
+$ git log --format=%h %s --name-only 3d58b3077520bdec4b0a13905119274adba012d1 -- README.md docs/ARCHITECTURE.md
+db2af53 WP2: Reword some parts of the docs to read more clearly
+
+README.md
+docs/ARCHITECTURE.md
+8252731 WP2: Update docs for WP3, WP4, WP5 and WP7 changes
+
+README.md
+docs/ARCHITECTURE.md
+98358af WP2: Add README with Docker setup and test instructions
+
+README.md
+73b340e WP2: Add architecture overview with module diagram
+
+docs/ARCHITECTURE.md
