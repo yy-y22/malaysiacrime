@@ -1,5 +1,7 @@
 from datetime import datetime
 from uuid import uuid1
+import smtplib
+import socket
 
 from django.contrib.sites.models import Site
 from django.core.mail import send_mail
@@ -26,12 +28,15 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
 
             # Send notification email.
             try:
-                send_mail(
+                sent = send_mail(
                     'Malaysia Crime Monitor subscription',
                     get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
                     'noreply@malaysiacrime.com', [moniton.email])
-            except smtplib.SMTPException, e:
-                pass # Email sending is unreliable service anyway. So don't bother handling it.
+            except (smtplib.SMTPException, socket.error):
+                sent = 0
+
+            if not sent:
+                return redirect(reverse('monitor-subscribe-done') + '?email_failed=1')
 
             return redirect('monitor-subscribe-done')
     elif request.method == 'GET':

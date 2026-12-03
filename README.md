@@ -185,7 +185,7 @@ Run these from the project folder, after you set `SECRET_KEY` in that terminal.
 | http://127.0.0.1:8000/crime/create/ | Report a crime. Move the map until the pin in the centre is on the right place. |
 | http://127.0.0.1:8000/recent/updated/ | Recently updated reports (map is empty) |
 | http://127.0.0.1:8000/recent/commented/ | Recently commented reports (map is empty) |
-| http://127.0.0.1:8000/monitor/subscribe/ | Subscribe to an area (sending the form gives an error page, see below) |
+| http://127.0.0.1:8000/monitor/subscribe/ | Subscribe to an area; email failures show a warning and keep the subscription |
 | http://127.0.0.1:8000/feeds/latest.xml | GeoRSS feed of the newest reports |
 
 ## Known problems
@@ -193,7 +193,7 @@ Run these from the project folder, after you set `SECRET_KEY` in that terminal.
 - The map on the Commented and Recently updated pages is empty, because those two pages still use Google Maps API v2. No work package covers them yet.
 - You can't post comments. The comment form on the report page is turned off in the template.
 - http://127.0.0.1:8000/admin/ and http://127.0.0.1:8000/sitemap.xml show an error page (`TemplateDoesNotExist`).
-- Sending the subscribe form shows an error page (`NameError`). The subscription still gets saved, but the confirmation email can't be sent because the container has no email server, and `monitor/views.py` is missing the import it needs to handle that error.
+- The Docker setup has no email server. A valid subscription is still saved if the confirmation email cannot be sent; the confirmation page shows a warning and tells you not to subscribe again. SMTP errors, connection errors and a zero-message result are handled. This does not configure email delivery or schedule the daily alerts.
 - Please don't put this version on the internet. WP5 fixed the CSRF, `SECRET_KEY` and password problems, but the site still runs on Django 1.3.1, which hasn't had security updates for years.
 
 The full list, with file names and line numbers, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#things-to-know-before-you-change-code).

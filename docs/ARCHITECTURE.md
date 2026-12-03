@@ -162,7 +162,7 @@ URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
 A visitor draws a box on the map and types an email address. Once a day, a script emails them the new reports inside that box.
 
 - [`models.py`](../monitor/models.py) has the `Moniton` model (short for "monitoring unit"). It stores the email, the edges of the box (`top`, `right`, `bottom`, `left`), the map centre and zoom, and a unique `uuid` that goes into the unsubscribe and information links.
-- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to).
+- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to). Subscriptions are saved before the confirmation email is attempted. SMTP/connection failures or a zero-message result redirect to the existing confirmation page with `email_failed=1`, which displays a warning instead of asking the visitor to resubmit. The flag only selects the message; it does not change stored subscription data.
 - [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It finds the reports from the last 24 hours and emails each subscriber the ones inside their box. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
 - [`admin.py`](../monitor/admin.py) shows the subscriptions in the Django admin site.
 
@@ -203,7 +203,7 @@ These are the problems we know about so far. The "WP" column says which work pac
 | The area check compares `m.bottom <= m.right` instead of `m.bottom <= x.lat` | `monitor/management/commands/send_all.py` line 27 | WP6 |
 | The tests set `TEMPLATE_DIRS` to empty for the whole test run | `crime/tests/__init__.py` lines 7-9, `monitor/tests.py` lines 134-136 | WP6 |
 | `/admin/` and `/sitemap.xml` give error 500 in Docker (`TemplateDoesNotExist`) | Docker image: Django's own templates are installed in `/usr/local/django/` instead of `site-packages/django/` | not assigned |
-| Subscribing gives error 500 (`NameError`) when the email can't be sent, which always happens in Docker. The subscription is saved before that. `smtplib` and `HttpResponseRedirect` are used but never imported. | `monitor/views.py` line 33 (`smtplib`), lines 40, 59, 73 (`HttpResponseRedirect`) | not assigned |
+| Unsupported HTTP methods in the monitor views reference `HttpResponseRedirect` without importing it. Subscription email failures are handled separately and no longer use the broken exception handler. | `monitor/views.py`, unsupported-method branches in `subscribe`, `unsubscribe` and `information` | not assigned |
 | You can't post comments, because the comment form is inside a `{% comment %}` block | `templates/crime/show.html` lines 63-110 | not assigned |
 | The sample comments use `content_type` 11, which isn't the `Crime` type in a new database. They show up in the Commented list (which only reads `object_pk`) but not on the report pages. | `main/fixtures/comments.json` | not assigned |
 
