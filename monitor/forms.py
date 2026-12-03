@@ -31,10 +31,6 @@ class SubscribeForm(forms.ModelForm):
             if data['left'] >= data['right']:
                 raise forms.ValidationError('The west boundary must be left of the east boundary.')
 
-            if 'email' in data and Moniton.objects.filter(
-                    email=data['email'], top=data['top'], right=data['right'],
-                    bottom=data['bottom'], left=data['left']).exists():
-                raise forms.ValidationError('You are already subscribed to this area with this email address.')
         return data
 
     class Meta(object):

@@ -19,7 +19,8 @@ class SubscriptionValidationTestCase(TestCase):
         self.assertEqual(self.client.post('/monitor/subscribe/', self.inputs).status_code, 302)
         original_uuid = Moniton.objects.get().uuid
         response = self.client.post('/monitor/subscribe/', self.inputs)
-        self.assertContains(response, 'already subscribed to this area')
+        self.assertContains(response, 'already subscribed to this area', count=1)
+        self.assertNotContains(response, 'Moniton with this')
         self.assertEqual(Moniton.objects.count(), 1)
         self.assertEqual(Moniton.objects.get().uuid, original_uuid)
         self.assertEqual(len(mail.outbox), 1)
