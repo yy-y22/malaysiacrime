@@ -16,5 +16,14 @@ class Moniton(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        # Centre and zoom describe the map view, not the subscribed area.
+        unique_together = (('email', 'top', 'right', 'bottom', 'left'),)
+
+    def unique_error_message(self, model_class, unique_check):
+        if unique_check == ('email', 'top', 'right', 'bottom', 'left'):
+            return 'You are already subscribed to this area with this email address.'
+        return super(Moniton, self).unique_error_message(model_class, unique_check)
+
     def __unicode__(self):
         return self.email
