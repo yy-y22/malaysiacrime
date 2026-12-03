@@ -114,6 +114,18 @@ It should print `Installed 6 object(s) from 2 fixture(s)`. Then open http://127.
 
 The sample comments put the reports in the Commented list, but they don't show on the report pages. The comment file links them to the wrong type of object (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#things-to-know-before-you-change-code)).
 
+## Configure email links
+
+Set `APP_BASE_URL` to the public application address, for example
+`https://crime.example.edu`. Docker passes this environment variable to the app.
+The default is `http://127.0.0.1:8000` for local development. Confirmation emails
+and scheduled crime alerts use this address for information, unsubscribe and
+report links. A trailing slash is optional; an application path is supported.
+This configures links only; an email backend is still needed to deliver mail.
+
+If you keep a local `settings.py`, add the `APP_BASE_URL` setting from
+`settings_default.py`, or regenerate `settings.py` as described above.
+
 ## Run the tests
 
 Start the website first. Then open a second terminal, go to the project folder, set `SECRET_KEY` in it (step 3), and run:

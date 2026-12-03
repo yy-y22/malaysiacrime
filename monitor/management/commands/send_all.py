@@ -9,6 +9,7 @@ from django.template.loader import get_template
 
 from crime.models import Crime
 from monitor.models import Moniton
+from monitor.email_urls import email_base_url
 
 
 class Command(BaseCommand):
@@ -32,7 +33,7 @@ class Command(BaseCommand):
             if crimes:
                 try:
                     send_mail('[Malaysia Crime] Notification of Crimes',
-                        get_template('monitor/notification_email.txt').render(Context({'uuid': m.uuid, 'crimes': crimes})),
+                        get_template('monitor/notification_email.txt').render(Context({'uuid': m.uuid, 'crimes': crimes, 'base_url': email_base_url()})),
                         'noreply@malaysiacrime.com', [m.email])
                 except smtplib.SMTPException, e:
                     logging.error(e)
