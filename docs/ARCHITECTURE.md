@@ -116,6 +116,10 @@ The diagram is also saved as [`images/architecture.png`](images/architecture.png
 3. The view function in that app reads or writes the database through a model, then fills in an HTML template from [`templates/`](../templates).
 4. Every page loads Leaflet 1.9.4 in [`templates/base.html`](../templates/base.html) (lines 11-12), and each page's own template uses it to draw its map. WP3 and WP4 replaced Google Maps API v2 with Leaflet. Two templates, `main/recent_commented.html` and `main/recent_updated.html`, still call Google Maps, so their map stays empty (see [Things to know](#things-to-know-before-you-change-code)).
 
+Monitor subscription and unsubscribe pages accept GET and POST. The subscription
+information page accepts GET. Other methods return HTTP 405 with an `Allow`
+header before any subscription is read or changed.
+
 ## The four apps
 
 ### `crime`: crime reports
@@ -162,7 +166,7 @@ URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
 A visitor draws a box on the map and types an email address. Once a day, a script emails them the new reports inside that box.
 
 - [`models.py`](../monitor/models.py) has the `Moniton` model (short for "monitoring unit"). It stores the email, the edges of the box (`top`, `right`, `bottom`, `left`), the map centre and zoom, and a unique `uuid` that goes into the unsubscribe and information links.
-- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to). Subscription and unsubscribe accept GET and POST; information accepts GET. Other methods return HTTP 405 with an `Allow` header.
+- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to).
 - [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It finds the reports from the last 24 hours and emails each subscriber the ones inside their box. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
 - [`admin.py`](../monitor/admin.py) shows the subscriptions in the Django admin site.
 
