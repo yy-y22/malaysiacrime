@@ -15,15 +15,6 @@ from models import Moniton
 from forms import SubscribeForm
 
 
-@transaction.commit_on_success
-def save_subscription(form):
-    """Roll back a failed insert before checking for a concurrent duplicate."""
-    moniton = form.save(commit=False)
-    moniton.uuid = uuid1().hex
-    moniton.save()
-    return moniton
-
-
 def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscribe.html'):
     """
     Subscribe to monitor an area.
@@ -97,3 +88,12 @@ def information(request, uuid, template_name='monitor/information.html'):
         'moniton': moniton,
     })
     return render_to_response(template_name, context_instance=context)
+
+
+@transaction.commit_on_success
+def save_subscription(form):
+    """Roll back a failed insert before checking for a concurrent duplicate."""
+    moniton = form.save(commit=False)
+    moniton.uuid = uuid1().hex
+    moniton.save()
+    return moniton
