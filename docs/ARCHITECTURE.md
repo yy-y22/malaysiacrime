@@ -163,7 +163,7 @@ A visitor draws a box on the map and types an email address. Once a day, a scrip
 
 - [`models.py`](../monitor/models.py) has the `Moniton` model (short for "monitoring unit"). It stores the email, the edges of the box (`top`, `right`, `bottom`, `left`), the map centre and zoom, and a unique `uuid` that goes into the unsubscribe and information links.
 - [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to).
-- [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It finds the reports from the last 24 hours and emails each subscriber the ones inside their box. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
+- [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It accepts optional year, month, day, hour, minute and second arguments for a local cutoff (default: now). It emails reports inside each subscriber's box that are newer than cutoff minus 24 hours and at or before the cutoff. Invalid dates stop before sending. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
 - [`admin.py`](../monitor/admin.py) shows the subscriptions in the Django admin site.
 
 URLs: `/monitor/subscribe/`, `/monitor/unsubscribe/<uuid>/`, `/monitor/info/<uuid>/`.
