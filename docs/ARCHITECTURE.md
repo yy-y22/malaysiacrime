@@ -127,7 +127,7 @@ This is the main app. All four apps use its `Crime` model, and it has the pages 
 - [`views.py`](../crime/views.py) has `create`, `update`, `show` (redirects from an id to the slug URL) and `title` (shows a report by its slug).
 - The report page, [`templates/crime/show.html`](../templates/crime/show.html), also lists the comments on that report using Django's comments app. The form for posting a new comment is inside a `{% comment %}` block (lines 63-110), so it doesn't show. The original author turned it off in October 2011 (commit `375ff40`).
 - [`forms.py`](../crime/forms.py) has `CrimeCreateForm` and `CrimeUpdateForm`. To edit a report, all you need is the password that was set when the report was made.
-- [`migrations/`](../crime/migrations) has five South migrations. WP5 added `0004`, which makes the password field longer (128 characters) so a hash fits, and `0005`, which turns the passwords already in the database into hashes. You can't undo `0005`. `crime` is the only app that uses South, so its tables are made by `manage.py migrate`, not by `syncdb`.
+- [`migrations/`](../crime/migrations) has five South migrations. WP5 added `0004`, which makes the password field longer (128 characters) so a hash fits, and `0005`, which turns the passwords already in the database into hashes. You can't undo `0005`. `crime` and `monitor` use South, so their tables are managed by `manage.py migrate`.
 - [`admin.py`](../crime/admin.py) shows the reports in the Django admin site.
 
 URLs: `/crime/create/`, `/crime/update/<id>/`, `/crime/show/<id>/`, `/crime/title/<slug>/`.
@@ -162,6 +162,7 @@ URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
 A visitor draws a box on the map and types an email address. Once a day, a script emails them the new reports inside that box.
 
 - [`models.py`](../monitor/models.py) has the `Moniton` model (short for "monitoring unit"). It stores the email, the edges of the box (`top`, `right`, `bottom`, `left`), the map centre and zoom, and a unique `uuid` that goes into the unsubscribe and information links.
+- [`migrations/`](../monitor/migrations) adopts existing subscription tables and adds a database constraint against duplicate email-and-area subscriptions. Migration stops for existing duplicates without deleting subscriptions or changing unsubscribe links.
 - [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to).
 - [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It finds the reports from the last 24 hours and emails each subscriber the ones inside their box. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
 - [`admin.py`](../monitor/admin.py) shows the subscriptions in the Django admin site.

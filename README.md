@@ -134,9 +134,13 @@ updating an existing installation.
 
 If existing duplicate subscriptions prevent the unique constraint from being
 added, migration stops with an explanation. It does not delete records or change
-unsubscribe links. Keep the app stopped, review the duplicate groups below in
-`python manage.py shell`, decide which record and unsubscribe link to keep for
-each group, and rerun `python manage.py migrate monitor` after resolving them:
+unsubscribe links. Keep the normal app stopped and open a one-off shell:
+
+```bash
+docker compose run --rm --no-deps web python manage.py shell
+```
+
+Review the duplicate groups with:
 
 ```python
 from django.db.models import Count
@@ -144,6 +148,14 @@ from monitor.models import Moniton
 print(list(Moniton.objects.values('email', 'top', 'right', 'bottom', 'left')
            .annotate(total=Count('id')).filter(total__gt=1)))
 ```
+
+Decide which record and unsubscribe link to keep for each group. After resolving
+them, exit the shell and retry the migration before restarting the app:
+
+```bash
+docker compose run --rm --no-deps web python manage.py migrate monitor
+```
+
 
 ## Run the tests
 
