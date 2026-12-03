@@ -197,3 +197,6 @@ class AreaNotificationTestCase(TestCase):
         )
         self._notify_at(4.0, -102.0)
         self.assertEqual(len(mail.outbox), 1)
+
+
+from monitor.request_method_tests import MonitorRequestMethodTestCase

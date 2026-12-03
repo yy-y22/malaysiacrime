@@ -116,6 +116,10 @@ The diagram is also saved as [`images/architecture.png`](images/architecture.png
 3. The view function in that app reads or writes the database through a model, then fills in an HTML template from [`templates/`](../templates).
 4. Every page loads Leaflet 1.9.4 in [`templates/base.html`](../templates/base.html) (lines 11-12), and each page's own template uses it to draw its map. WP3 and WP4 replaced Google Maps API v2 with Leaflet. Two templates, `main/recent_commented.html` and `main/recent_updated.html`, still call Google Maps, so their map stays empty (see [Things to know](#things-to-know-before-you-change-code)).
 
+Monitor subscription and unsubscribe pages accept GET and POST. The subscription
+information page accepts GET. Other methods return HTTP 405 with an `Allow`
+header before any subscription is read or changed.
+
 ## The four apps
 
 ### `crime`: crime reports
