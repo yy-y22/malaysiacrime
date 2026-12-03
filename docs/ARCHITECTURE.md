@@ -168,6 +168,9 @@ A visitor draws a box on the map and types an email address. Once a day, a scrip
 
 URLs: `/monitor/subscribe/`, `/monitor/unsubscribe/<uuid>/`, `/monitor/info/<uuid>/`.
 
+Confirmation and alert emails use `APP_BASE_URL` for their links. The default
+is `http://127.0.0.1:8000`; set the public deployment address in the environment.
+
 ## Project-level files
 
 | File or folder | What it does |
