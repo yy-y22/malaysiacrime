@@ -1,5 +1,6 @@
 import django
 from datetime import datetime
+from monitor.alert_date_tests import AlertDateTestCase
 
 from django.conf import settings
 from django.core import mail

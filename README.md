@@ -136,6 +136,25 @@ FAILED (errors=1)
 
 We left `feeds` out of the command because it isn't in `INSTALLED_APPS`, so `manage.py test feeds` fails. Its only test checks that 1 + 1 = 2 anyway. WP6 will replace it with real tests.
 
+## Run crime alerts for a date
+
+Inside the running container, use:
+
+```bash
+docker compose exec web python manage.py send_all 2009 1 3 0 0 0
+```
+
+Arguments are year, month, day, then optional hour, minute and second.
+Omitted time parts default to zero. With no arguments, `send_all` uses the current
+time. Dates use the application's configured local time zone. Invalid dates stop
+with a useful error before any email is sent.
+
+Only reports newer than 24 hours before the cutoff and at or before the cutoff
+are included: `(cutoff - 24 hours, cutoff]`. This prevents future reports from
+appearing in historical runs and avoids overlapping consecutive daily windows.
+Running the same window twice still sends alerts twice; this command does not
+keep a delivery history.
+
 ## Useful commands
 
 Run these from the project folder, after you set `SECRET_KEY` in that terminal.
