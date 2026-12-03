@@ -108,7 +108,13 @@ The most useful result was for `feeds/urls.py`. It was created in commit `aeed8f
 
 I used Claude Code in the repository to look for dependencies that the other tools might miss. The prompt was:
 
-> I am doing an impact analysis for this change request on the malaysiacrime repo: "Replace deprecated URL routing (django.conf.urls.defaults, patterns(), string views, direct_to_template, the old feed() view) with path()/re_path() from django.urls, keeping every URL path and name". The target is Django 5.2. Read the code and list everything that depends on the current URL configuration (URL names, URL paths, view arguments, URL settings), including things a keyword search for "url" would miss. Give file paths and line numbers.
+> I need to change all the urls.py files in malaysiacrime from the old Django 1.3 style (patterns(), url(), direct_to_template, the feed() view) to path() and re_path() for Django 5.2. The paths and URL names will stay the same. Before I change anything I want to know what else in the project would be affected. Can you go through the code and find:
+> 1. code and templates that use the URL names
+> 2. views that get arguments from the URL
+> 3. settings and tests that point to the URL files
+> 4. anything that depends on the URLs but doesn't have "url" in it
+>
+> Please give the file and line number for each one.
 
 I opened every file and line it gave before using it, and the rows that came from it are marked "AI-suggested" in the B3 table. It pointed out that `TestCase.urls` was removed in Django 1.10, so the four test files need `@override_settings(ROOT_URLCONF=...)`; that the old feed framework picks templates by slug (which git log had also hinted at); that `icons.js` uses `{{ MEDIA_URL }}` on lines 9-10, so the `TemplateView` that replaces `direct_to_template` still needs the media context processor; that `<int:id>` passes an `int` instead of a `str` to `show()` and `update()`; and that a `NoReverseMatch` while rendering the subscribe email would not be caught by the `except` on line 33 of `monitor/views.py`. It also listed the hard-coded paths in `robots.txt` and `feeds/feeders.py` that I discuss in B4.
 
