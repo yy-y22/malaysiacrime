@@ -1,4 +1,6 @@
 import django
+import smtplib
+import socket
 from datetime import datetime
 
 from django.conf import settings
@@ -8,6 +10,7 @@ from django.test import TestCase
 
 from crime.models import Crime
 from models import Moniton
+from monitor import views
 
 
 class MonitonTestCase(TestCase):
@@ -134,6 +137,71 @@ class MonitonTestCase(TestCase):
 
     def tearDown(self):
         pass
+
+
+class SubscriptionEmailFailureTestCase(TestCase):
+    """Email failures must not undo a subscription or invite resubmission."""
+    urls = 'malaysiacrime.urls'
+
+    def setUp(self):
+        self.inputs = {
+            'email': 'subscriber@example.com',
+            'lat': 4.0, 'lng': 102.0,
+            'top': 5.0, 'right': 103.0, 'bottom': 3.0, 'left': 101.0,
+            'zoom': 9,
+        }
+        self.original_send_mail = views.send_mail
+        self.addCleanup(setattr, views, 'send_mail', self.original_send_mail)
+
+    def _assert_email_failure(self, error=None, result=0):
+        def send_mail(*args, **kwargs):
+            if error is not None:
+                raise error
+            return result
+        views.send_mail = send_mail
+
+        response = self.client.post('/monitor/subscribe/', self.inputs)
+        self.assertRedirects(response, '/monitor/subscribe/done/?email_failed=1')
+        subscription = Moniton.objects.get(email=self.inputs['email'])
+        self.assertEqual(len(subscription.uuid), 32)
+        self.assertEqual(subscription.top, self.inputs['top'])
+        self.assertEqual(subscription.left, self.inputs['left'])
+
+        # Both the production and app-local template must report the failure.
+        original_dirs = settings.TEMPLATE_DIRS
+        self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
+        for template_dirs in (original_dirs, ()):
+            settings.TEMPLATE_DIRS = template_dirs
+            confirmation = self.client.get(response['Location'])
+            self.assertContains(confirmation, 'Your subscription has been saved')
+            self.assertContains(confirmation, 'could not send the confirmation email')
+            self.assertContains(confirmation, 'You do not need to subscribe again')
+            self.assertNotContains(confirmation, 'You will receive an email shortly')
+        self.assertEqual(Moniton.objects.count(), 1)
+
+    def test_smtp_failure_preserves_subscription(self):
+        self._assert_email_failure(error=smtplib.SMTPException('Delivery failed'))
+
+    def test_connection_failure_preserves_subscription(self):
+        self._assert_email_failure(error=socket.error('Connection refused'))
+
+    def test_zero_emails_sent_shows_warning(self):
+        self._assert_email_failure()
+
+    def test_success_shows_confirmation_without_warning(self):
+        response = self.client.post('/monitor/subscribe/', self.inputs, follow=True)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, [self.inputs['email']])
+        self.assertEqual(Moniton.objects.count(), 1)
+        self.assertContains(response, 'Please check your inbox for a confirmation email')
+        self.assertNotContains(response, 'could not send')
+
+    def test_invalid_email_does_not_save_or_send(self):
+        self.inputs['email'] = 'invalid'
+        response = self.client.post('/monitor/subscribe/', self.inputs)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Moniton.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
 
 
 class AreaNotificationTestCase(TestCase):
