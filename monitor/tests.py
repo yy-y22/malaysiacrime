@@ -2,6 +2,7 @@ import django
 from datetime import datetime
 
 from django.conf import settings
+from monitor.email_link_tests import EmailLinkTestCase
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase

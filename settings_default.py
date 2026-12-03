@@ -31,6 +31,9 @@ LANGUAGE_CODE = 'en-us'
 
 SITE_ID = 1
 
+# Public address used in confirmation and alert emails (including terminal jobs).
+APP_BASE_URL = os.environ.get('APP_BASE_URL', 'http://127.0.0.1:8000').rstrip('/')
+
 # If you set this to False, Django will make some optimizations so as not
 # to load the internationalization machinery.
 USE_I18N = False

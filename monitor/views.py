@@ -11,6 +11,7 @@ from django.template.loader import get_template
 
 from models import Moniton
 from forms import SubscribeForm
+from monitor.email_urls import email_base_url
 
 
 def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscribe.html'):
@@ -28,7 +29,7 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
             try:
                 send_mail(
                     'Malaysia Crime Monitor subscription',
-                    get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
+                    get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid, 'base_url': email_base_url()})),
                     'noreply@malaysiacrime.com', [moniton.email])
             except smtplib.SMTPException, e:
                 pass # Email sending is unreliable service anyway. So don't bother handling it.
