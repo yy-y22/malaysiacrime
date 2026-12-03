@@ -54,6 +54,12 @@
         <p><em>NOTE: We will only send you a maximum of ONE email a day. No email will be sent if no crime happen in your area of interest.</em></p>
     </div>
     <form action="." method="post">{% csrf_token %}
+        <div class="span-24 last" role="alert">
+            {{ form.non_field_errors }}
+            {% for field in form.hidden_fields %}
+                {% if field.errors %}<p>{{ field.label }}: {{ field.errors|join:" // " }}</p>{% endif %}
+            {% endfor %}
+        </div>
         <div class="label span-4">Area to Monitor :</div>
         <div id="map_create" class="span-20 last"></div>
 

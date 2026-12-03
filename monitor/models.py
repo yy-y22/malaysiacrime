@@ -16,5 +16,9 @@ class Moniton(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        # Centre and zoom describe the map view, not the subscribed area.
+        unique_together = (('email', 'top', 'right', 'bottom', 'left'),)
+
     def __unicode__(self):
         return self.email

@@ -2,12 +2,7 @@
 
 <body>
     <form action="." method="post" accept-charset="utf-8">{% csrf_token %}
-        {{ form.email }}
-        {{ form.north }}
-        {{ form.east }}
-        {{ form.south }}
-        {{ form.west }}
-        {{ form.zoom }}
+        {{ form.as_p }}
 
         <input type="submit" value="Continue">
     </form>

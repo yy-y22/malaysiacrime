@@ -114,6 +114,37 @@ It should print `Installed 6 object(s) from 2 fixture(s)`. Then open http://127.
 
 The sample comments put the reports in the Commented list, but they don't show on the report pages. The comment file links them to the wrong type of object (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#things-to-know-before-you-change-code)).
 
+## Subscription validation and existing databases
+
+A subscription needs a rectangle with south below north and west left of east.
+Coordinates must be finite and inside latitude -90 to 90 and longitude -180 to
+180. Reversed, zero-size and antimeridian-crossing rectangles are rejected.
+Form errors appear above the map; correct the area and submit again.
+
+The same email and exact four boundaries can be saved only once. Changing the
+map centre or zoom does not create another subscription for that area. A repeat
+submission displays "already subscribed" and sends no additional email.
+Different areas and different emails remain allowed. Email matching follows the
+stored address; this change does not merge case variants or near-identical areas.
+
+This PR adds South migrations for `monitor`. New databases and existing tables
+created by `syncdb` are both supported by `python manage.py migrate monitor`.
+The normal Docker startup already runs migrations. Back up `dev.db` before
+updating an existing installation.
+
+If existing duplicate subscriptions prevent the unique constraint from being
+added, migration stops with an explanation. It does not delete records or change
+unsubscribe links. Keep the app stopped, review the duplicate groups below in
+`python manage.py shell`, decide which record and unsubscribe link to keep for
+each group, and rerun `python manage.py migrate monitor` after resolving them:
+
+```python
+from django.db.models import Count
+from monitor.models import Moniton
+print(list(Moniton.objects.values('email', 'top', 'right', 'bottom', 'left')
+           .annotate(total=Count('id')).filter(total__gt=1)))
+```
+
 ## Run the tests
 
 Start the website first. Then open a second terminal, go to the project folder, set `SECRET_KEY` in it (step 3), and run:

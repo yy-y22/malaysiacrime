@@ -5,6 +5,7 @@ from django.conf import settings
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase
+from monitor.subscription_validation_tests import SubscriptionValidationTestCase
 
 from crime.models import Crime
 from models import Moniton
@@ -38,8 +39,8 @@ class MonitonTestCase(TestCase):
             'email': 'kegan@kegan.info',
             'lat': 1.1234,
             'lng': 1.1234,
-            'top': 1.1234,
-            'right': 1.1234,
+            'top': 2.1234,
+            'right': 2.1234,
             'bottom': 1.1234,
             'left': 1.1234,
             'zoom': 9,
