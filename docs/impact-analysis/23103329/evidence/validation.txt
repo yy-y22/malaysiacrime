@@ -1,0 +1,6 @@
+PASS: frozen candidates and 2/5/4/1/0 set accounting; 2 documentation changes
+PASS: 43-file AST inventory, source line ranges and independently checked focal syntax
+PASS: 17 line-numbered source extracts match pinned Git objects
+PASS: nine rubric headings, local links, pinned source links, PNG/SVG integrity and graph/table agreement
+PASS: preserved 78-test provenance, disclosure and analysis-only change boundary
+PENDING: lecturer eligibility, personal student review, assignment PR and lecturer assignment

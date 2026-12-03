@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Version history - actual Git output</title><style>body{margin:0;background:#f3f6fa;color:#14253d;font-family:Arial,sans-serif}.sheet{padding:30px}h1{font-size:25px;margin:0 0 12px}p{font-size:16px;line-height:1.45;margin:0 0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #bccbdb;border-radius:8px;padding:22px;font-family:Menlo,monospace;font-size:15px;line-height:1.5;margin:0}footer{font-size:14px;margin-top:15px;color:#425972}</style><main class="sheet"><h1>Version history - actual Git output</h1><p>Baseline ancestry only. Historical co-change suggests investigation; it does not prove impact.</p><pre>$ git log --format=%h %ad %s --date=short 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.py templates/monitor/subscribe_done.html monitor/templates/monitor/subscribe_done.html
+76a1568 2026-11-14 fix(security): enforce CSRF protection on POST forms
+a469b05 2009-11-01 Created actual templates for monitor app. Updated the corresponding base.html and stylesheets.
+27e3aef 2009-10-31 Handled email sending failure during monitor subscription.
+51146b7 2009-10-27 Refactored monitor service to simple subscribe/unsubscribe. Took out confirmation, etc.
+04338a9 2009-05-21 Updated all moniton skeleton templates.
+b2ebce9 2009-05-21 Refactored context data to return Moniton instance instead of just email string.
+77cadc6 2009-05-21 Fixed context data.
+[remaining history entries in raw transcript]
+
+$ git show --format=short --stat 27e3aef
+commit 27e3aefd6cd9be35256e9e817c71869082035fa4
+Author: Kegan Gan &lt;kegan@kebook.local&gt;
+
+    Handled email sending failure during monitor subscription.
+
+ monitor/views.py | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+$ git show --format=short --name-only 51146b7
+commit 51146b703b10bb252d1f2c9da02915f559ac30e9
+Author: Kegan Gan &lt;kegan@kebook.local&gt;
+
+    Refactored monitor service to simple subscribe/unsubscribe. Took out confirmation, etc.
+
+monitor/fixtures/monitons.json
+monitor/forms.py
+monitor/models.py
+monitor/templates/monitor/information.html
+monitor/templates/monitor/subscribe_confirm.html
+monitor/templates/monitor/subscribe_done.html
+monitor/templates/monitor/subscribe_email.txt
+monitor/templates/monitor/unsubscribe.html
+monitor/templates/monitor/unsubscribe_confirm.html
+monitor/templates/monitor/unsubscribe_done.html
+monitor/templates/monitor/unsubscribe_email.txt
+monitor/tests.py
+monitor/urls.py
+monitor/views.py
+
+</pre><footer>Osman 23103329 | Source: version-history.txt | Snapshot: 3d58b307</footer></main>

@@ -1,0 +1,206 @@
+ README.md                                     |  4 +-
+ docs/ARCHITECTURE.md                          |  4 +-
+ monitor/templates/monitor/subscribe_done.html |  6 ++-
+ monitor/tests.py                              | 68 +++++++++++++++++++++++++++
+ monitor/views.py                              | 11 +++--
+ templates/monitor/subscribe_done.html         |  6 ++-
+ 6 files changed, 90 insertions(+), 9 deletions(-)
+
+diff --git a/README.md b/README.md
+index 2c2739c..92c81b7 100644
+--- a/README.md
++++ b/README.md
+@@ -185,7 +185,7 @@ Run these from the project folder, after you set `SECRET_KEY` in that terminal.
+ | http://127.0.0.1:8000/crime/create/ | Report a crime. Move the map until the pin in the centre is on the right place. |
+ | http://127.0.0.1:8000/recent/updated/ | Recently updated reports (map is empty) |
+ | http://127.0.0.1:8000/recent/commented/ | Recently commented reports (map is empty) |
+-| http://127.0.0.1:8000/monitor/subscribe/ | Subscribe to an area (sending the form gives an error page, see below) |
++| http://127.0.0.1:8000/monitor/subscribe/ | Subscribe to an area; email failures show a warning and keep the subscription |
+ | http://127.0.0.1:8000/feeds/latest.xml | GeoRSS feed of the newest reports |
+
+ ## Known problems
+@@ -193,7 +193,7 @@ Run these from the project folder, after you set `SECRET_KEY` in that terminal.
+ - The map on the Commented and Recently updated pages is empty, because those two pages still use Google Maps API v2. No work package covers them yet.
+ - You can't post comments. The comment form on the report page is turned off in the template.
+ - http://127.0.0.1:8000/admin/ and http://127.0.0.1:8000/sitemap.xml show an error page (`TemplateDoesNotExist`).
+-- Sending the subscribe form shows an error page (`NameError`). The subscription still gets saved, but the confirmation email can't be sent because the container has no email server, and `monitor/views.py` is missing the import it needs to handle that error.
++- The Docker setup has no email server. A valid subscription is still saved if the confirmation email cannot be sent; the confirmation page shows a warning and tells you not to subscribe again. SMTP errors, connection errors and a zero-message result are handled. This does not configure email delivery or schedule the daily alerts.
+ - Please don't put this version on the internet. WP5 fixed the CSRF, `SECRET_KEY` and password problems, but the site still runs on Django 1.3.1, which hasn't had security updates for years.
+
+ The full list, with file names and line numbers, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#things-to-know-before-you-change-code).
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index b3a9bf5..8d23ad6 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -162,7 +162,7 @@ URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
+ A visitor draws a box on the map and types an email address. Once a day, a script emails them the new reports inside that box.
+
+ - [`models.py`](../monitor/models.py) has the `Moniton` model (short for "monitoring unit"). It stores the email, the edges of the box (`top`, `right`, `bottom`, `left`), the map centre and zoom, and a unique `uuid` that goes into the unsubscribe and information links.
+-- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to).
++- [`views.py`](../monitor/views.py) has `subscribe`, `unsubscribe` and `information` (shows the area someone subscribed to). Subscriptions are saved before the confirmation email is attempted. SMTP/connection failures or a zero-message result redirect to the existing confirmation page with `email_failed=1`, which displays a warning instead of asking the visitor to resubmit. The flag only selects the message; it does not change stored subscription data.
+ - [`management/commands/send_all.py`](../monitor/management/commands/send_all.py) runs as `python manage.py send_all`. It finds the reports from the last 24 hours and emails each subscriber the ones inside their box. The original site ran it from a cron job (a timer on the server). Nothing in this repository or in our Docker setup runs it automatically.
+ - [`admin.py`](../monitor/admin.py) shows the subscriptions in the Django admin site.
+
+@@ -203,7 +203,7 @@ These are the problems we know about so far. The "WP" column says which work pac
+ | The area check compares `m.bottom <= m.right` instead of `m.bottom <= x.lat` | `monitor/management/commands/send_all.py` line 27 | WP6 |
+ | The tests set `TEMPLATE_DIRS` to empty for the whole test run | `crime/tests/__init__.py` lines 7-9, `monitor/tests.py` lines 134-136 | WP6 |
+ | `/admin/` and `/sitemap.xml` give error 500 in Docker (`TemplateDoesNotExist`) | Docker image: Django's own templates are installed in `/usr/local/django/` instead of `site-packages/django/` | not assigned |
+-| Subscribing gives error 500 (`NameError`) when the email can't be sent, which always happens in Docker. The subscription is saved before that. `smtplib` and `HttpResponseRedirect` are used but never imported. | `monitor/views.py` line 33 (`smtplib`), lines 40, 59, 73 (`HttpResponseRedirect`) | not assigned |
++| Unsupported HTTP methods in the monitor views reference `HttpResponseRedirect` without importing it. Subscription email failures are handled separately and no longer use the broken exception handler. | `monitor/views.py`, unsupported-method branches in `subscribe`, `unsubscribe` and `information` | not assigned |
+ | You can't post comments, because the comment form is inside a `{% comment %}` block | `templates/crime/show.html` lines 63-110 | not assigned |
+ | The sample comments use `content_type` 11, which isn't the `Crime` type in a new database. They show up in the Commented list (which only reads `object_pk`) but not on the report pages. | `main/fixtures/comments.json` | not assigned |
+
+diff --git a/monitor/templates/monitor/subscribe_done.html b/monitor/templates/monitor/subscribe_done.html
+index 42d7877..3605571 100644
+--- a/monitor/templates/monitor/subscribe_done.html
++++ b/monitor/templates/monitor/subscribe_done.html
+@@ -1,6 +1,10 @@
+ <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+ <body>
+-    Thank you for subscribing to Malaysia Crime Monitor service. You will receive an email shortly.
++    {% if request.GET.email_failed == '1' %}
++    <p role="alert">Your subscription has been saved, but we could not send the confirmation email. You do not need to subscribe again.</p>
++    {% else %}
++    Thank you for subscribing to Malaysia Crime Monitor service. Please check your inbox for a confirmation email.
++    {% endif %}
+ </body>
+ </html>
+diff --git a/monitor/tests.py b/monitor/tests.py
+index 32765bf..8d69c42 100644
+--- a/monitor/tests.py
++++ b/monitor/tests.py
+@@ -1,4 +1,6 @@
+ import django
++import smtplib
++import socket
+ from datetime import datetime
+
+ from django.conf import settings
+@@ -8,6 +10,7 @@ from django.test import TestCase
+
+ from crime.models import Crime
+ from models import Moniton
++from monitor import views
+
+
+ class MonitonTestCase(TestCase):
+@@ -136,6 +139,71 @@ class MonitonTestCase(TestCase):
+         pass
+
+
++class SubscriptionEmailFailureTestCase(TestCase):
++    """Email failures must not undo a subscription or invite resubmission."""
++    urls = 'malaysiacrime.urls'
++
++    def setUp(self):
++        self.inputs = {
++            'email': 'subscriber@example.com',
++            'lat': 4.0, 'lng': 102.0,
++            'top': 5.0, 'right': 103.0, 'bottom': 3.0, 'left': 101.0,
++            'zoom': 9,
++        }
++        self.original_send_mail = views.send_mail
++        self.addCleanup(setattr, views, 'send_mail', self.original_send_mail)
++
++    def _assert_email_failure(self, error=None, result=0):
++        def send_mail(*args, **kwargs):
++            if error is not None:
++                raise error
++            return result
++        views.send_mail = send_mail
++
++        response = self.client.post('/monitor/subscribe/', self.inputs)
++        self.assertRedirects(response, '/monitor/subscribe/done/?email_failed=1')
++        subscription = Moniton.objects.get(email=self.inputs['email'])
++        self.assertEqual(len(subscription.uuid), 32)
++        self.assertEqual(subscription.top, self.inputs['top'])
++        self.assertEqual(subscription.left, self.inputs['left'])
++
++        # Both the production and app-local template must report the failure.
++        original_dirs = settings.TEMPLATE_DIRS
++        self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
++        for template_dirs in (original_dirs, ()):
++            settings.TEMPLATE_DIRS = template_dirs
++            confirmation = self.client.get(response['Location'])
++            self.assertContains(confirmation, 'Your subscription has been saved')
++            self.assertContains(confirmation, 'could not send the confirmation email')
++            self.assertContains(confirmation, 'You do not need to subscribe again')
++            self.assertNotContains(confirmation, 'You will receive an email shortly')
++        self.assertEqual(Moniton.objects.count(), 1)
++
++    def test_smtp_failure_preserves_subscription(self):
++        self._assert_email_failure(error=smtplib.SMTPException('Delivery failed'))
++
++    def test_connection_failure_preserves_subscription(self):
++        self._assert_email_failure(error=socket.error('Connection refused'))
++
++    def test_zero_emails_sent_shows_warning(self):
++        self._assert_email_failure()
++
++    def test_success_shows_confirmation_without_warning(self):
++        response = self.client.post('/monitor/subscribe/', self.inputs, follow=True)
++        self.assertEqual(len(mail.outbox), 1)
++        self.assertEqual(mail.outbox[0].to, [self.inputs['email']])
++        self.assertEqual(Moniton.objects.count(), 1)
++        self.assertContains(response, 'Please check your inbox for a confirmation email')
++        self.assertNotContains(response, 'could not send')
++
++    def test_invalid_email_does_not_save_or_send(self):
++        self.inputs['email'] = 'invalid'
++        response = self.client.post('/monitor/subscribe/', self.inputs)
++        self.assertEqual(response.status_code, 200)
++        self.assertEqual(Moniton.objects.count(), 0)
++        self.assertEqual(len(mail.outbox), 0)
++
++
+ class AreaNotificationTestCase(TestCase):
+     """Send alerts only for reports inside or on the subscribed rectangle."""
+     fixtures = ['monitor/fixtures/monitons.json', 'monitor/fixtures/crimes.json']
+diff --git a/monitor/views.py b/monitor/views.py
+index 498708c..a1fd9f4 100644
+--- a/monitor/views.py
++++ b/monitor/views.py
+@@ -1,5 +1,7 @@
+ from datetime import datetime
+ from uuid import uuid1
++import smtplib
++import socket
+
+ from django.contrib.sites.models import Site
+ from django.core.mail import send_mail
+@@ -26,12 +28,15 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
+
+             # Send notification email.
+             try:
+-                send_mail(
++                sent = send_mail(
+                     'Malaysia Crime Monitor subscription',
+                     get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
+                     'noreply@malaysiacrime.com', [moniton.email])
+-            except smtplib.SMTPException, e:
+-                pass # Email sending is unreliable service anyway. So don't bother handling it.
++            except (smtplib.SMTPException, socket.error):
++                sent = 0
++
++            if not sent:
++                return redirect(reverse('monitor-subscribe-done') + '?email_failed=1')
+
+             return redirect('monitor-subscribe-done')
+     elif request.method == 'GET':
+diff --git a/templates/monitor/subscribe_done.html b/templates/monitor/subscribe_done.html
+index ba4aaae..e452eba 100644
+--- a/templates/monitor/subscribe_done.html
++++ b/templates/monitor/subscribe_done.html
+@@ -4,6 +4,10 @@
+
+ {% block content %}
+     <div class="span-24 last" style="margin: 30px 0px;">
+-        <h4>Thank you for subscribing to Malaysia Crime Monitor service. You will receive an email shortly.</h4>
++        {% if request.GET.email_failed == '1' %}
++        <h4 role="alert">Your subscription has been saved, but we could not send the confirmation email. You do not need to subscribe again.</h4>
++        {% else %}
++        <h4>Thank you for subscribing to Malaysia Crime Monitor service. Please check your inbox for a confirmation email.</h4>
++        {% endif %}
+     </div>
+ {% endblock %}

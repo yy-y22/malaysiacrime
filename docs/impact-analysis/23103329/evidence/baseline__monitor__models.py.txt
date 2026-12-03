@@ -2,7 +2,7 @@ Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
 Path: monitor/models.py
 
    1 | from django.db import models
-   2 | 
+   2 |
    3 | class Moniton(models.Model):
    4 |     """
    5 |     A monitoring unit. Consist of the monitored area and email.
@@ -18,6 +18,6 @@ Path: monitor/models.py
   15 |     uuid       = models.CharField(max_length=32, default='', blank=True)
   16 |     created_at = models.DateTimeField(auto_now_add=True)
   17 |     updated_at = models.DateTimeField(auto_now=True)
-  18 | 
+  18 |
   19 |     def __unicode__(self):
   20 |         return self.email

@@ -2,11 +2,11 @@ Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
 Path: templates/monitor/subscribe.html
 
    1 | {% extends "base.html" %}
-   2 | 
+   2 |
    3 | {% block map_script %}
    4 |     <script type="text/javascript">
    5 |         var map = null;
-   6 | 
+   6 |
    7 |         // ----- setup map
    8 |         function initialize() {
    9 |             map = L.map('map_create', {
@@ -15,14 +15,14 @@ Path: templates/monitor/subscribe.html
   12 |             map.setView(
   13 |                 [parseFloat(+"{{ request.POST.lat }}") || 3.0, parseFloat(+"{{ request.POST.lng }}") || 102.2],
   14 |                 parseInt(+"{{ request.POST.zoom }}") || 9);
-  15 | 
+  15 |
   16 |             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   17 |                 attribution: '&copy; OpenStreetMap contributors'
   18 |             }).addTo(map);
-  19 | 
+  19 |
   20 |             setupHandler();
   21 |         }
-  22 | 
+  22 |
   23 |         // ----- copy the visible map area into the hidden form fields
   24 |         function updateFields() {
   25 |             var bounds = map.getBounds();
@@ -34,7 +34,7 @@ Path: templates/monitor/subscribe.html
   31 |             document.getElementById("id_left").value = bounds.getWest();
   32 |             document.getElementById("id_zoom").value = map.getZoom();
   33 |         }
-  34 | 
+  34 |
   35 |         function setupHandler() {
   36 |             updateFields();                 // fill once when the page loads
   37 |             map.on('moveend', updateFields); // refill after every move or zoom
@@ -42,11 +42,11 @@ Path: templates/monitor/subscribe.html
   39 |         document.addEventListener('DOMContentLoaded', initialize);
   40 |     </script>
   41 | {% endblock %}
-  42 | 
+  42 |
   43 | {% block title %}Monitor Service{% endblock %}
-  44 | 
+  44 |
   45 | {% block tab3 %}<li><a class="active"><span>Monitor</span></a></li>{% endblock %}
-  46 | 
+  46 |
   47 | {% block content %}
   48 |     <div class="title span-24 last"><h1>Subscribe to Monitor Service</h1></div>
   49 |     <div class="subtitle span-24 last">
@@ -59,15 +59,15 @@ Path: templates/monitor/subscribe.html
   56 |     <form action="." method="post">{% csrf_token %}
   57 |         <div class="label span-4">Area to Monitor :</div>
   58 |         <div id="map_create" class="span-20 last"></div>
-  59 | 
+  59 |
   60 |         <div class="span-24 last">{{ form.lat }} {{ form.lng }} {{ form.top }} {{ form.right }} {{ form.bottom }} {{ form.left }} {{ form.zoom }}</div>
-  61 | 
+  61 |
   62 |         <div class="label span-4">Email :</div>
   63 |         <div class="field span-20 last">
   64 |             {% if form.email.errors %}<span class="errors">{{ form.email.errors|join:" // " }}</span><br />{% endif %}
   65 |             {{ form.email }}&nbsp;&nbsp;&nbsp;<em>Required. Notification will be sent to this email.</em>
   66 |         </div>
-  67 | 
+  67 |
   68 |         <div class="label span-4">&nbsp;</div>
   69 |         <div class="field span-20 last">
   70 |             <input type="submit" value="Subscribe">&nbsp;&nbsp;&nbsp;&nbsp;<a href="{% url main-index %}">Cancel</a>

@@ -1,0 +1,270 @@
+Snapshot: 2e8139e4a7ca6acc3f11025595888754b0a5ce62
+Path: monitor/tests.py
+
+   1 | import django
+   2 | import smtplib
+   3 | import socket
+   4 | from datetime import datetime
+   5 |
+   6 | from django.conf import settings
+   7 | from django.core import mail
+   8 | from django.core.management import call_command
+   9 | from django.test import TestCase
+  10 |
+  11 | from crime.models import Crime
+  12 | from models import Moniton
+  13 | from monitor import views
+  14 |
+  15 |
+  16 | class MonitonTestCase(TestCase):
+  17 |     """
+  18 |     Test operations for crime areas monitoring.
+  19 |     """
+  20 |     urls = 'monitor.urls'
+  21 |     fixtures = ['monitor/fixtures/monitons.json', 'monitor/fixtures/crimes.json']
+  22 |
+  23 |     def setUp(self):
+  24 |         # App-local templates match this test's isolated URL configuration.
+  25 |         original_dirs = settings.TEMPLATE_DIRS
+  26 |         self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
+  27 |         settings.TEMPLATE_DIRS = ()
+  28 |
+  29 |     def test_get_subscribe(self):
+  30 |         """
+  31 |         Test accessing subscribe page.
+  32 |         """
+  33 |         response = self.client.get('/subscribe/')
+  34 |         self.assertTemplateUsed(response, 'monitor/subscribe.html')
+  35 |
+  36 |     def test_post_subscribe(self):
+  37 |         """
+  38 |         Test subscribing to monitor.
+  39 |         """
+  40 |         inputs = {
+  41 |             'email': 'kegan@kegan.info',
+  42 |             'lat': 1.1234,
+  43 |             'lng': 1.1234,
+  44 |             'top': 1.1234,
+  45 |             'right': 1.1234,
+  46 |             'bottom': 1.1234,
+  47 |             'left': 1.1234,
+  48 |             'zoom': 9,
+  49 |         }
+  50 |         response = self.client.post('/subscribe/', inputs)
+  51 |
+  52 |         self.assertTrue(mail.outbox)
+  53 |         self.assertEquals(mail.outbox[0].to, [inputs['email']])
+  54 |         self.assertEquals(mail.outbox[0].subject, 'Malaysia Crime Monitor subscription')
+  55 |         self.assertRedirects(response, '/subscribe/done/')
+  56 |
+  57 |     def test_post_subscribe_email_invalid(self):
+  58 |         """
+  59 |         Test subscribing to monitor.
+  60 |         """
+  61 |         inputs = {
+  62 |             'email': 'xxx',
+  63 |             'top': 1.1234,
+  64 |             'right': 1.1234,
+  65 |             'bottom': 1.1234,
+  66 |             'left': 1.1234,
+  67 |             'zoom': 9,
+  68 |         }
+  69 |         response = self.client.post('/subscribe/', inputs, follow=True)
+  70 |         self.assertFormError(response, 'form', 'email', 'Enter a valid e-mail address.')
+  71 |
+  72 |     def test_get_unsubscribe_uuid_invalid(self):
+  73 |         """
+  74 |         Test getting unsubscription with invalid uuid.
+  75 |         """
+  76 |         response = self.client.get('/unsubscribe/%s/' % 'xxx')
+  77 |         self.assertTemplateUsed(response, '404.html')
+  78 |
+  79 |     def test_get_unsubscribe(self):
+  80 |         """
+  81 |         Test getting an unsubscription.
+  82 |         """
+  83 |         response = self.client.get('/unsubscribe/%s/' % '4ad2302c454311de8b3387c74347e6f7')
+  84 |         self.assertTemplateUsed(response, 'monitor/unsubscribe.html')
+  85 |         self.assertEquals(response.context['moniton'].email, 'zul@example.com')
+  86 |
+  87 |     def test_post_unsubscribe_uuid_invalid(self):
+  88 |         """
+  89 |         Test unsubscription with invalid uuid.
+  90 |         """
+  91 |         response = self.client.post('/unsubscribe/%s/' % 'xxx')
+  92 |         self.assertTemplateUsed(response, '404.html')
+  93 |
+  94 |     def test_post_unsubscribe(self):
+  95 |         """
+  96 |         Test unsubscription.
+  97 |         """
+  98 |         response = self.client.post('/unsubscribe/%s/' % '5432a3fc49ff11de854c1730b0756f01', follow=True)
+  99 |         self.assertTemplateUsed(response, 'monitor/unsubscribe_done.html')
+ 100 |         self.assertRaises(django.core.exceptions.ObjectDoesNotExist, Moniton.objects.get, email='leremy@example.com')
+ 101 |
+ 102 |     def test_get_information(self):
+ 103 |         """
+ 104 |         Test showing the area of subscription.
+ 105 |         """
+ 106 |         response = self.client.get('/info/%s/' % '03619ac2453211de8c651fabc0151a16')
+ 107 |         self.assertTemplateUsed(response, 'monitor/information.html')
+ 108 |         self.assertEquals(response.context['moniton'], Moniton.objects.get(pk=1))
+ 109 |
+ 110 |     def test_notification(self):
+ 111 |         """
+ 112 |         Test the correctness of notifications.
+ 113 |         """
+ 114 |         call_command("send_all", 2009, 1, 3, 0, 0, 0) # 2009-01-03 midnight
+ 115 |
+ 116 |         self.assertEquals(len(mail.outbox), 3)
+ 117 |
+ 118 |         self.assertEquals(mail.outbox[0].to, ['kegan@example.com'])
+ 119 |         self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime Middle In Date'), -1)
+ 120 |         self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime East'), -1)
+ 121 |         self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime West'), -1)
+ 122 |
+ 123 |         self.assertEquals(mail.outbox[1].to, ['zul@example.com'])
+ 124 |         self.assertNotEquals(mail.outbox[1].body.rfind('Terrible Crime Middle In Date'), -1)
+ 125 |         self.assertNotEquals(mail.outbox[1].body.rfind('Terrible Crime East'), -1)
+ 126 |
+ 127 |         self.assertEquals(mail.outbox[2].to, ['leremy@example.com'])
+ 128 |         self.assertNotEquals(mail.outbox[2].body.rfind('Terrible Crime Middle In Date'), -1)
+ 129 |         self.assertNotEquals(mail.outbox[2].body.rfind('Terrible Crime West'), -1)
+ 130 |
+ 131 |     def test_notification_none(self):
+ 132 |         """
+ 133 |         Test the correctness of notifications with no crimes in last 24 hours.
+ 134 |         """
+ 135 |         call_command("send_all", 2009, 1, 20, 0, 0, 0) # 2009-01-20 midnight
+ 136 |         self.assertFalse(mail.outbox)
+ 137 |
+ 138 |     def tearDown(self):
+ 139 |         pass
+ 140 |
+ 141 |
+ 142 | class SubscriptionEmailFailureTestCase(TestCase):
+ 143 |     """Email failures must not undo a subscription or invite resubmission."""
+ 144 |     urls = 'malaysiacrime.urls'
+ 145 |
+ 146 |     def setUp(self):
+ 147 |         self.inputs = {
+ 148 |             'email': 'subscriber@example.com',
+ 149 |             'lat': 4.0, 'lng': 102.0,
+ 150 |             'top': 5.0, 'right': 103.0, 'bottom': 3.0, 'left': 101.0,
+ 151 |             'zoom': 9,
+ 152 |         }
+ 153 |         self.original_send_mail = views.send_mail
+ 154 |         self.addCleanup(setattr, views, 'send_mail', self.original_send_mail)
+ 155 |
+ 156 |     def _assert_email_failure(self, error=None, result=0):
+ 157 |         def send_mail(*args, **kwargs):
+ 158 |             if error is not None:
+ 159 |                 raise error
+ 160 |             return result
+ 161 |         views.send_mail = send_mail
+ 162 |
+ 163 |         response = self.client.post('/monitor/subscribe/', self.inputs)
+ 164 |         self.assertRedirects(response, '/monitor/subscribe/done/?email_failed=1')
+ 165 |         subscription = Moniton.objects.get(email=self.inputs['email'])
+ 166 |         self.assertEqual(len(subscription.uuid), 32)
+ 167 |         self.assertEqual(subscription.top, self.inputs['top'])
+ 168 |         self.assertEqual(subscription.left, self.inputs['left'])
+ 169 |
+ 170 |         # Both the production and app-local template must report the failure.
+ 171 |         original_dirs = settings.TEMPLATE_DIRS
+ 172 |         self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
+ 173 |         for template_dirs in (original_dirs, ()):
+ 174 |             settings.TEMPLATE_DIRS = template_dirs
+ 175 |             confirmation = self.client.get(response['Location'])
+ 176 |             self.assertContains(confirmation, 'Your subscription has been saved')
+ 177 |             self.assertContains(confirmation, 'could not send the confirmation email')
+ 178 |             self.assertContains(confirmation, 'You do not need to subscribe again')
+ 179 |             self.assertNotContains(confirmation, 'You will receive an email shortly')
+ 180 |         self.assertEqual(Moniton.objects.count(), 1)
+ 181 |
+ 182 |     def test_smtp_failure_preserves_subscription(self):
+ 183 |         self._assert_email_failure(error=smtplib.SMTPException('Delivery failed'))
+ 184 |
+ 185 |     def test_connection_failure_preserves_subscription(self):
+ 186 |         self._assert_email_failure(error=socket.error('Connection refused'))
+ 187 |
+ 188 |     def test_zero_emails_sent_shows_warning(self):
+ 189 |         self._assert_email_failure()
+ 190 |
+ 191 |     def test_success_shows_confirmation_without_warning(self):
+ 192 |         response = self.client.post('/monitor/subscribe/', self.inputs, follow=True)
+ 193 |         self.assertEqual(len(mail.outbox), 1)
+ 194 |         self.assertEqual(mail.outbox[0].to, [self.inputs['email']])
+ 195 |         self.assertEqual(Moniton.objects.count(), 1)
+ 196 |         self.assertContains(response, 'Please check your inbox for a confirmation email')
+ 197 |         self.assertNotContains(response, 'could not send')
+ 198 |
+ 199 |     def test_invalid_email_does_not_save_or_send(self):
+ 200 |         self.inputs['email'] = 'invalid'
+ 201 |         response = self.client.post('/monitor/subscribe/', self.inputs)
+ 202 |         self.assertEqual(response.status_code, 200)
+ 203 |         self.assertEqual(Moniton.objects.count(), 0)
+ 204 |         self.assertEqual(len(mail.outbox), 0)
+ 205 |
+ 206 |
+ 207 | class AreaNotificationTestCase(TestCase):
+ 208 |     """Send alerts only for reports inside or on the subscribed rectangle."""
+ 209 |     fixtures = ['monitor/fixtures/monitons.json', 'monitor/fixtures/crimes.json']
+ 210 |
+ 211 |     def setUp(self):
+ 212 |         # Keep one subscriber and one report from the last 24 hours.
+ 213 |         Moniton.objects.exclude(pk=1).delete()
+ 214 |         Moniton.objects.filter(pk=1).update(
+ 215 |             lat=4.0, lng=102.0,
+ 216 |             top=5.0, bottom=3.0, left=100.0, right=105.0,
+ 217 |         )
+ 218 |         Crime.objects.exclude(pk=2).delete()
+ 219 |
+ 220 |     def _notify_at(self, lat, lng):
+ 221 |         Crime.objects.filter(pk=2).update(lat=lat, lng=lng)
+ 222 |         call_command('send_all', 2009, 1, 3, 0, 0, 0)
+ 223 |
+ 224 |     def test_report_inside_area_sends_notification(self):
+ 225 |         self._notify_at(4.0, 102.0)
+ 226 |         self.assertEqual(len(mail.outbox), 1)
+ 227 |         self.assertEqual(mail.outbox[0].to, ['kegan@example.com'])
+ 228 |         self.assertIn('Terrible Crime Middle In Date', mail.outbox[0].body)
+ 229 |
+ 230 |     def test_report_south_of_area_sends_no_notification(self):
+ 231 |         self._notify_at(2.9, 102.0)
+ 232 |         self.assertEqual(len(mail.outbox), 0)
+ 233 |
+ 234 |     def test_report_north_of_area_sends_no_notification(self):
+ 235 |         self._notify_at(5.1, 102.0)
+ 236 |         self.assertEqual(len(mail.outbox), 0)
+ 237 |
+ 238 |     def test_report_west_of_area_sends_no_notification(self):
+ 239 |         self._notify_at(4.0, 99.9)
+ 240 |         self.assertEqual(len(mail.outbox), 0)
+ 241 |
+ 242 |     def test_report_east_of_area_sends_no_notification(self):
+ 243 |         self._notify_at(4.0, 105.1)
+ 244 |         self.assertEqual(len(mail.outbox), 0)
+ 245 |
+ 246 |     def test_report_on_south_boundary_sends_notification(self):
+ 247 |         self._notify_at(3.0, 102.0)
+ 248 |         self.assertEqual(len(mail.outbox), 1)
+ 249 |
+ 250 |     def test_report_on_north_boundary_sends_notification(self):
+ 251 |         self._notify_at(5.0, 102.0)
+ 252 |         self.assertEqual(len(mail.outbox), 1)
+ 253 |
+ 254 |     def test_report_on_west_boundary_sends_notification(self):
+ 255 |         self._notify_at(4.0, 100.0)
+ 256 |         self.assertEqual(len(mail.outbox), 1)
+ 257 |
+ 258 |     def test_report_on_east_boundary_sends_notification(self):
+ 259 |         self._notify_at(4.0, 105.0)
+ 260 |         self.assertEqual(len(mail.outbox), 1)
+ 261 |
+ 262 |     def test_area_with_negative_longitudes_sends_notification(self):
+ 263 |         Moniton.objects.filter(pk=1).update(
+ 264 |             lng=-102.0, left=-105.0, right=-100.0,
+ 265 |         )
+ 266 |         self._notify_at(4.0, -102.0)
+ 267 |         self.assertEqual(len(mail.outbox), 1)

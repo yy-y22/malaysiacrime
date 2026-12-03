@@ -2,7 +2,7 @@ Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
 Path: templates/base.html
 
    1 | <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-   2 | 
+   2 |
    3 | <html lang="en">
    4 | <head>
    5 |     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -35,10 +35,10 @@ Path: templates/base.html
   32 |     </div>
   33 | <div class="clear"></div>
   34 | {% endblock %}
-  35 | 
+  35 |
   36 | {% block content %}
   37 | {% endblock %}
-  38 | 
+  38 |
   39 | {% block footer %}
   40 |     <div class="footer span-24">
   41 |         <p>Copyright <a href="http://kegan.info">Kegan Gan</a> //
@@ -50,7 +50,7 @@ Path: templates/base.html
   47 |     </div>
   48 | {% endblock %}
   49 | </div>
-  50 | 
+  50 |
   51 |     <script type="text/javascript">
   52 |     var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
   53 |     document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));

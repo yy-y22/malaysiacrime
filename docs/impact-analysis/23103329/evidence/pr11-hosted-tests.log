@@ -1,0 +1,272 @@
+test	Set up job	﻿2026-12-03T14:06:08.4868034Z Current runner version: '2.338.2'
+test	Set up job	2026-12-03T14:06:08.4892281Z ##[group]Runner Image Provisioner
+test	Set up job	2026-12-03T14:06:08.4893120Z Hosted Compute Agent
+test	Set up job	2026-12-03T14:06:08.4893728Z Version: 20261111.635
+test	Set up job	2026-12-03T14:06:08.4894361Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	Set up job	2026-12-03T14:06:08.4895115Z Build Date: 2026-11-11T01:49:01Z
+test	Set up job	2026-12-03T14:06:08.4895958Z Worker ID: {c6caa5d0-cb3a-4790-9ea6-f015e2526b0d}
+test	Set up job	2026-12-03T14:06:08.4896721Z Region: us-east-1
+test	Set up job	2026-12-03T14:06:08.4897288Z Cloud: AWS
+test	Set up job	2026-12-03T14:06:08.4897832Z ##[endgroup]
+test	Set up job	2026-12-03T14:06:08.4899333Z ##[group]Operating System
+test	Set up job	2026-12-03T14:06:08.4899957Z Ubuntu
+test	Set up job	2026-12-03T14:06:08.4900482Z 24.04.5
+test	Set up job	2026-12-03T14:06:08.4900982Z LTS
+test	Set up job	2026-12-03T14:06:08.4901729Z ##[endgroup]
+test	Set up job	2026-12-03T14:06:08.4902314Z ##[group]Runner Image
+test	Set up job	2026-12-03T14:06:08.4902908Z Image: ubuntu-24.04
+test	Set up job	2026-12-03T14:06:08.4903473Z Version: 20261129.29.1
+test	Set up job	2026-12-03T14:06:08.4904572Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+test	Set up job	2026-12-03T14:06:08.4906305Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+test	Set up job	2026-12-03T14:06:08.4907306Z ##[endgroup]
+test	Set up job	2026-12-03T14:06:08.4908402Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-12-03T14:06:08.4910684Z Contents: read
+test	Set up job	2026-12-03T14:06:08.4911776Z Metadata: read
+test	Set up job	2026-12-03T14:06:08.4912366Z ##[endgroup]
+test	Set up job	2026-12-03T14:06:08.4914532Z Secret source: Actions
+test	Set up job	2026-12-03T14:06:08.4915475Z Cache mode: write
+test	Set up job	2026-12-03T14:06:08.4916288Z Prepare workflow directory
+test	Set up job	2026-12-03T14:06:08.5238509Z Prepare all required actions
+test	Set up job	2026-12-03T14:06:08.5288222Z Getting action download info
+test	Set up job	2026-12-03T14:06:08.7818328Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+test	Set up job	2026-12-03T14:06:11.0484449Z Complete job name: test
+test	Check out source	﻿2026-12-03T14:06:11.1099344Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+test	Check out source	2026-12-03T14:06:11.1100288Z with:
+test	Check out source	2026-12-03T14:06:11.1100726Z   persist-credentials: false
+test	Check out source	2026-12-03T14:06:11.1101201Z   repository: yy-y22/malaysiacrime
+test	Check out source	2026-12-03T14:06:11.1104884Z   token: ***
+test	Check out source	2026-12-03T14:06:11.1105335Z   ssh-strict: true
+test	Check out source	2026-12-03T14:06:11.1105765Z   ssh-user: git
+test	Check out source	2026-12-03T14:06:11.1106166Z   clean: true
+test	Check out source	2026-12-03T14:06:11.1106578Z   sparse-checkout-cone-mode: true
+test	Check out source	2026-12-03T14:06:11.1107093Z   fetch-depth: 1
+test	Check out source	2026-12-03T14:06:11.1107609Z   fetch-tags: false
+test	Check out source	2026-12-03T14:06:11.1108039Z   show-progress: true
+test	Check out source	2026-12-03T14:06:11.1108455Z   lfs: false
+test	Check out source	2026-12-03T14:06:11.1108833Z   submodules: false
+test	Check out source	2026-12-03T14:06:11.1109294Z   set-safe-directory: true
+test	Check out source	2026-12-03T14:06:11.1109774Z   allow-unsafe-pr-checkout: false
+test	Check out source	2026-12-03T14:06:11.1110416Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:14.4806283Z Syncing repository: yy-y22/malaysiacrime
+test	Check out source	2026-12-03T14:06:14.4808024Z ##[group]Getting Git version info
+test	Check out source	2026-12-03T14:06:14.4808645Z Working directory is '/home/runner/work/malaysiacrime/malaysiacrime'
+test	Check out source	2026-12-03T14:06:14.4809277Z [command]/usr/bin/git version
+test	Check out source	2026-12-03T14:06:14.7268296Z git version 2.56.1
+test	Check out source	2026-12-03T14:06:14.7280138Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:14.7287809Z Temporarily overriding HOME='/home/runner/work/_temp/bdfc9fb9-2f60-41d0-bea3-fc073ed24f0e' before making global git config changes
+test	Check out source	2026-12-03T14:06:14.7288785Z Adding repository directory to the temporary git global config as a safe directory
+test	Check out source	2026-12-03T14:06:14.7291875Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/malaysiacrime/malaysiacrime
+test	Check out source	2026-12-03T14:06:14.7342836Z Deleting the contents of '/home/runner/work/malaysiacrime/malaysiacrime'
+test	Check out source	2026-12-03T14:06:14.7344982Z ##[group]Determining repository object format
+test	Check out source	2026-12-03T14:06:14.7345798Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:14.7346293Z ##[group]Initializing the repository
+test	Check out source	2026-12-03T14:06:14.7348705Z [command]/usr/bin/git init /home/runner/work/malaysiacrime/malaysiacrime
+test	Check out source	2026-12-03T14:06:14.8263829Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Check out source	2026-12-03T14:06:14.8264630Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Check out source	2026-12-03T14:06:14.8265059Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Check out source	2026-12-03T14:06:14.8265428Z hint: call:
+test	Check out source	2026-12-03T14:06:14.8265653Z hint:
+test	Check out source	2026-12-03T14:06:14.8265951Z hint: 	git config --global init.defaultBranch <name>
+test	Check out source	2026-12-03T14:06:14.8266239Z hint:
+test	Check out source	2026-12-03T14:06:14.8266724Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Check out source	2026-12-03T14:06:14.8267158Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Check out source	2026-12-03T14:06:14.8267472Z hint:
+test	Check out source	2026-12-03T14:06:14.8267693Z hint: 	git branch -m <name>
+test	Check out source	2026-12-03T14:06:14.8267955Z hint:
+test	Check out source	2026-12-03T14:06:14.8268234Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Check out source	2026-12-03T14:06:14.8275168Z Initialized empty Git repository in /home/runner/work/malaysiacrime/malaysiacrime/.git/
+test	Check out source	2026-12-03T14:06:14.8287470Z [command]/usr/bin/git remote add origin https://github.com/yy-y22/malaysiacrime
+test	Check out source	2026-12-03T14:06:14.8335112Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:14.8335684Z ##[group]Disabling automatic garbage collection
+test	Check out source	2026-12-03T14:06:14.8337025Z [command]/usr/bin/git config --local gc.auto 0
+test	Check out source	2026-12-03T14:06:14.8359503Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:14.8360034Z ##[group]Setting up auth
+test	Check out source	2026-12-03T14:06:14.8360661Z Removing SSH command configuration
+test	Check out source	2026-12-03T14:06:14.8363774Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Check out source	2026-12-03T14:06:14.8390039Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Check out source	2026-12-03T14:06:15.2082945Z Removing HTTP extra header
+test	Check out source	2026-12-03T14:06:15.2086699Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Check out source	2026-12-03T14:06:15.2109471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Check out source	2026-12-03T14:06:15.2258446Z Removing includeIf entries pointing to credentials config files
+test	Check out source	2026-12-03T14:06:15.2261964Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Check out source	2026-12-03T14:06:15.2287206Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Check out source	2026-12-03T14:06:15.2433901Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Check out source	2026-12-03T14:06:15.2460766Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git.path /home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.2483418Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.2505579Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.2527651Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.2547373Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:15.2547779Z ##[group]Fetching the repository
+test	Check out source	2026-12-03T14:06:15.2552474Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2e8139e4a7ca6acc3f11025595888754b0a5ce62:refs/remotes/origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6377517Z From https://github.com/yy-y22/malaysiacrime
+test	Check out source	2026-12-03T14:06:15.6378294Z  * [new ref]         2e8139e4a7ca6acc3f11025595888754b0a5ce62 -> origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6402270Z [command]/usr/bin/git branch --list --remote origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6418766Z   origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6424520Z [command]/usr/bin/git rev-parse refs/remotes/origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6441865Z 2e8139e4a7ca6acc3f11025595888754b0a5ce62
+test	Check out source	2026-12-03T14:06:15.6443566Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:15.6444082Z ##[group]Determining the checkout info
+test	Check out source	2026-12-03T14:06:15.6444776Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:15.6452174Z [command]/usr/bin/git sparse-checkout disable
+test	Check out source	2026-12-03T14:06:15.6508401Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Check out source	2026-12-03T14:06:15.6528708Z ##[group]Checking out the ref
+test	Check out source	2026-12-03T14:06:15.6531971Z [command]/usr/bin/git checkout --progress --force -B cr-osman-subscription-email-failure refs/remotes/origin/cr-osman-subscription-email-failure
+test	Check out source	2026-12-03T14:06:15.6638449Z Switched to a new branch 'cr-osman-subscription-email-failure'
+test	Check out source	2026-12-03T14:06:15.6647794Z branch 'cr-osman-subscription-email-failure' set up to track 'origin/cr-osman-subscription-email-failure'.
+test	Check out source	2026-12-03T14:06:15.6650663Z ##[endgroup]
+test	Check out source	2026-12-03T14:06:15.6683931Z [command]/usr/bin/git log -1 --format=%H
+test	Check out source	2026-12-03T14:06:15.6701661Z 2e8139e4a7ca6acc3f11025595888754b0a5ce62
+test	Check out source	2026-12-03T14:06:15.6710559Z ##[group]Removing auth
+test	Check out source	2026-12-03T14:06:15.6711055Z Removing SSH command configuration
+test	Check out source	2026-12-03T14:06:15.6711776Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Check out source	2026-12-03T14:06:15.6731864Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Check out source	2026-12-03T14:06:15.6875438Z Removing HTTP extra header
+test	Check out source	2026-12-03T14:06:15.6877725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Check out source	2026-12-03T14:06:15.6900948Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Check out source	2026-12-03T14:06:15.7045063Z Removing includeIf entries pointing to credentials config files
+test	Check out source	2026-12-03T14:06:15.7054318Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Check out source	2026-12-03T14:06:15.7073874Z includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git.path
+test	Check out source	2026-12-03T14:06:15.7074458Z includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git/worktrees/*.path
+test	Check out source	2026-12-03T14:06:15.7075022Z includeif.gitdir:/github/workspace/.git.path
+test	Check out source	2026-12-03T14:06:15.7075455Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+test	Check out source	2026-12-03T14:06:15.7080861Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git.path
+test	Check out source	2026-12-03T14:06:15.7100194Z /home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.7107364Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0e4e5079\-7feb\-4ce1\-a762\-be2f6c5b06ca\.config
+test	Check out source	2026-12-03T14:06:15.7152474Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git/worktrees/*.path
+test	Check out source	2026-12-03T14:06:15.7164409Z /home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.7166077Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/malaysiacrime/malaysiacrime/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0e4e5079\-7feb\-4ce1\-a762\-be2f6c5b06ca\.config
+test	Check out source	2026-12-03T14:06:15.7175539Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+test	Check out source	2026-12-03T14:06:15.7232353Z /github/runner_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.7247371Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0e4e5079\-7feb\-4ce1\-a762\-be2f6c5b06ca\.config
+test	Check out source	2026-12-03T14:06:15.7284396Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+test	Check out source	2026-12-03T14:06:15.7296290Z /github/runner_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config
+test	Check out source	2026-12-03T14:06:15.7302006Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0e4e5079\-7feb\-4ce1\-a762\-be2f6c5b06ca\.config
+test	Check out source	2026-12-03T14:06:15.7326257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Check out source	2026-12-03T14:06:15.7467074Z Removing credentials config '/home/runner/work/_temp/git-credentials-0e4e5079-7feb-4ce1-a762-be2f6c5b06ca.config'
+test	Check out source	2026-12-03T14:06:15.7473559Z ##[endgroup]
+test	Build the Docker image and run tests	﻿2026-12-03T14:06:15.7620418Z ##[group]Run export SECRET_KEY="$(openssl rand -hex 32)"
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7620947Z [36;1mexport SECRET_KEY="$(openssl rand -hex 32)"[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7621231Z [36;1mdocker compose build web[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7621882Z [36;1mdocker compose run --rm --no-deps -T web sh -ec '[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7622199Z [36;1m  if [ ! -f settings.py ]; then[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7622464Z [36;1m    cp settings_default.py settings.py[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7622755Z [36;1m  fi[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7623118Z [36;1m  python manage.py test crime main monitor feeds --settings=malaysiacrime.settings_default --noinput[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:15.7623505Z [36;1m'[0m
+test	Build the Docker image and run tests	2026-12-03T14:06:16.5835554Z shell: /usr/bin/bash -e {0}
+test	Build the Docker image and run tests	2026-12-03T14:06:16.5835853Z ##[endgroup]
+test	Build the Docker image and run tests	2026-12-03T14:06:25.7060152Z #1 [internal] load local bake definitions
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8241572Z #1 reading from stdin 390B done
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8241917Z #1 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8242172Z
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8242292Z #2 [internal] load build definition from Dockerfile
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8242671Z #2 transferring dockerfile: 608B done
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8242981Z #2 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8243112Z
+test	Build the Docker image and run tests	2026-12-03T14:06:25.8243290Z #3 [auth] library/python:pull token for registry-1.docker.io
+test	Build the Docker image and run tests	2026-12-03T14:06:25.9748873Z #3 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:25.9749056Z
+test	Build the Docker image and run tests	2026-12-03T14:06:25.9749248Z #4 [internal] load metadata for docker.io/library/python:2.7-slim
+test	Build the Docker image and run tests	2026-12-03T14:06:26.1020613Z #4 DONE 0.3s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2151646Z
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2152161Z #5 [internal] load .dockerignore
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2152729Z #5 transferring context: 105B done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2153050Z #5 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2153327Z
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2154763Z #6 [internal] load build context
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2155656Z #6 transferring context: 860.68kB 0.0s done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2155962Z #6 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2156128Z
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2156562Z #7 [1/5] FROM docker.io/library/python:2.7-slim@sha256:6c1ffdff499e29ea663e6e67c9b6b9a3b401d554d2c9f061f9a45344e3992363
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2157757Z #7 resolve docker.io/library/python:2.7-slim@sha256:6c1ffdff499e29ea663e6e67c9b6b9a3b401d554d2c9f061f9a45344e3992363 done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2158718Z #7 sha256:b68d40df862ac07e8955ea0fc0c5454cb4245b6165e79bc8ea2cc69170d9ba62 1.16kB / 1.16kB done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2159309Z #7 sha256:eeb27ee6b89303f04a917e457eda70d032b1574ec80d0b4ea410d478a714538f 7.95kB / 7.95kB done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2159973Z #7 sha256:123275d6e508d282237a22fefa5aef822b719a06496444ea89efa65da523fc4b 2.10MB / 27.10MB 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2160486Z #7 sha256:dd1cd66375238ded36eeaea07567a1997f7fd76611a517119ec39fee9b9e887f 0B / 2.75MB 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2161946Z #7 sha256:0c4e6d630f2cb5403efb04352c40ed72f1884355253a0cc15486c4e6ca998111 0B / 19.66MB 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:26.2162705Z #7 sha256:6c1ffdff499e29ea663e6e67c9b6b9a3b401d554d2c9f061f9a45344e3992363 1.86kB / 1.86kB done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.4155327Z #7 sha256:123275d6e508d282237a22fefa5aef822b719a06496444ea89efa65da523fc4b 27.10MB / 27.10MB 0.3s done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.4156311Z #7 sha256:dd1cd66375238ded36eeaea07567a1997f7fd76611a517119ec39fee9b9e887f 2.75MB / 2.75MB 0.1s done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.4156840Z #7 sha256:0c4e6d630f2cb5403efb04352c40ed72f1884355253a0cc15486c4e6ca998111 19.66MB / 19.66MB 0.3s done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.4157344Z #7 sha256:13e9cd8f0ea14403e44c745ea5212658b6600021f6beb6fc484f2570db89b143 2.18MB / 2.18MB 0.3s done
+test	Build the Docker image and run tests	2026-12-03T14:06:26.5760754Z #7 extracting sha256:123275d6e508d282237a22fefa5aef822b719a06496444ea89efa65da523fc4b 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:27.2027664Z #7 extracting sha256:123275d6e508d282237a22fefa5aef822b719a06496444ea89efa65da523fc4b 0.6s done
+test	Build the Docker image and run tests	2026-12-03T14:06:27.2643087Z #7 extracting sha256:dd1cd66375238ded36eeaea07567a1997f7fd76611a517119ec39fee9b9e887f
+test	Build the Docker image and run tests	2026-12-03T14:06:27.4301578Z #7 extracting sha256:dd1cd66375238ded36eeaea07567a1997f7fd76611a517119ec39fee9b9e887f 0.1s done
+test	Build the Docker image and run tests	2026-12-03T14:06:27.4302171Z #7 extracting sha256:0c4e6d630f2cb5403efb04352c40ed72f1884355253a0cc15486c4e6ca998111 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:27.6893562Z #7 extracting sha256:0c4e6d630f2cb5403efb04352c40ed72f1884355253a0cc15486c4e6ca998111 0.3s done
+test	Build the Docker image and run tests	2026-12-03T14:06:27.6894491Z #7 extracting sha256:13e9cd8f0ea14403e44c745ea5212658b6600021f6beb6fc484f2570db89b143 0.1s done
+test	Build the Docker image and run tests	2026-12-03T14:06:27.7913048Z #7 DONE 1.6s
+test	Build the Docker image and run tests	2026-12-03T14:06:27.7913252Z
+test	Build the Docker image and run tests	2026-12-03T14:06:27.7913367Z #8 [2/5] WORKDIR /malaysiacrime
+test	Build the Docker image and run tests	2026-12-03T14:06:27.7913763Z #8 DONE 0.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:27.9495820Z
+test	Build the Docker image and run tests	2026-12-03T14:06:27.9496663Z #9 [3/5] COPY requirements.txt /malaysiacrime/
+test	Build the Docker image and run tests	2026-12-03T14:06:27.9497247Z #9 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:27.9497427Z
+test	Build the Docker image and run tests	2026-12-03T14:06:27.9497695Z #10 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+test	Build the Docker image and run tests	2026-12-03T14:06:28.3939332Z #10 0.594 DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+test	Build the Docker image and run tests	2026-12-03T14:06:28.5871704Z #10 0.788 Collecting Django==1.3.1
+test	Build the Docker image and run tests	2026-12-03T14:06:28.7550398Z #10 0.805   Downloading Django-1.3.1.tar.gz (6.5 MB)
+test	Build the Docker image and run tests	2026-12-03T14:06:29.7917509Z #10 1.992 Collecting South==0.7.3
+test	Build the Docker image and run tests	2026-12-03T14:06:29.9485082Z #10 1.999   Downloading South-0.7.3.tar.gz (70 kB)
+test	Build the Docker image and run tests	2026-12-03T14:06:30.0873215Z #10 2.288 Collecting Markdown==2.0.3
+test	Build the Docker image and run tests	2026-12-03T14:06:30.2415677Z #10 2.292   Downloading Markdown-2.0.3.tar.gz (71 kB)
+test	Build the Docker image and run tests	2026-12-03T14:06:30.3406318Z #10 2.541 Building wheels for collected packages: Django, South, Markdown
+test	Build the Docker image and run tests	2026-12-03T14:06:30.4913459Z #10 2.542   Building wheel for Django (setup.py): started
+test	Build the Docker image and run tests	2026-12-03T14:06:31.8127336Z #10 4.013   Building wheel for Django (setup.py): finished with status 'done'
+test	Build the Docker image and run tests	2026-12-03T14:06:31.9722254Z #10 4.022   Created wheel for Django: filename=Django-1.3.1-py2-none-any.whl size=6781207 sha256=dc31f8b4dd02b96efc1fc58efa9a05c14e8720387b95f26d1dc9d17f99e35277
+test	Build the Docker image and run tests	2026-12-03T14:06:31.9724001Z #10 4.022   Stored in directory: /tmp/pip-ephem-wheel-cache-VS76lD/wheels/06/34/b8/860c9638b12fb07a1b72320cd88c83cd3156ef7a483d0960df
+test	Build the Docker image and run tests	2026-12-03T14:06:31.9724951Z #10 4.023   Building wheel for South (setup.py): started
+test	Build the Docker image and run tests	2026-12-03T14:06:32.1528336Z #10 4.354   Building wheel for South (setup.py): finished with status 'done'
+test	Build the Docker image and run tests	2026-12-03T14:06:32.3042488Z #10 4.354   Created wheel for South: filename=South-0.7.3-py2-none-any.whl size=101356 sha256=1354d6f17393af3741011d88da4ae3bd67be7a6088300469c6e607fc0dc734e5
+test	Build the Docker image and run tests	2026-12-03T14:06:32.3043490Z #10 4.354   Stored in directory: /tmp/pip-ephem-wheel-cache-VS76lD/wheels/9f/91/7e/12e5ec804493bb873f92a820d445c2683b431c0ae984fde6c1
+test	Build the Docker image and run tests	2026-12-03T14:06:32.3044006Z #10 4.355   Building wheel for Markdown (setup.py): started
+test	Build the Docker image and run tests	2026-12-03T14:06:32.4367183Z #10 4.638   Building wheel for Markdown (setup.py): finished with status 'done'
+test	Build the Docker image and run tests	2026-12-03T14:06:32.6079416Z #10 4.638   Created wheel for Markdown: filename=Markdown-2.0.3-py2-none-any.whl size=56729 sha256=a969c52fc2e5b4b98281c8db29c99bb181381883fd7496cbdf18eebb41f2b5f4
+test	Build the Docker image and run tests	2026-12-03T14:06:32.6081124Z #10 4.638   Stored in directory: /tmp/pip-ephem-wheel-cache-VS76lD/wheels/85/d2/82/5e9327c3f4fc1f13dd568b9adc6654a62ed3d77738e3a71ca9
+test	Build the Docker image and run tests	2026-12-03T14:06:32.6082122Z #10 4.638 Successfully built Django South Markdown
+test	Build the Docker image and run tests	2026-12-03T14:06:32.6082739Z #10 4.658 Installing collected packages: Django, South, Markdown
+test	Build the Docker image and run tests	2026-12-03T14:06:33.5745274Z #10 5.775 Successfully installed Django-1.3.1 Markdown-2.0.3 South-0.7.3
+test	Build the Docker image and run tests	2026-12-03T14:06:33.7726186Z #10 5.973 WARNING: You are using pip version 20.0.2; however, version 20.3.4 is available.
+test	Build the Docker image and run tests	2026-12-03T14:06:33.7726944Z #10 5.973 You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
+test	Build the Docker image and run tests	2026-12-03T14:06:33.8787088Z #10 DONE 6.1s
+test	Build the Docker image and run tests	2026-12-03T14:06:33.8787333Z
+test	Build the Docker image and run tests	2026-12-03T14:06:33.8787538Z #11 [5/5] COPY . /malaysiacrime/
+test	Build the Docker image and run tests	2026-12-03T14:06:33.8787912Z #11 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:34.0305393Z
+test	Build the Docker image and run tests	2026-12-03T14:06:34.0306181Z #12 exporting to image
+test	Build the Docker image and run tests	2026-12-03T14:06:34.0306543Z #12 exporting layers
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1580912Z #12 exporting layers 0.3s done
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1744672Z #12 writing image sha256:2314ff4ea79dc306314934a31cec0a44c98d731ee225240b84af494ce9b808d7 done
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1745329Z #12 naming to docker.io/library/malaysiacrime-web done
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1745803Z #12 DONE 0.3s
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1745990Z
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1746108Z  web  Built
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1746374Z #13 resolving provenance for metadata file
+test	Build the Docker image and run tests	2026-12-03T14:06:34.1746722Z #13 DONE 0.0s
+test	Build the Docker image and run tests	2026-12-03T14:06:34.2339745Z  Network malaysiacrime_default  Creating
+test	Build the Docker image and run tests	2026-12-03T14:06:34.2555862Z  Network malaysiacrime_default  Created
+test	Build the Docker image and run tests	2026-12-03T14:06:35.1970030Z Creating test database for alias 'default'...
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1374748Z ..............................................................................
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1375646Z Destroying test database for alias 'default'...
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1376506Z ----------------------------------------------------------------------
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1377597Z Ran 78 tests in 2.882s
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1378056Z
+test	Build the Docker image and run tests	2026-12-03T14:06:38.1378293Z OK
+test	Post Check out source	﻿2026-12-03T14:06:38.2201644Z Post job cleanup.
+test	Post Check out source	2026-12-03T14:06:38.2854157Z [command]/usr/bin/git version
+test	Post Check out source	2026-12-03T14:06:38.2882875Z git version 2.56.1
+test	Post Check out source	2026-12-03T14:06:38.2910542Z Temporarily overriding HOME='/home/runner/work/_temp/cfd966db-4264-4747-9be6-0095ea38b292' before making global git config changes
+test	Post Check out source	2026-12-03T14:06:38.2911666Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Check out source	2026-12-03T14:06:38.2915343Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/malaysiacrime/malaysiacrime
+test	Post Check out source	2026-12-03T14:06:38.2937803Z Removing SSH command configuration
+test	Post Check out source	2026-12-03T14:06:38.2943429Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Check out source	2026-12-03T14:06:38.2967209Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Check out source	2026-12-03T14:06:38.3116288Z Removing HTTP extra header
+test	Post Check out source	2026-12-03T14:06:38.3119698Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Check out source	2026-12-03T14:06:38.3149578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Check out source	2026-12-03T14:06:38.3305947Z Removing includeIf entries pointing to credentials config files
+test	Post Check out source	2026-12-03T14:06:38.3310598Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Check out source	2026-12-03T14:06:38.3332947Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Complete job	﻿2026-12-03T14:06:38.3622214Z Cleaning up orphan processes

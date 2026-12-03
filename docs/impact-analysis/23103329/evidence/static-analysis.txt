@@ -23,7 +23,7 @@ monitor/views.py
   L13  from_import      <module>     forms.SubscribeForm
   L16  function         <module>     subscribe
   L16  relevant_string  subscribe    monitor/subscribe.html
-  L17  relevant_string  subscribe    \n    Subscribe to monitor an area.\n    
+  L17  relevant_string  subscribe    \n    Subscribe to monitor an area.\n
   L21  call_syntax      subscribe    form_class
   L22  call_syntax      subscribe    form.is_valid
   L23  call_syntax      subscribe    form.save
@@ -65,7 +65,7 @@ monitor/forms.py
   L3   from_import      <module>     models.Moniton
   L6   class            <module>     SubscribeForm
   L6   inherits         <module>     forms.ModelForm
-  L7   relevant_string  SubscribeForm \n    Form for subscribing to monitor.\n    
+  L7   relevant_string  SubscribeForm \n    Form for subscribing to monitor.\n
   L10  call_syntax      SubscribeForm forms.FloatField
   L10  call_syntax      SubscribeForm forms.HiddenInput
   L11  call_syntax      SubscribeForm forms.FloatField
@@ -87,7 +87,7 @@ monitor/models.py
   L1   from_import      <module>     django.db.models
   L3   class            <module>     Moniton
   L3   inherits         <module>     models.Model
-  L4   relevant_string  Moniton      \n    A monitoring unit. Consist of the monitored area and email.\n    
+  L4   relevant_string  Moniton      \n    A monitoring unit. Consist of the monitored area and email.\n
   L7   call_syntax      Moniton      models.EmailField
   L8   call_syntax      Moniton      models.FloatField
   L9   call_syntax      Moniton      models.FloatField

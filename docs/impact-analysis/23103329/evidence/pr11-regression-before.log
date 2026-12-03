@@ -1,0 +1,65 @@
+E.EFF
+======================================================================
+ERROR: test_connection_failure_preserves_subscription (monitor.tests.SubscriptionEmailFailureTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 186, in test_connection_failure_preserves_subscription
+    self._assert_email_failure(error=socket.error('Connection refused'))
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 163, in _assert_email_failure
+    response = self.client.post('/monitor/subscribe/', self.inputs)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/client.py", line 449, in post
+    response = super(Client, self).post(path, data=data, content_type=content_type, **extra)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/client.py", line 259, in post
+    return self.request(**r)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/core/handlers/base.py", line 111, in get_response
+    response = callback(request, *callback_args, **callback_kwargs)
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/views.py", line 33, in subscribe
+    except smtplib.SMTPException, e:
+NameError: global name 'smtplib' is not defined
+
+======================================================================
+ERROR: test_smtp_failure_preserves_subscription (monitor.tests.SubscriptionEmailFailureTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 183, in test_smtp_failure_preserves_subscription
+    self._assert_email_failure(error=smtplib.SMTPException('Delivery failed'))
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 163, in _assert_email_failure
+    response = self.client.post('/monitor/subscribe/', self.inputs)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/client.py", line 449, in post
+    response = super(Client, self).post(path, data=data, content_type=content_type, **extra)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/client.py", line 259, in post
+    return self.request(**r)
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/core/handlers/base.py", line 111, in get_response
+    response = callback(request, *callback_args, **callback_kwargs)
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/views.py", line 33, in subscribe
+    except smtplib.SMTPException, e:
+NameError: global name 'smtplib' is not defined
+
+======================================================================
+FAIL: test_success_shows_confirmation_without_warning (monitor.tests.SubscriptionEmailFailureTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 196, in test_success_shows_confirmation_without_warning
+    self.assertContains(response, 'Please check your inbox for a confirmation email')
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/testcases.py", line 430, in assertContains
+    msg_prefix + "Couldn't find '%s' in response" % text)
+AssertionError: Couldn't find 'Please check your inbox for a confirmation email' in response
+
+======================================================================
+FAIL: test_zero_emails_sent_shows_warning (monitor.tests.SubscriptionEmailFailureTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 189, in test_zero_emails_sent_shows_warning
+    self._assert_email_failure()
+  File "/Users/penrune/Desktop/SME/malaysiacrime/monitor/tests.py", line 164, in _assert_email_failure
+    self.assertRedirects(response, '/monitor/subscribe/done/?email_failed=1')
+  File "/tmp/osman-cr-runtime/Django-1.3.1/django/test/testcases.py", line 405, in assertRedirects
+    (url, expected_url))
+AssertionError: Response redirected to 'http://testserver/monitor/subscribe/done/', expected 'http://testserver/monitor/subscribe/done/?email_failed=1'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.187s
+
+FAILED (failures=2, errors=2)
+Creating test database for alias 'default'...
+Destroying test database for alias 'default'...

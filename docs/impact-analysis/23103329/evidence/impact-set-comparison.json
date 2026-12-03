@@ -1,0 +1,36 @@
+{
+  "AIS_technical": [
+    "monitor/templates/monitor/subscribe_done.html",
+    "monitor/tests.py",
+    "monitor/views.py",
+    "templates/monitor/subscribe_done.html"
+  ],
+  "CIS": [
+    "monitor/templates/monitor/subscribe_done.html",
+    "monitor/tests.py",
+    "monitor/urls.py",
+    "monitor/views.py",
+    "templates/monitor/subscribe_done.html"
+  ],
+  "DIS": [],
+  "FPIS_modification_scope": [
+    "monitor/urls.py"
+  ],
+  "all_changed_files": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "monitor/templates/monitor/subscribe_done.html",
+    "monitor/tests.py",
+    "monitor/views.py",
+    "templates/monitor/subscribe_done.html"
+  ],
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "candidate_snapshot_commit": "f4e9dfc",
+  "documentation_changed": [
+    "README.md",
+    "docs/ARCHITECTURE.md"
+  ],
+  "implementation": "2e8139e4a7ca6acc3f11025595888754b0a5ce62",
+  "note": "FPIS means a candidate absent from the actual modified-file set; it can still require regression testing. DIS is empty; template fallback was identified in the baseline pass.",
+  "unit": "repository file (Python modules, templates and test module); documentation counted separately"
+}

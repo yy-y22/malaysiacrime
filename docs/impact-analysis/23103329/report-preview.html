@@ -1,0 +1,294 @@
+<!doctype html><meta charset="utf-8"><title>Osman 23103329 - retrospective impact-analysis draft</title><style>body{font-family:Arial,sans-serif;margin:0;background:#f5f7fa;color:#192b43;line-height:1.6}main{max-width:1060px;margin:25px auto;background:white;padding:40px}h1{font-size:30px}h2{border-top:1px solid #d7e0e9;padding-top:24px;margin-top:34px}h3{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px;margin:20px 0}td,th{border:1px solid #c8d2df;padding:10px;text-align:left;vertical-align:top}th{background:#eff4f8}blockquote{background:#fff3dd;border-left:5px solid #bf861c;margin:20px 0;padding:10px 20px}img{display:block;max-width:100%;height:auto;margin:25px auto;border:1px solid #dde4ec}a{color:#165ca3}code{font-family:Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:18px}li{margin-bottom:6px}</style><main><h1>Impact analysis: preserve subscriptions when confirmation email fails</h1>
+<p><strong>Student:</strong> Osman Mohammedelamin Elsharief Ahmed | <strong>Matric:</strong> 23103329</p>
+<blockquote>
+<p><strong>Retrospective draft - eligibility pending.</strong> PR #11 was implemented before this report was prepared. Both the student context and the AI assistant already knew the implementation. The baseline-only extraction below is a reconstruction, not an independent pre-implementation prediction. Osman confirmed that no teammate is analysing this CR; lecturer acceptance of retrospective use and Osman’s final review remain pending. This draft must not be represented as a completed, eligible submission until those are resolved.</p>
+</blockquote>
+<p><strong>CR:</strong> <a href="https://github.com/yy-y22/malaysiacrime/pull/11">Implementation PR #11</a>. <strong>Before:</strong> <code>3d58b30</code>. <strong>Implemented:</strong> <code>2e8139e</code>. Source links below are pinned to the stated snapshot. This analysis branch contains evidence only; it does not include PR #11’s application changes. PRs #11-#15 remain unchanged and unmerged.</p>
+<h2>A1. Describe and classify the CR</h2>
+<p>When a visitor submits a valid area subscription, keep the saved subscription if confirmation email delivery fails and show an accurate warning instead of a server error or an unconditional email promise. Successful delivery must keep the normal confirmation flow.</p>
+<p>This is <strong>corrective maintenance</strong>: it repairs a discovered failure in an existing subscription workflow. In the baseline, <code>subscribe()</code> saves the record before sending mail, then names an unimported module in its exception handler. The change repairs failure reporting rather than adding another subscription feature or changing the deployment platform. This classification follows the corrective-maintenance category discussed by the <a href="https://swebokwiki.org/Chapter_5:_Software_Maintenance#Categories_of_Maintenance">IEEE Computer Society SWEBOK maintenance chapter</a>, which explains the ISO/IEC/IEEE 14764 categories.</p>
+<p><strong>Repository evidence:</strong> <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L16">monitor/views.py:16</a> lines 20-36 and <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/templates/monitor/subscribe_done.html#L7">templates/monitor/subscribe_done.html:7</a> line 7. The visible difference is a saved-subscription warning on delivery failure.</p>
+<h2>A2. Position impact analysis in the maintenance process</h2>
+<p>Under <strong>IEEE 1219-1998, section 4.2, Analysis</strong>, impact analysis belongs after identification/classification of the modification request and before design and implementation. Its inputs include the validated request, repository information, an initial resource estimate and available project/system documentation. See <a href="https://people.eecs.ku.edu/~hossein/Teaching/Stds/1219.pdf">IEEE 1219-1998, sections 4.2.1-4.2.2</a>.</p>
+<p>For this CR, the inputs are the subscription failure description, baseline source, existing subscription tests, template-loader settings and Git history. The decision is whether to accept a small repair that preserves the saved record and changes failure messaging, or defer it. The analysis should identify affected components, test needs, cost and risk before authorising implementation. <strong>In our actual chronology, implementation came first; this report does not claim that process ordering was followed.</strong></p>
+<h2>A3. Define the impact sets</h2>
+<p><strong>Counting convention:</strong> one repository file is one technical component; Python modules, templates and tests are included. Documentation is accounted for separately so it is not assigned invented runtime dependencies. The CIS includes the SIS. All sets below concern this CR, not the other four fix PRs.</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Meaning in my own words</th>
+<th>Content for this CR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIS</td>
+<td>The starting locations identified as direct change targets.</td>
+<td><code>monitor/views.py</code> and the production <code>templates/monitor/subscribe_done.html</code> - 2 files.</td>
+</tr>
+<tr>
+<td>CIS</td>
+<td>The conservative technical candidate set found by tracing from the SIS, including components to change or retest.</td>
+<td>The 5 files in B3; the SIS plus URL configuration, subscription tests and the app-local confirmation template.</td>
+</tr>
+<tr>
+<td>AIS</td>
+<td>The files actually modified by the implemented CR within the same technical universe.</td>
+<td><code>monitor/views.py</code>, <code>monitor/tests.py</code> and both confirmation-template copies - 4 files. This is observed retrospectively.</td>
+</tr>
+<tr>
+<td>FPIS</td>
+<td>Candidates absent from the actual modified-file set; they may still need regression testing.</td>
+<td><code>monitor/urls.py</code> - 1 file. Its route contract needs checking, but its source did not change.</td>
+</tr>
+<tr>
+<td>DIS</td>
+<td>Actual technical changes absent from the candidate set.</td>
+<td>Empty: all 4 actual technical files were in the reconstructed CIS. No discovery is invented to populate this set.</td>
+</tr>
+</tbody>
+</table>
+<p>Here, <code>FPIS = CIS - AIS</code> and <code>DIS = AIS - CIS</code>. These are <strong>modification-scope</strong> comparisons, not claims that an unchanged route is irrelevant. In addition, <code>README.md</code> and <code>docs/ARCHITECTURE.md</code> were anticipated documentation obligations and actually changed. Total implementation diff: <strong>6 files = 4 technical + 2 documentation</strong>. See <a href="evidence/impact-set-comparison.json">machine-readable comparison</a>.</p>
+<h2>A4. Traceability versus dependency analysis</h2>
+<p>Traceability links a requirement or CR to design, code, tests and documentation. Here, the failure behavior can be traced to PR #11 and its regression tests, but that PR is later implementation evidence, not a pre-existing requirements specification.</p>
+<p>Dependency analysis follows structural or behavioral relationships: the subscription view calls mail delivery, routing binds the view, and template configuration determines which confirmation file is rendered. I mainly rely on <strong>dependency analysis</strong>, because the legacy repository has executable code and history but no complete requirements-to-component traceability matrix. The architecture overview is useful context; its statements must be checked against code. I use traceability to link the CR, assertions and user-facing documentation after those dependencies are verified.</p>
+<h2>B1. Identify the SIS</h2>
+<table>
+<thead>
+<tr>
+<th>Starting component</th>
+<th>How it was located</th>
+<th>Baseline finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L16">monitor/views.py:16</a> <code>subscribe()</code></td>
+<td>Trace the subscription POST route and search for <code>send_mail</code> / <code>SMTPException</code>.</td>
+<td>Lines 23-25 save first; lines 29-34 attempt mail and reference <code>smtplib</code> without an import; line 36 redirects to the done route.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/templates/monitor/subscribe_done.html#L7">templates/monitor/subscribe_done.html:7</a></td>
+<td>Follow <code>monitor-subscribe-done</code> through <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/urls.py#L9">monitor/urls.py:9</a> line 9 and inspect the configured filesystem template directory.</td>
+<td>Line 7 promises an email without knowing the delivery outcome. This is a direct user-visible change target.</td>
+</tr>
+</tbody>
+</table>
+<p>The corresponding <code>monitor_moniton</code> table is <strong>not</strong> a schema-change target: the record already exists before delivery. <code>Moniton</code> and <code>SubscribeForm</code> are regression context; repairing email outcome handling does not require changing their field definitions. Both template selection and these exclusions were checked against baseline source, not assumed from filenames.</p>
+<h2>B2. Dependency analysis with tools</h2>
+<h3>Technique 1: deterministic static analysis using Python 2.7 AST</h3>
+<p>The committed <a href="tools/static_analysis.py">analyzer source</a> invokes Python 2.7’s <code>ast.parse</code> over all <strong>43 Python files</strong> from the fixed Git snapshot. It records imports, definitions, inheritance syntax, calls and selected strings without importing or executing the application. Python 2.7 is necessary because the baseline contains Python 2 exception syntax.</p>
+<p>Command, with the existing Python 2.7 runtime:</p>
+<p><code>bash
+python2 docs/impact-analysis/23103329/tools/static_analysis.py
+python2 docs/impact-analysis/23103329/tools/static_analysis.py --json</code></p>
+<p><a href="evidence/static-analysis.txt">Text output</a> and <a href="evidence/static-analysis.json">full JSON</a> preserve the results. The screenshot is a labelled rendering of actual saved output, with no invented rows. It shows <code>form.save</code>, <code>moniton.save</code>, <code>send_mail</code>, <code>redirect</code>, the route name and the template identifier. The missing-import conclusion is a separate manual check of imports and the handler. This custom analyzer is a static-analysis tool; it is not a compiler-resolved Django call graph or an independent AI opinion.</p>
+<p><img alt="Static analysis output: baseline subscription and routing syntax" src="evidence/static-analysis.png" /></p>
+<h3>Technique 2: Git version history and blame</h3>
+<p>The <a href="evidence/version-history.txt">history transcript</a> records exact <code>git log</code>, <code>git show</code> and <code>git blame</code> commands restricted to the baseline’s ancestry. Commit <code>27e3aef</code> introduced the failure handler and changed only <code>monitor/views.py</code>; commit <code>51146b7</code> changed the view, routes, models, forms, tests and app-local templates together. Commit <code>a469b05</code> later added the production templates and changed the shared base/style files.</p>
+<p>This supports inspecting both template trees and routing, but the broad refactor is <strong>weak co-change evidence</strong>, not proof that every file needs modification now. The focused history does not establish a recurring view-to-README or view-to-architecture co-change relationship. Those two documents are tracked separately as maintenance obligations.</p>
+<p><img alt="Git history output: failure-handler origin and broad earlier refactor" src="evidence/version-history.png" /></p>
+<h3>AI assistance and checks</h3>
+<p>The <a href="ai-use.md">prompt and verification record</a> preserves the relevant user prompts and analysis instructions. <strong>Every CIS row is marked AI-suggested</strong>, including SIS entries, because the assistant helped propose the components and interpret tool results. Each was subsequently checked against the linked source and deterministic output. The tools do not replace Osman’s own review; that attestation remains pending. The extractor itself was AI-assisted, and its limitations and validation checks are disclosed.</p>
+<h2>B3. Build the CIS with ripple levels</h2>
+<p><strong>Level 0</strong> is the SIS. <strong>Level 1</strong> is a direct callable/configuration or observable-behavior consumer. <strong>Level 2</strong> is reached through the level-1 done-route configuration. This is an impact-propagation model with manually checked framework links, not a statement that Python directly calls HTML. Provider modules used by the SIS are listed separately in B5; their edge direction is not reversed to invent downstream impacts.</p>
+<table>
+<thead>
+<tr>
+<th>ID / component</th>
+<th>Dependency type</th>
+<th>Ripple level</th>
+<th>How found and checked</th>
+<th>Action</th>
+<th>AI-suggested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 <code>monitor/views.py</code></td>
+<td>SIS / direct change</td>
+<td>0</td>
+<td>AST and manual read: <code>subscribe()</code>, lines 20-36.</td>
+<td>Modify</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>S2 <code>templates/monitor/subscribe_done.html</code></td>
+<td>SIS / direct change</td>
+<td>0</td>
+<td>Done route + filesystem-loader setting; unconditional message at line 7.</td>
+<td>Modify</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C1 <code>monitor/urls.py</code></td>
+<td>Call / configuration</td>
+<td>1</td>
+<td>AST wildcard import at line 4; subscription callable binding at line 8; done-template binding at line 9.</td>
+<td>Retest only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C2 <code>monitor/tests.py</code></td>
+<td>Call / data</td>
+<td>1</td>
+<td><code>MonitonTestCase.test_post_subscribe</code>, lines 33-52, consumes the HTTP behavior and follows the done redirect. Extend coverage for failed delivery.</td>
+<td>Modify</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C3 <code>monitor/templates/monitor/subscribe_done.html</code></td>
+<td>Configuration</td>
+<td>2</td>
+<td>Done-template identifier at <code>monitor/urls.py:9</code>; app loader at <code>settings_default.py:60</code>; isolated tests disable root template directories at <code>monitor/tests.py:24</code>.</td>
+<td>Modify</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Baseline dependency graph: references and verified framework relationships" src="graphs/baseline-dependencies.png" /></p>
+<p><img alt="Impact graph: two SIS locations, level-1 consumers and the level-2 alternative template" src="graphs/ripple-impact.png" /></p>
+<p>The baseline graph uses <strong>caller/referrer -&gt; dependency</strong>. The ripple graph uses <strong>changed surface -&gt; potentially affected consumer</strong>. Labels distinguish static syntax from manually verified configuration/data flow; dashed links represent proposed outcome-flag behavior. The graph sources are committed alongside the images.</p>
+<h2>B4. Check the estimate</h2>
+<p><strong>Hand trace to level 2:</strong> baseline <code>monitor/views.py:36</code> returns a redirect for <code>monitor-subscribe-done</code>. <code>monitor/urls.py:4,8</code> consumes the exported subscription handler, and line 9 binds the done route to <code>direct_to_template</code> with the identifier <code>monitor/subscribe_done.html</code>. Django resolves that identifier through the loaders in <code>settings_default.py:58-60</code>. In the isolated monitor tests, <code>monitor/tests.py:24</code> clears <code>TEMPLATE_DIRS</code>, so the app-directory copy becomes the selected confirmation file. This verifies <code>S1 -&gt; C1 -&gt; C3</code>; it crosses a browser redirect and framework template lookup, rather than one direct Python call. In normal operation the root template directory at settings lines 82-84 takes precedence.</p>
+<p><strong>Likely false positive for modification:</strong> <code>monitor/urls.py</code> is in the CIS because it imports the view and owns the redirect destination. Inspection shows that the existing route can remain unchanged when the warning is selected by a query flag. The later diff confirms this prediction: it belongs in FPIS for changed-file accounting, while remaining a retest target.</p>
+<p><strong>Possible missing dependency / potential DIS:</strong> a pure Python AST pass cannot resolve the string-selected app-local confirmation template or prove that the template’s <code>request</code> variable exists. Manual inspection adds the alternate template to the CIS before comparison and checks <code>settings_default.py:77</code> for the request context processor. It is a potential blind spot, <strong>not an actual DIS</strong>. The final DIS is empty. Neither finding warrants pretending a new Python call edge exists.</p>
+<h2>B5. Effort, risk and tool reflection</h2>
+<p><strong>Change size estimate:</strong> 4 technical files to modify (view, two templates, tests), plus 2 documentation files: <strong>6 modifications</strong>. Retest 7 unchanged context files: route configuration, <code>monitor/forms.py</code>, <code>monitor/models.py</code>, <code>settings_default.py</code>, <code>templates/base.html</code>, <code>monitor/templates/monitor/subscribe_email.txt</code>, and the production subscription form. These counts overlap at workflow level, so they are file counts, not numbers of independent test cases.</p>
+<p><strong>Risk: medium.</strong> The patch is small and has no schema migration, but it combines persistent state, an unreliable external service, an HTTP redirect and two template-loading paths. A wrong message can invite repeat subscriptions; an overly broad exception catch can hide unrelated faults. Preserve save-before-delivery ordering, catch the intended SMTP/connection failures, treat zero messages as failure, and keep the warning flag display-only. Configuring an email server, automatic retries, duplicate prevention and daily-alert behavior are outside this CR.</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Estimated student effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read baseline and reproduce failure</td>
+<td>0.75 h</td>
+</tr>
+<tr>
+<td>Trace dependencies and check template configuration</td>
+<td>0.75 h</td>
+</tr>
+<tr>
+<td>Implement the scoped view/template repair</td>
+<td>0.75 h</td>
+</tr>
+<tr>
+<td>Add and run regression tests</td>
+<td>1.25 h</td>
+</tr>
+<tr>
+<td>Browser and saved-record checks</td>
+<td>0.50 h</td>
+</tr>
+<tr>
+<td>Update user/developer documentation</td>
+<td>0.50 h</td>
+</tr>
+<tr>
+<td>Review and prepare the change PR</td>
+<td>0.50 h</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>5.00 h</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is a retrospective judgment estimate for a student familiar with the supplied environment, not a measured prediction or a claim about actual time spent. It excludes initial legacy-runtime setup and lecturer response time.</p>
+<table>
+<thead>
+<tr>
+<th>Tool / technique</th>
+<th>Strength for this CR</th>
+<th>Limitation for this CR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 2.7 AST extractor</td>
+<td>Reproducible syntax inventory of the actual legacy snapshot without executing it; captures call/route/template-name clues.</td>
+<td>Does not resolve wildcard imports, ORM dispatch, decorators or template loaders. Its manually selected strings are not exhaustive; the custom tool itself needs review.</td>
+</tr>
+<tr>
+<td>Git history and blame</td>
+<td>Locates the handler’s origin and shows earlier view/route/template co-changes.</td>
+<td>Older broad refactors can overstate coupling; missing history cannot prove independence or causation.</td>
+</tr>
+<tr>
+<td>AI assistant</td>
+<td>Helps propose candidate components, explain relationships and check coverage against the brief.</td>
+<td>Can invent edges or overstate confidence. All suggestions and the AI-assisted extractor are disclosed; source verification and student understanding are still required.</td>
+</tr>
+</tbody>
+</table>
+<h2>Retrospective implementation comparison and verification</h2>
+<p>The reconstructed candidates were recorded in analysis commit <code>f4e9dfc</code> before this workflow created the comparison artifact; prior implementation knowledge is disclosed above. The <a href="evidence/implementation-diff.txt">implementation diff</a> compares only <code>3d58b30..2e8139e</code>. It shows 4 technical files plus 2 documentation files changed, 1 technical candidate unmodified and no technical DIS. No other fix PR is included.</p>
+<p>The existing PR #11 <a href="https://github.com/yy-y22/malaysiacrime/actions/runs/47122846846">hosted Docker run</a> records <strong>78 tests, OK</strong> for <code>2e8139e</code>: 73 existing tests plus 5 new regression tests. The <a href="evidence/pr11-hosted-tests.log">preserved log</a> is implementation verification performed earlier, not evidence that this impact analysis preceded implementation. The <a href="evidence/pr11-regression-before.log">before-fix log</a> records the missing-<code>smtplib</code> failure and unsuccessful warning/zero-send assertions.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected implemented behavior</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMTP failure</td>
+<td>One saved subscription, warning redirect, no error page.</td>
+<td>PR #11 regression and browser evidence.</td>
+</tr>
+<tr>
+<td>Connection failure</td>
+<td>Same saved-record and warning behavior.</td>
+<td><code>SubscriptionEmailFailureTestCase.test_connection_failure_preserves_subscription</code>.</td>
+</tr>
+<tr>
+<td>Zero messages sent</td>
+<td>Warning, while retaining the record.</td>
+<td><code>test_zero_emails_sent_shows_warning</code>.</td>
+</tr>
+<tr>
+<td>Successful delivery</td>
+<td>One saved subscription and normal confirmation.</td>
+<td><code>test_success_shows_confirmation_without_warning</code>.</td>
+</tr>
+<tr>
+<td>Invalid email</td>
+<td>No save and no subscriber email.</td>
+<td><code>test_invalid_email_does_not_save_or_send</code>.</td>
+</tr>
+<tr>
+<td>Both template-loader paths</td>
+<td>Same correct outcome message.</td>
+<td>Failure helper checks production and app-local templates.</td>
+</tr>
+<tr>
+<td>Refresh the done page</td>
+<td>Read-only GET does not create a record.</td>
+<td>Existing route is generic template rendering; preserved browser workflow and source check.</td>
+</tr>
+</tbody>
+</table>
+<p>The analysis-only branch also passed a fresh run of the existing <strong>73 baseline tests</strong>; see <a href="evidence/analysis-branch-tests.log">its local test log</a>. This verifies that this branch still contains the baseline application, not PR #11’s five added tests. The <a href="evidence/validation.txt">analysis validator</a> checks source excerpts, set arithmetic, links, image integrity and the analysis-only change boundary.</p>
+<p>The earlier browser checks used a temporary database and an in-memory email backend; no real email was sent. Screenshots below are preserved from that implementation check, not newly created pre-change evidence.</p>
+<p><img alt="Earlier PR #11 browser check: saved subscription with email-failure warning" src="evidence/pr11-subscription-failure.png" /></p>
+<p><img alt="Earlier PR #11 browser check: successful confirmation" src="evidence/pr11-subscription-success.png" /></p>
+<h2>Eligibility, student review and submission checklist</h2>
+<ul>
+<li>[x] Correct group fork and fixed snapshots recorded.</li>
+<li>[x] Branch named <code>assignment_osman</code>; matric folder <code>23103329</code>.</li>
+<li>[x] Osman confirmed exclusive group ownership of this CR in the chat.</li>
+<li>[x] A1-A4 and B1-B5 drafted with source evidence, two techniques, graphs and AI disclosure.</li>
+<li>[ ] Lecturer explicitly accepts retrospective use; record the reply before submission.</li>
+<li>[ ] Osman reviews the report, checks terminology against Chapter 6 and can explain the hand trace and sets.</li>
+<li>[ ] Open the analysis-only assignment PR against <code>master</code> with this full report as its description.</li>
+<li>[ ] Add <code>suhadaudd11</code> as reviewer or assignee and verify the request succeeded before <strong>11 December 2026, 11:59 PM (Malaysia time)</strong>.</li>
+<li>[ ] Verify evidence-image links on the published PR.</li>
+</ul>
+<p>If retrospective use is rejected, do not submit this CR as a compliant pre-implementation assignment. Preserve the work and choose an untouched CR. No PR merge or deployment is part of this submission.</p></main>

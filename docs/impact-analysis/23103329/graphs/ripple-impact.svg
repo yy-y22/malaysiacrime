@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="800" viewBox="0 0 1270 800" role="img" aria-label="Ripple impact - reconstructed candidate set">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#49617c"/></marker><marker id="flag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a24956"/></marker></defs>
+<rect width="1270" height="800" fill="#f7f9fc"/>
+<text x="30" y="42" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#192b43">Ripple impact - reconstructed candidate set</text>
+<text x="30" y="75" font-family="Arial,sans-serif" font-size="17" fill="#49617c">Snapshot 3d58b30 | Arrows: changed surface -&gt; potentially affected consumer; file-level scope.</text>
+<text x="30" y="135" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#192b43">LEVEL 0 - SIS</text>
+<text x="470" y="135" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#192b43">LEVEL 1</text>
+<text x="910" y="135" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#192b43">LEVEL 2</text>
+<rect x="30" y="180" width="330" height="125" rx="10" fill="#fff0ed" stroke="#a24956" stroke-width="2"/>
+<text x="48" y="209" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">S1 - monitor/views.py</text>
+<text x="48" y="237" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">subscribe(): modify</text>
+<text x="48" y="260" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">failure/redirect behavior</text>
+<rect x="30" y="460" width="330" height="125" rx="10" fill="#fff0ed" stroke="#a24956" stroke-width="2"/>
+<text x="48" y="489" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">S2 - production done template</text>
+<text x="48" y="517" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">templates/monitor/</text>
+<text x="48" y="540" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">subscribe_done.html: modify</text>
+<rect x="470" y="180" width="330" height="125" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="488" y="209" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">C1 - monitor/urls.py</text>
+<text x="488" y="237" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">callable consumer + done route</text>
+<text x="488" y="260" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">retest only / later FPIS</text>
+<rect x="470" y="460" width="330" height="125" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="488" y="489" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">C2 - monitor/tests.py</text>
+<text x="488" y="517" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">HTTP and response consumer</text>
+<text x="488" y="540" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">modify regression coverage</text>
+<rect x="910" y="180" width="330" height="125" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="928" y="209" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">C3 - app-local done template</text>
+<text x="928" y="237" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">monitor/templates/monitor/</text>
+<text x="928" y="260" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">subscribe_done.html: modify</text>
+<path d="M360 240 L470 240" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="359" y="206" width="113.39999999999999" height="24" rx="4" fill="#f7f9fc"/>
+<text x="365" y="223" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">export/config</text>
+<path d="M800 240 L910 240" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="798" y="206" width="129.0" height="24" rx="4" fill="#f7f9fc"/>
+<text x="804" y="223" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">template lookup</text>
+<path d="M360 275 L410 275 L410 490 L470 490" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="359" y="380" width="113.39999999999999" height="24" rx="4" fill="#f7f9fc"/>
+<text x="365" y="397" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">HTTP behavior</text>
+<path d="M360 525 L470 525" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="359" y="532" width="129.0" height="24" rx="4" fill="#f7f9fc"/>
+<text x="365" y="549" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">rendered output</text>
+<path d="M195 305 L195 460" fill="none" stroke="#a24956" stroke-width="2.4" marker-end="url(#flag)" stroke-dasharray="7 5"/>
+<rect x="204" y="363" width="175.79999999999998" height="24" rx="4" fill="#f7f9fc"/>
+<text x="210" y="380" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">proposed outcome flag</text>
+<text x="30" y="655" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">Solid: source-checked imports, HTTP contracts or framework configuration. All nodes were AI-suggested and source-checked.</text>
+<text x="30" y="685" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">Dashed: proposed warning-display data flow; not present in the baseline. Template lookup is manually verified, not AST-resolved.</text>
+<text x="30" y="715" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">Level-2 hand trace: S1 -&gt; C1 -&gt; C3, with test template directories cleared. See report B4 for the redirect boundary.</text>
+<text x="30" y="745" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">Technical sets: SIS 2 | CIS 5 | actual modified 4 | unmodified candidate 1 | discovered 0. Documentation is counted separately.</text>
+</svg>

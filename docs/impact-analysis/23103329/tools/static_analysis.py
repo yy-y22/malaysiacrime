@@ -87,7 +87,7 @@ def analyse():
 def main():
     result = analyse()
     if '--json' in sys.argv:
-        print(json.dumps(result, indent=2, sort_keys=True))
+        print(json.dumps(result, indent=2, sort_keys=True, separators=(',', ': ')))
         return
     print('STATIC ANALYSIS: Python 2.7 ast (custom deterministic extractor)')
     print('Snapshot: ' + result['snapshot'])
@@ -102,7 +102,7 @@ def main():
                 continue
             if row['kind'] == 'function' and path == 'monitor/views.py' and row['value'] != 'subscribe':
                 continue
-            print('  L%-3s %-16s %-12s %s' % (row['line'], row['kind'], row['scope'], row['value'].replace('\n', '\\n')))
+            print(('  L%-3s %-16s %-12s %s' % (row['line'], row['kind'], row['scope'], row['value'].replace('\n', '\\n'))).rstrip())
     print('\nMissing-import check (manual review of the printed inventory):')
     print('  monitor/views.py:33 names smtplib.SMTPException; no smtplib import above.')
     print('  This last observation is manually verified, not a name-resolution result.')

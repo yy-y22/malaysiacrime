@@ -1,0 +1,9 @@
+.............................................................../tmp/osman-cr-runtime/Markdown-2.0.3/markdown/__init__.py:396: FutureWarning: The behavior of this method will change in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  if newRoot:
+..........
+----------------------------------------------------------------------
+Ran 73 tests in 8.180s
+
+OK
+Creating test database for alias 'default'...
+Destroying test database for alias 'default'...

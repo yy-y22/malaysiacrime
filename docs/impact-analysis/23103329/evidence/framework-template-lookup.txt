@@ -1,0 +1,33 @@
+Dependency source: Django 1.3.1, django/views/generic/simple.py
+This is framework source, not a file from the repository snapshots.
+
+   1 | from django.template import loader, RequestContext
+   2 | from django.http import HttpResponse, HttpResponseRedirect, HttpResponsePermanentRedirect, HttpResponseGone
+   3 | from django.utils.log import getLogger
+   4 |
+   5 | import warnings
+   6 | warnings.warn(
+   7 |     'Function-based generic views have been deprecated; use class-based views instead.',
+   8 |     PendingDeprecationWarning
+   9 | )
+  10 |
+  11 | logger = getLogger('django.request')
+  12 |
+  13 |
+  14 | def direct_to_template(request, template, extra_context=None, mimetype=None, **kwargs):
+  15 |     """
+  16 |     Render a given template with any extra URL parameters in the context as
+  17 |     ``{{ params }}``.
+  18 |     """
+  19 |     if extra_context is None: extra_context = {}
+  20 |     dictionary = {'params': kwargs}
+  21 |     for key, value in extra_context.items():
+  22 |         if callable(value):
+  23 |             dictionary[key] = value()
+  24 |         else:
+  25 |             dictionary[key] = value
+  26 |     c = RequestContext(request, dictionary)
+  27 |     t = loader.get_template(template)
+  28 |     return HttpResponse(t.render(c), mimetype=mimetype)
+  29 |
+  30 | def redirect_to(request, url, permanent=True, query_string=False, **kwargs):

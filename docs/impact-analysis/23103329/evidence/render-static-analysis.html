@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Static analysis - actual baseline output</title><style>body{margin:0;background:#f3f6fa;color:#14253d;font-family:Arial,sans-serif}.sheet{padding:30px}h1{font-size:25px;margin:0 0 12px}p{font-size:16px;line-height:1.45;margin:0 0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #bccbdb;border-radius:8px;padding:22px;font-family:Menlo,monospace;font-size:15px;line-height:1.5;margin:0}footer{font-size:14px;margin-top:15px;color:#425972}</style><main class="sheet"><h1>Static analysis - actual baseline output</h1><p>Python 2.7 AST extraction. Screenshot of the saved transcript; no application code was executed.</p><pre>Command: python2 docs/impact-analysis/23103329/tools/static_analysis.py
+
+STATIC ANALYSIS: Python 2.7 ast (custom deterministic extractor)
+Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
+Python: 2.7.18
+Parsed Python files: 43; parse errors: 0
+Call syntax is NOT proof of a resolved runtime dependency.
+Wildcard imports and string/template links require manual tracing.
+
+monitor/views.py
+  L1   from_import      &lt;module&gt;     datetime.datetime
+  L2   from_import      &lt;module&gt;     uuid.uuid1
+  L4   from_import      &lt;module&gt;     django.contrib.sites.models.Site
+  L5   from_import      &lt;module&gt;     django.core.mail.send_mail
+  L6   from_import      &lt;module&gt;     django.core.urlresolvers.reverse
+  L7   from_import      &lt;module&gt;     django.http.Http404
+  L8   from_import      &lt;module&gt;     django.shortcuts.get_object_or_404
+  L8   from_import      &lt;module&gt;     django.shortcuts.redirect
+  L8   from_import      &lt;module&gt;     django.shortcuts.render_to_response
+  L9   from_import      &lt;module&gt;     django.template.Context
+  L9   from_import      &lt;module&gt;     django.template.RequestContext
+  L9   from_import      &lt;module&gt;     django.template.Template
+  L10  from_import      &lt;module&gt;     django.template.loader.get_template
+  L12  from_import      &lt;module&gt;     models.Moniton
+  L13  from_import      &lt;module&gt;     forms.SubscribeForm
+  L16  function         &lt;module&gt;     subscribe
+  L16  relevant_string  subscribe    monitor/subscribe.html
+  L17  relevant_string  subscribe    \n    Subscribe to monitor an area.\n
+  L21  call_syntax      subscribe    form_class
+  L22  call_syntax      subscribe    form.is_valid
+  L23  call_syntax      subscribe    form.save
+  L24  call_syntax      subscribe    uuid1
+  L25  call_syntax      subscribe    moniton.save
+  L29  call_syntax      subscribe    send_mail
+  L31  call_syntax      subscribe    &lt;dynamic&gt;.render
+  L31  call_syntax      subscribe    Context
+  L31  call_syntax      subscribe    get_template
+  L31  relevant_string  subscribe    monitor/subscribe_email.txt
+  L33  except_syntax    subscribe    smtplib.SMTPException
+  L36  call_syntax      subscribe    redirect
+  L36  relevant_string  subscribe    monitor-subscribe-done
+  L38  call_syntax      subscribe    form_class
+  L40  call_syntax      subscribe    HttpResponseRedirect
+  L42  call_syntax      subscribe    RequestContext
+  L45  call_syntax      subscribe    render_to_response
+
+monitor/urls.py
+  L1   from_import      &lt;module&gt;     django.conf.urls.defaults.*
+  L2   from_import      &lt;module&gt;     django.views.generic.simple.direct_to_template
+  L4   from_import      &lt;module&gt;     views.*
+  L7   call_syntax      &lt;module&gt;     patterns
+  L8   call_syntax      &lt;module&gt;     url
+  L8   relevant_string  &lt;module&gt;     monitor-subscribe
+  L9   call_syntax      &lt;module&gt;     url
+  L9   relevant_string  &lt;module&gt;     monitor-subscribe-done
+  L9   relevant_string  &lt;module&gt;     monitor/subscribe_done.html
+  L11  call_syntax      &lt;module&gt;     url
+  L11  relevant_string  &lt;module&gt;     monitor-unsubscribe
+  L12  call_syntax      &lt;module&gt;     url
+  L12  relevant_string  &lt;module&gt;     monitor-unsubscribe-done
+  L12  relevant_string  &lt;module&gt;     monitor/unsubscribe_done.html
+  L14  call_syntax      &lt;module&gt;     url
+  L14  relevant_string  &lt;module&gt;     monitor-info
+</pre><footer>Osman 23103329 | Source: static-analysis.txt | Snapshot: 3d58b307</footer></main>

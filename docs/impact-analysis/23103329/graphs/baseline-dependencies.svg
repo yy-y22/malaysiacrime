@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1000" viewBox="0 0 1220 1000" role="img" aria-label="Baseline dependencies - subscription confirmation">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#49617c"/></marker><marker id="flag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a24956"/></marker></defs>
+<rect width="1220" height="1000" fill="#f7f9fc"/>
+<text x="30" y="42" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#192b43">Baseline dependencies - subscription confirmation</text>
+<text x="30" y="75" font-family="Arial,sans-serif" font-size="17" fill="#49617c">Snapshot 3d58b30 | Arrows: caller/referrer -&gt; dependency. Manual links are labelled.</text>
+<rect x="30" y="170" width="330" height="130" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="48" y="199" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">monitor/urls.py</text>
+<text x="48" y="227" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">imports views.* (L4)</text>
+<text x="48" y="250" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">binds subscribe (L8)</text>
+<text x="48" y="273" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">done template identifier (L9)</text>
+<rect x="440" y="170" width="330" height="130" rx="10" fill="#fff0ed" stroke="#a24956" stroke-width="2"/>
+<text x="458" y="199" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">monitor/views.py:subscribe</text>
+<text x="458" y="227" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">saves the record (L23-25)</text>
+<text x="458" y="250" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">sends mail (L29-32)</text>
+<text x="458" y="273" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">redirects to done (L36)</text>
+<rect x="850" y="150" width="330" height="190" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="868" y="179" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">Providers used by subscribe</text>
+<text x="868" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">SubscribeForm / Moniton</text>
+<text x="868" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">django.core.mail.send_mail</text>
+<text x="868" y="253" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">confirmation email template</text>
+<text x="868" y="276" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">Syntax + manual verification</text>
+<rect x="30" y="440" width="330" height="100" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="48" y="469" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">Django direct_to_template</text>
+<text x="48" y="497" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">done-route binding (urls L9)</text>
+<text x="48" y="520" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">framework lookup; manual</text>
+<rect x="440" y="440" width="330" height="100" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="458" y="469" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">Template loader settings</text>
+<text x="458" y="497" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">filesystem first, then apps</text>
+<text x="458" y="520" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">settings_default.py L58-60</text>
+<rect x="850" y="420" width="330" height="110" rx="10" fill="#fff0ed" stroke="#a24956" stroke-width="2"/>
+<text x="868" y="449" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">Production confirmation</text>
+<text x="868" y="477" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">templates/monitor/</text>
+<text x="868" y="500" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">subscribe_done.html (SIS)</text>
+<rect x="850" y="630" width="330" height="120" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="868" y="659" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">App-local confirmation</text>
+<text x="868" y="687" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">monitor/templates/monitor/</text>
+<text x="868" y="710" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">subscribe_done.html</text>
+<text x="868" y="733" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">selected by isolated tests</text>
+<rect x="850" y="830" width="330" height="75" rx="10" fill="#ffffff" stroke="#a8b9cd" stroke-width="2"/>
+<text x="868" y="859" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#192b43">templates/base.html</text>
+<text x="868" y="887" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#192b43">production template extends it</text>
+<path d="M360 235 L440 235" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="359" y="129" width="136.8" height="24" rx="4" fill="#f7f9fc"/>
+<text x="365" y="146" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">callable binding</text>
+<path d="M770 235 L850 235" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="769" y="118" width="105.6" height="24" rx="4" fill="#f7f9fc"/>
+<text x="775" y="135" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">calls / data</text>
+<path d="M195 300 L195 440" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="204" y="363" width="90.0" height="24" rx="4" fill="#f7f9fc"/>
+<text x="210" y="380" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">done route</text>
+<path d="M360 490 L440 490" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="360" y="395" width="90.0" height="24" rx="4" fill="#f7f9fc"/>
+<text x="366" y="412" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">loads name</text>
+<path d="M770 475 L850 475" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="769" y="441" width="58.8" height="24" rx="4" fill="#f7f9fc"/>
+<text x="775" y="458" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">normal</text>
+<path d="M730 540 L730 690 L850 690" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="729" y="613" width="113.39999999999999" height="24" rx="4" fill="#f7f9fc"/>
+<text x="735" y="630" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">test fallback</text>
+<path d="M1180 475 L1200 475 L1200 867 L1180 867" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1024" y="773" width="105.6" height="24" rx="4" fill="#f7f9fc"/>
+<text x="1030" y="790" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">extends (L1)</text>
+<path d="M605 170 L605 115 L195 115 L195 170" fill="none" stroke="#49617c" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="259" y="91" width="246.0" height="24" rx="4" fill="#f7f9fc"/>
+<text x="265" y="108" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#192b43">named redirect lookup (manual)</text>
+<text x="30" y="940" font-family="Arial,sans-serif" font-size="17" font-weight="normal" fill="#192b43">The view and production confirmation are the two starting targets (SIS).</text>
+<text x="30" y="968" font-family="Arial,sans-serif" font-size="17" font-weight="normal" fill="#192b43">Provider calls do not make those providers downstream consumers. No outcome flag exists in this baseline.</text>
+</svg>

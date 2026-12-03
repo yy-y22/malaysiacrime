@@ -1,0 +1,16 @@
+Snapshot: 2e8139e4a7ca6acc3f11025595888754b0a5ce62
+Path: templates/monitor/subscribe_done.html
+
+   1 | {% extends "base.html" %}
+   2 |
+   3 | {% block title %}Monitor Service{% endblock %}
+   4 |
+   5 | {% block content %}
+   6 |     <div class="span-24 last" style="margin: 30px 0px;">
+   7 |         {% if request.GET.email_failed == '1' %}
+   8 |         <h4 role="alert">Your subscription has been saved, but we could not send the confirmation email. You do not need to subscribe again.</h4>
+   9 |         {% else %}
+  10 |         <h4>Thank you for subscribing to Malaysia Crime Monitor service. Please check your inbox for a confirmation email.</h4>
+  11 |         {% endif %}
+  12 |     </div>
+  13 | {% endblock %}

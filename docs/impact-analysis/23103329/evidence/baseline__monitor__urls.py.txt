@@ -3,16 +3,16 @@ Path: monitor/urls.py
 
    1 | from django.conf.urls.defaults import *
    2 | from django.views.generic.simple import direct_to_template
-   3 | 
+   3 |
    4 | from views import *
-   5 | 
-   6 | 
+   5 |
+   6 |
    7 | urlpatterns = patterns('',
    8 |     url(r'^subscribe/$', subscribe, name='monitor-subscribe'),
    9 |     url(r'^subscribe/done/$', direct_to_template, {'template': 'monitor/subscribe_done.html'}, name='monitor-subscribe-done'),
-  10 | 
+  10 |
   11 |     url(r'^unsubscribe/(?P<uuid>[\w\d]{32})/$', unsubscribe, name='monitor-unsubscribe'),
   12 |     url(r'^unsubscribe/done/$', direct_to_template, {'template': 'monitor/unsubscribe_done.html'}, name='monitor-unsubscribe-done'),
-  13 | 
+  13 |
   14 |     url(r'^info/(?P<uuid>[\w\d]{32})/$', information, name='monitor-info'),
   15 | )

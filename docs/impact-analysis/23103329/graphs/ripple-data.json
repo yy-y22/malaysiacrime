@@ -1,0 +1,79 @@
+{
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "nodes": [
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/views.py",
+      "evidence": "AST lines 16,23-36; baseline source verified",
+      "id": "S1",
+      "level": 0,
+      "type": "SIS"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "templates/monitor/subscribe_done.html",
+      "evidence": "baseline line7 unconditional email promise",
+      "id": "S2",
+      "level": 0,
+      "type": "SIS"
+    },
+    {
+      "action": "retest only",
+      "ai_suggested": true,
+      "component": "monitor/urls.py",
+      "evidence": "wildcard import at4; callable binding at8; done template binding at9",
+      "id": "C1",
+      "level": 1,
+      "type": "call/configuration"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/tests.py",
+      "evidence": "baseline MonitonTestCase.test_post_subscribe at33-52 sends request and follows redirect",
+      "id": "C2",
+      "level": 1,
+      "type": "call/data"
+    },
+    {
+      "action": "modify",
+      "ai_suggested": true,
+      "component": "monitor/templates/monitor/subscribe_done.html",
+      "evidence": "done template string monitor/urls.py:9; app loader settings_default.py:60; tests disable TEMPLATE_DIRS at monitor/tests.py:24",
+      "id": "C3",
+      "level": 2,
+      "type": "configuration"
+    }
+  ],
+  "edges": [
+    {
+      "from": "S1",
+      "to": "C1",
+      "type": "export/configuration"
+    },
+    {
+      "from": "C1",
+      "to": "C3",
+      "type": "manual template configuration"
+    },
+    {
+      "from": "S1",
+      "to": "C2",
+      "type": "HTTP behavior"
+    },
+    {
+      "from": "S2",
+      "to": "C2",
+      "type": "rendered output"
+    }
+  ],
+  "proposed_edges": [
+    {
+      "from": "S1",
+      "to": "S2",
+      "type": "outcome flag, not baseline"
+    }
+  ]
+}

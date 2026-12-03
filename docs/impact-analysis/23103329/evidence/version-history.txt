@@ -51,7 +51,7 @@ $ git blame -L 20,36 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.p
 897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 23)             moniton = form.save(commit=False)
 51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 24)             moniton.uuid = uuid1().hex # uuid used for unsubscribe.
 897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 25)             moniton.save()
-897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 26) 
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 26)
 51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 27)             # Send notification email.
 27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 28)             try:
 27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 29)                 send_mail(
@@ -60,7 +60,7 @@ $ git blame -L 20,36 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.p
 27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 32)                     'noreply@malaysiacrime.com', [moniton.email])
 27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 33)             except smtplib.SMTPException, e:
 27e3aefd (Kegan Gan 2009-10-31 15:43:24 +0800 34)                 pass # Email sending is unreliable service anyway. So don't bother handling it.
-897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 35) 
+897025f6 (Kegan Gan 2009-05-20 18:49:31 +0800 35)
 51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 36)             return redirect('monitor-subscribe-done')
 
 $ git log --format=%h %s --name-only 3d58b3077520bdec4b0a13905119274adba012d1 -- README.md docs/ARCHITECTURE.md

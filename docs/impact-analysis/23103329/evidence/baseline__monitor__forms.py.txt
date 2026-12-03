@@ -2,10 +2,10 @@ Snapshot: 3d58b3077520bdec4b0a13905119274adba012d1
 Path: monitor/forms.py
 
    1 | from django import forms
-   2 | 
+   2 |
    3 | from models import Moniton
-   4 | 
-   5 | 
+   4 |
+   5 |
    6 | class SubscribeForm(forms.ModelForm):
    7 |     """
    8 |     Form for subscribing to monitor.
@@ -17,7 +17,7 @@ Path: monitor/forms.py
   14 |     bottom = forms.FloatField(widget=forms.HiddenInput())
   15 |     left   = forms.FloatField(widget=forms.HiddenInput())
   16 |     zoom   = forms.IntegerField(widget=forms.HiddenInput())
-  17 | 
+  17 |
   18 |     class Meta(object):
   19 |         model = Moniton
   20 |         exclude = ['registered', 'uuid', 'created_at', 'updated_at']
