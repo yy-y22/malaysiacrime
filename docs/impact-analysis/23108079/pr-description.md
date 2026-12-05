@@ -4,7 +4,7 @@
 
 All five URL configuration files in MalaysiaCrime (`urls.py` and the `urls.py` of `crime`, `main`, `monitor` and `feeds`) are written with the Django 1.x routing API: `from django.conf.urls.defaults import *`, `patterns()`, views given as strings, `direct_to_template` and the old `feed()` view with a `feed_dict`. This CR rewrites them with `path()`, `re_path()` and `include()` from `django.urls` and `TemplateView`, so that every page keeps its current address and URL name on Django 5.2 LTS, which is the target our group chose for Show Progress 3 (Direction A). This is a CR I wrote myself for our migration, so it has no issue link.
 
-I classify it as adaptive maintenance. Under ISO/IEC 14764, adaptive maintenance modifies the software so it stays usable in a changed or changing environment. The routing works on Django 1.3.1, so it is not a fault fix, but the environment around it has moved on: Django 1.3 has had no security fixes since 2013, Python 2.7 since 2020, and every routing API that our URL files use has been removed from current Django. The change is forced by the new platform, not by a new user requirement, which is why it is adaptive and not perfective.
+I classify it as adaptive maintenance, which ISO/IEC 14764 describes as modifying the software so it stays usable in a changed or changing environment. The routing works on Django 1.3.1, so it is not a fault fix, but the environment around it has moved on: Django 1.3 has had no security fixes since 2013, Python 2.7 since 2020, and every routing API that our URL files use has been removed from current Django. The change is forced by the new platform, not by a new user requirement, which is why it is adaptive and not perfective.
 
 The behaviour of the running system changes in two ways. First, on the target Django the current URL files cannot even be imported. I checked this with a small script in a Python 3.12 virtual environment with Django 5.2: the very first line of every `urls.py` fails with `ModuleNotFoundError: No module named 'django.conf.urls.defaults'`, so Django cannot build its URL resolver and no page loads at all. After the change, every page resolves again. Second, the new patterns match URLs more strictly. The old regexes in `main/urls.py` and `feeds/urls.py` do not escape the dot and `feeds/urls.py` is not anchored, so today the legacy app in our Docker container returns `200` for made-up addresses like `/robotsXtxt`, `/iconsXjs`, `/sitemapXxml` and `/feeds/latestXxml`. With `path('robots.txt', ...)` those return `404`, and the real addresses keep working.
 
@@ -69,11 +69,11 @@ I ran pyan3 in a Python 3.12 virtual environment on the five URL files, the thre
 - `feeds.urls` uses the `feeds` dictionary and the three feed classes `LatestEntries`, `CommentedEntries` and `UpdatedEntries`
 - `CommentedEntries.items` and `recent_commented` both go through `recently_commented()` to `Crime`
 
-The gaps in the graph matter too. pyan3 printed `monitor\views.py:33: multiple exception types must be parenthesized; leaving this file out of the analysis`, because line 33 still uses the Python 2 form `except smtplib.SMTPException, e:`. So `monitor.urls` has no arrows at all and disappears from the graph, even though it routes to three views. The root `urls.py` also has no arrows, because it includes the app URL files as strings (`include('main.urls')`) and pyan3 only follows real Python names.
+The graph also has gaps. pyan3 printed `monitor\views.py:33: multiple exception types must be parenthesized; leaving this file out of the analysis`, because line 33 still uses the Python 2 form `except smtplib.SMTPException, e:`. So `monitor.urls` has no arrows at all and disappears from the graph, even though it routes to three views. The root `urls.py` also has no arrows, because it includes the app URL files as strings (`include('main.urls')`) and pyan3 only follows real Python names.
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-1-pyan3-graph.png?raw=true" width="750" alt="b2-1-pyan3-graph">
 
-*Figure 3: pyan3 usage graph of the URL, view, feed and model modules (unconnected nodes hidden)*
+*Figure 3: The pyan3 command with its warning about `monitor/views.py`, and the usage graph of the URL, view, feed and model modules (unconnected nodes hidden)*
 
 ### Tool 2: grep keyword search (data dependency on URL names)
 
@@ -153,7 +153,7 @@ The graph shows the ripple from the SIS outwards. Red is the SIS, orange is modi
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b3-ripple-graph.png?raw=true" width="850" alt="b3-ripple-graph">
 
-*Figure 7: Ripple effect graph from the SIS (the source is `b3-ripple-graph.dot` in the same folder)*
+*Figure 7: Ripple effect graph from the SIS, drawn in diagrams.net (the source is `b3-ripple-graph.drawio` in the same folder)*
 
 ## B4. Check your estimate
 
@@ -196,7 +196,7 @@ For retesting we already have the 73 tests from WP6, which all pass on the legac
 
 ### Risk: medium
 
-The edits themselves are mostly mechanical, and keeping every path and URL name the same keeps the ripple to the files listed above. I still rate the risk as medium for three reasons. Routing is the entry point for every page, so one bad import or pattern in any `urls.py` stops the whole site from loading, not just one page. The four test files that use `urls =` have to be changed as part of the same CR, so part of the safety net is being edited at the same time as the code it protects. And some dependencies cannot be checked by tests at all, like the links in emails we already sent. It is not high, because no data or database schema changes and the URL layer is small (5 files, 25 patterns).
+The edits themselves are mostly mechanical, and keeping every path and URL name the same keeps the ripple to the files listed above. I still rate the risk as medium for three reasons. Routing is the entry point for every page, so one bad import or pattern in any `urls.py` stops every page on the site from loading. The four test files that use `urls =` have to be changed as part of the same CR, so part of the safety net is being edited at the same time as the code it protects. And some dependencies cannot be checked by tests at all, like the links in emails we already sent. It is not high, because no data or database schema changes and the URL layer is small (5 files, 25 patterns).
 
 ### Tool reflection
 
@@ -205,4 +205,4 @@ The edits themselves are mostly mechanical, and keeping every path and URL name 
 | pyan3 | It builds a real usage graph from the source, resolved the `from views import *` star imports, and found the link from `main/urls.py` to the `Crime` model through `crime_infodict` that I would have missed | It parses with Python 3, so it skipped `monitor/views.py` because of the Python 2 `except` syntax. It cannot see string references such as `include('main.urls')` or templates, so the root URLconf had no arrows, and following its arrows gave the `recently_commented()` false positive |
 | grep | It finds the dependencies that live in strings, such as URL names in HTML and in the plain-text email templates, which no Python tool can see | It does not understand context, so it matched tags inside comments, and it misses paths written out as plain text (the DIS in B4). I had to check every match by hand |
 | git log | It showed that `feeds/urls.py` was created together with the feed templates, which led me to the slug-based template names, and that the URL files have not changed since 2010 | The history is old and thin (the URL files changed rarely), co-change is not proof of a dependency, and it lists files that no longer exist |
-| AI assistant | It knew which Django version removed each feature and found several dependencies quickly, such as `TestCase.urls`, the uuid converter format and `MEDIA_URL` in `icons.js` | It cannot run the code, so nothing it said counted until I checked it in the file, in the Django source in the container, or with the Django 5.2 check script |
+| AI assistant | It knew which Django version removed each feature and found several dependencies quickly, such as `TestCase.urls`, the uuid converter format and `MEDIA_URL` in `icons.js` | Its answers sound just as sure when they are wrong, so nothing it said counted until I checked it in the file, in the Django source in the container, or with the Django 5.2 check script |
