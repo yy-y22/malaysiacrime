@@ -1,194 +1,210 @@
-# CR: Replace deprecated URL routing with modern Django URL patterns across all apps
+# CR: New crime reports wait for admin approval before they are shown to the public
 
 ## A1. Describe and classify the CR
 
-All five URL configuration files in MalaysiaCrime (`urls.py` and the `urls.py` of `crime`, `main`, `monitor` and `feeds`) are written with the Django 1.x routing API: `from django.conf.urls.defaults import *`, `patterns()`, views given as strings, `direct_to_template` and the old `feed()` view with a `feed_dict`. This CR rewrites them with `path()`, `re_path()` and `include()` from `django.urls` and `TemplateView`, so that every page keeps its current address and URL name on Django 5.2 LTS, which is the target our group chose for Show Progress 3 (Direction A). This is a CR I wrote myself for our migration, so it has no issue link.
+New crime reports should wait for an admin to approve them before they appear anywhere public: the home page, the Recent pages, the report page itself, the three RSS feeds, the sitemap and the Monitor alert emails. Until then the reporter sees a "waiting for approval" message. I wrote this CR myself, so it has no issue link.
 
-I classify it as adaptive maintenance, which ISO/IEC 14764 describes as modifying the software so it stays usable in a changed or changing environment. The routing works on Django 1.3.1, so it is not a fault fix, but the environment around it has moved on: Django 1.3 has had no security fixes since 2013, Python 2.7 since 2020, and every routing API that our URL files use has been removed from current Django. The change is forced by the new platform, not by a new user requirement, which is why it is adaptive and not perfective.
+Today anyone can post a report without an account, and it goes live straight away (Figure 1). For a crime site that means a fake report, an insult or someone's personal details can be public before anyone checks it. After the change, a new report is only public once an admin ticks it as approved in the admin site, so users and subscribers will notice the difference.
 
-The behaviour of the running system changes in two ways. First, on the target Django the current URL files cannot even be imported. I checked this with a small script in a Python 3.12 virtual environment with Django 5.2: the very first line of every `urls.py` fails with `ModuleNotFoundError: No module named 'django.conf.urls.defaults'`, so Django cannot build its URL resolver and no page loads at all. After the change, every page resolves again. Second, the new patterns match URLs more strictly. The old regexes in `main/urls.py` and `feeds/urls.py` do not escape the dot and `feeds/urls.py` is not anchored, so today the legacy app in our Docker container returns `200` for made-up addresses like `/robotsXtxt`, `/iconsXjs`, `/sitemapXxml` and `/feeds/latestXxml`. With `path('robots.txt', ...)` those return `404`, and the real addresses keep working.
+I classify it as perfective maintenance, which ISO/IEC 14764 describes as changing the software after delivery to give users an enhancement. The current behaviour is not a fault, because the site was built to publish reports straight away and it does that correctly. The environment has not changed either, so this is a new requirement from the site owner and not corrective or adaptive work.
 
-<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/a1-django52-routing-check.png?raw=true" width="800" alt="a1-django52-routing-check">
+<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/a1-report-goes-live.png?raw=true" width="750" alt="a1-report-goes-live">
 
-*Figure 1: Each routing import used by the project, tried on Django 5.2. Only the sitemap view still exists.*
-
-<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/a1-legacy-url-matching.png?raw=true" width="550" alt="a1-legacy-url-matching">
-
-*Figure 2: The legacy app (Django 1.3.1 in Docker) answers addresses that only look like the real ones, because of the unescaped dots.*
+*Figure 1: A test report I posted on the legacy app in Docker shows up on the home page straight after I submit it.*
 
 ## A2. Position impact analysis in the maintenance process
 
-I am using the ISO/IEC 14764 process. Its activities are process implementation, problem and modification analysis, modification implementation, maintenance review and acceptance, migration, and retirement. Impact analysis happens in the problem and modification analysis activity, after the request is received and before anyone edits the code.
+I am using the ISO/IEC 14764 process. Its activities are process implementation, problem and modification analysis, modification implementation, maintenance review and acceptance, migration, and retirement. Impact analysis happens in problem and modification analysis, after the modification request is received and before anyone touches the code.
 
-For this CR the input is the modification request itself (the CR above, already classified as adaptive), plus what we know about the current system: the source code, the README and `docs/ARCHITECTURE.md` that our team wrote in WP2, the 73 tests from WP6, the git history, and the group's decision in the Show Progress 3 planning notes to move to Django 5.2. Because our whole project is a platform move, the later migration activity in ISO/IEC 14764 is also relevant, and this CR is one of the first pieces of it.
+For this CR the input is the modification request (the CR above, classified as perfective) and what we already know about the system: the source code, the README and `docs/ARCHITECTURE.md` that our team wrote in WP2, the 73 tests from WP6, and the git history. The known-issues table in `docs/ARCHITECTURE.md` turned out to matter here, because it says `/admin/` gives an error page in Docker.
 
-The decision this analysis supports is whether the CR can go ahead as a mostly mechanical change that keeps every URL path and every URL name the same, how much work and risk it carries, and what has to be retested. It also affects the order of work in the group. No page can be tested on Django 5.2 until the URL layer imports, so this CR has to be done before the other members can check their ported views in a browser.
+The decision it supports is whether the team should accept the CR and how to build it: an `is_approved` flag on `Crime` like the existing `is_removed` flag, where the alert emails should look for newly approved reports, what has to be retested, and how much effort and risk it carries. It also affects the group, because Gading's search CR and Yun Yu's remove-report CR decide which reports the public can see too, so the order of work matters.
 
 ## A3. Define the impact sets
 
-Starting Impact Set (SIS): the components I expect to change directly, found from the CR before tracing any dependencies. For this CR it is the five URL configuration files: `urls.py`, `crime/urls.py`, `main/urls.py`, `monitor/urls.py` and `feeds/urls.py`.
+Starting Impact Set (SIS): the parts I expect to change directly, found from the CR before following any dependencies. For this CR that is the `Crime` model in `crime/models.py` (new `is_approved` and `approved_at` fields), a new migration, `CrimeAdmin` in `crime/admin.py`, and `create()` in `crime/views.py` with a new "waiting for approval" template.
 
-Candidate Impact Set (CIS): the SIS plus everything that might be affected through a dependency on it, found with tools and by reading the code. For this CR it adds the views the patterns call, everything that looks up a URL by its name (the `{% url %}` tags, `redirect()` calls and `Crime.get_absolute_url()`), the feed classes, the test files that load a URL module directly, and settings such as `ROOT_URLCONF`.
+Candidate Impact Set (CIS): the SIS plus everything that might be affected through a dependency on it. For this CR it adds every place that picks which reports are public (the home page, Recent pages, report page, feeds, sitemap and alert emails), the two forms, the fixtures and the tests that expect a new report to be public at once.
 
-Actual Impact Set (AIS): the components that really get modified once the CR is implemented. We only know it for sure afterwards. I expect it to be the five URL files, `feeds/feeders.py`, `crime/models.py`, the import line in three `views.py` files, the templates with `{% url %}` tags and four test files.
+Actual Impact Set (AIS): what really gets changed once the CR is done. We only know it for sure after the work. I expect it to be the SIS, the views and feeds that filter reports, `send_all.py`, the form `Meta` classes, the fixtures and some tests.
 
-False Positive Impact Set (FPIS): items in the CIS that turn out not to need any change. For this CR one example is `recently_commented()` in `crime/models.py`: pyan3 links it to the feeds, but it only builds a query and has nothing to do with routing.
+False Positive Impact Set (FPIS): items in the CIS that turn out not to need a change. For this CR one example is `clean_icon()` and `ICONS` in `crime/forms.py`: pyan3 shows them inside the form that uses `Crime`, but they only check the icon name.
 
-Discovered Impact Set (DIS): items that the CIS missed but that turn out to need changes during the work. For this CR the most likely source is URL paths written as plain text instead of URL names, such as the `Disallow:` lines in `templates/main/robots.txt` and the `link = "/recent/updated/"` strings in `feeds/feeders.py`, which neither tool connects to the URL files.
+Discovered Impact Set (DIS): items the CIS missed that turn out to need changes during the work. For this CR a likely one is the admin site itself, which crashes in our Docker setup, so admins could not approve anything until it is fixed.
 
 ## A4. Traceability versus dependency analysis
 
-Traceability analysis follows links between different kinds of artifacts, for example from a requirement to the design, the code that implements it and the tests that check it. It answers "which documents and code belong to this requirement". Dependency analysis looks inside the program at how parts rely on each other: which function calls which, where a value is read and written, which files share a name or a setting. It answers "if I change this piece of code, what else in the code is affected".
+Traceability analysis follows links between different kinds of artifacts, for example from a requirement to the design, to the code that implements it and to the tests that check it. It answers "which documents and code belong to this requirement". Dependency analysis looks inside the program at how the parts rely on each other: which function calls which, where a field is read and written, which files change together. It answers "if I change this piece of code, what else in the code is affected".
 
-I mainly rely on dependency analysis. MalaysiaCrime was published in 2009 with no requirements document, no design document and no traceability matrix, and the original developer did not leave a README. The README and architecture overview we have now were written by our team in WP2 and only describe the modules at a high level. So the code is the only reliable record of which page uses which URL. Routing is also a good fit for dependency analysis, because the dependencies are concrete: a pattern points to a view function, and templates and views point back to a pattern by its `name=`. The only traceability I use is light: following a page from its address in a `urls.py` file to the view and template behind it.
+I mainly rely on dependency analysis. MalaysiaCrime came with no requirements document, no design document and no traceability matrix. The README and architecture overview we have now were written by our team in WP2 and only describe the modules at a high level. So the code is the only reliable record of which pages show which reports. This CR is also mostly a data dependency: every query that reads `Crime` for the public has to respect the new flag, and that is something you find by searching the code, not the documents. I use traceability in a light way only, to check the README and `docs/ARCHITECTURE.md` sections that describe posting a report, since those will need a line about approval.
 
 ## B1. Identify the SIS
 
 | # | Component | File path and lines | What changes | How I found it |
 |---|---|---|---|---|
-| 1 | Root URLconf | `urls.py` lines 1, 4-5, 7-21, 23-28 | `defaults` import and `patterns()` replaced by a `urlpatterns` list of `path()`; `include(admin.site.urls)` becomes `admin.site.urls` and `admin.autodiscover()` goes; `django.contrib.comments.urls` becomes `django_comments.urls`; the string view `'django.views.static.serve'` is replaced with the `static()` helper, still only when `DEBUG` is on | Reading the CR, then a keyword search for `django.conf.urls.defaults` (one hit in each of the five files) |
-| 2 | Crime routes | `crime/urls.py` lines 1, 3, 6-11 | `url(r'^show/(?P<id>\d+)/$', ...)` becomes `path('show/<int:id>/', ...)`, `title` uses `<slug:slug>`; `from views import *` becomes `from . import views`, because Python 3 has no implicit relative imports | Keyword search, then tracing the "Report a Crime" link in `templates/base.html` to `crime-create` |
-| 3 | Main routes | `main/urls.py` lines 1, 4, 7, 13-24 | Five `direct_to_template` routes become `TemplateView.as_view(...)`, with `mimetype=` changed to `content_type=` for `icons.js` and `robots.txt`; the unescaped dots in `icons.js$`, `robots.txt$` and `sitemap.xml$` go away with `path()` | Keyword search for `direct_to_template`, and Figure 1, which shows `django.views.generic.simple` no longer exists |
-| 4 | Monitor routes | `monitor/urls.py` lines 1-2, 4, 7-15 | Two `direct_to_template` routes become `TemplateView`; the two uuid routes stay as `re_path()` with the same 32-character pattern (see B4 for why the built-in `<uuid:>` converter cannot be used) | Keyword search, then tracing the Monitor tab in `templates/base.html` |
-| 5 | Feed routes | `feeds/urls.py` lines 1, 3, 6-14 | The single catch-all `(?P<url>.*).xml$` route with the string view `'django.contrib.syndication.views.feed'` and `feed_dict` becomes three explicit routes: `path('latest.xml', LatestEntries())`, `path('commented.xml', ...)` and `path('updated.xml', ...)` | Figure 1 (`feed` no longer exists in `django.contrib.syndication.views`) and reading `feeds/urls.py` |
+| 1 | `Crime` model | `crime/models.py` lines 6-24 | Add `is_approved = BooleanField(default=False)` and `approved_at = DateTimeField(null=True)` next to `is_removed` on line 22 | Reading the CR. The model already has `is_removed` for hiding reports, so I looked at how that flag was added (git log, Tool 3) |
+| 2 | New migration | `crime/migrations/0006_...py` (new file, after `0005_hash_crime_passwords.py`) | South migration that adds the two columns and marks every existing report as approved, so the site does not go empty after deploying | Listing `crime/migrations/` and reading `0002_auto__add_field_crime_is_removed.py`, which did the same for `is_removed` |
+| 3 | `CrimeAdmin` | `crime/admin.py` lines 6-11 | Show `is_approved` in `list_display`, add it to `list_filter`, and add an "Approve selected reports" action that also sets `approved_at` | Reading the CR (the admin is where approval happens), then `crime/admin.py` |
+| 4 | `create()` | `crime/views.py` lines 37-56 | Line 47 `return redirect(crime)` sends the reporter to the public report page. It has to show a "waiting for approval" page instead, because that page will now be hidden | Tracing the "Report a Crime" tab in `templates/base.html` to `/crime/create/` and then to `create()` |
+| 5 | Waiting page | `templates/crime/pending.html` (new file) | Tells the reporter the report was saved and will appear after an admin approves it | Follows from row 4 |
 
-The URL names stay exactly as they are (`crime-show`, `crime-title`, `main-index`, `monitor-unsubscribe` and so on), and so do the paths. That decision keeps the ripple small, because everything that reverses a URL by its name keeps working once the API calls are updated.
-
-Some files that mention URLs are not in the SIS on purpose. The three `views.py` files import `django.core.urlresolvers` (which no longer exists), but they depend on routing rather than define it, so they are level 1 in the CIS. Templates with `{% url %}` tags are also level 1, because they only consume URL names.
+`title()`, which shows a report page, is not in the SIS even though it obviously needs a filter. I found it by following the dependency from the model, so I put it in the CIS with the other places that read `Crime`.
 
 ## B2. Dependency analysis with tools
 
-I used three main techniques: pyan3 as the static analysis tool, a keyword search with `grep` for data dependencies on URL names, and `git log` for co-change history. I used an AI assistant as a fourth, supporting tool and checked everything it said against the code. I also ran two quick dynamic checks (Figures 1 and 2 in A1, and the baseline test run in B5) to confirm what the static tools suggested.
+I used three techniques: pyan3 as the static analysis tool, a keyword search with `grep` for the data dependency on the visibility flag, and `git log` for the history of the `is_removed` flag. I also used an AI assistant as a fourth, supporting tool and checked what it said against the code. A quick dynamic check (Figure 1, Figure 7 and the baseline tests in B5) confirmed what the static tools suggested.
 
 ### Tool 1: pyan3 (static call and usage graph)
 
-I ran pyan3 in a Python 3.12 virtual environment on the five URL files, the three view files, `feeds/feeders.py` and `crime/models.py`, using `--uses` so it draws an arrow from each module or function to whatever it uses. I hid the nodes that had no arrows so the graph fits on screen. The graph shows:
+I ran pyan3 in a Python 3.12 virtual environment on `crime/models.py`, `crime/views.py`, `crime/forms.py`, `crime/admin.py`, `main/views.py`, `main/urls.py`, `feeds/feeders.py` and `monitor/management/commands/send_all.py`, with `--uses` so it draws an arrow from each module or function to what it uses. I hid the boxes that had no arrows so the graph fits on screen. The graph shows that `Crime` is used by:
 
-- `crime.urls` uses `show`, `title`, `create` and `update` in `crime/views.py`, and three of those use the `Crime` model
-- `main.urls` uses `index`, `recent_updated` and `recent_commented`, plus `sitemaps` and `crime_infodict`, which links the sitemap to the `Crime` model
-- `feeds.urls` uses the `feeds` dictionary and the three feed classes `LatestEntries`, `CommentedEntries` and `UpdatedEntries`
-- `CommentedEntries.items` and `recent_commented` both go through `recently_commented()` to `Crime`
+- `show()`, `title()` and `update()` in `crime/views.py`
+- the `Meta` classes of `CrimeCreateForm` and `CrimeUpdateForm`
+- `recently_commented()` in `crime/models.py`, which `recent_commented` in `main/views.py` and `CommentedEntries.items` in `feeds/feeders.py` both call
+- `main.urls` through `crime_infodict` and `sitemaps`, which is the sitemap
+- the `main.views` and `feeds.feeders` modules, and `crime.admin` through `CrimeAdmin`
 
-The graph also has gaps. pyan3 printed `monitor\views.py:33: multiple exception types must be parenthesized; leaving this file out of the analysis`, because line 33 still uses the Python 2 form `except smtplib.SMTPException, e:`. So `monitor.urls` has no arrows at all and disappears from the graph, even though it routes to three views. The root `urls.py` also has no arrows, because it includes the app URL files as strings (`include('main.urls')`) and pyan3 only follows real Python names.
+pyan3 also left a file out. It printed `send_all.py:37: multiple exception types must be parenthesized; leaving this file out of the analysis`, because line 37 still uses the Python 2 form `except smtplib.SMTPException, e:`. That file sends the Monitor alert emails, so the graph misses one of the places that shows reports to the public. The edges to `ICONS` from `clean_icon` are about the crime icon and have nothing to do with this CR.
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-1-pyan3-graph.png?raw=true" width="750" alt="b2-1-pyan3-graph">
 
-*Figure 3: The pyan3 command with its warning about `monitor/views.py`, and the usage graph of the URL, view, feed and model modules (unconnected nodes hidden)*
+*Figure 2: The pyan3 command with its warning about `send_all.py`, and the usage graph (unconnected boxes hidden)*
 
-### Tool 2: grep keyword search (data dependency on URL names)
+### Tool 2: grep keyword search (data dependency on the visibility flag)
 
-Django code and templates refer to a route by the string in its `name=`, which pyan3 cannot see. So I searched for every place that looks up a URL by name, and for the routing settings and test attributes.
+pyan3 shows who uses `Crime`, but not which query decides what the public sees. So I searched for every query on `Crime` and every use of `is_removed`, because each place that hides removed reports will also have to hide unapproved ones.
 
-The first search found 21 `{% url %}` tags in 11 files. Two of the seven in `templates/base.html` are inside `{# ... #}` comments and the one in `templates/comments/posted.html` is inside a `{% comment %}` block, so 18 tags in 10 files are live. Two of the hits are in plain-text email templates (`monitor/templates/monitor/subscribe_email.txt` and `notification_email.txt`), which I would not have looked at otherwise. All the tags use the Django 1.3 form with an unquoted name, for example `{% url crime-update crime.id %}`. From Django 1.5 the name must be quoted, `{% url 'crime-update' crime.id %}`, so all 10 files need a small edit.
+The first search found 16 lines in 8 files. The useful ones are:
 
-The second search found the Python side:
+- `main/views.py` line 17 (`index()`, home page), line 38 (`recent_updated()`) and lines 44 and 60 (`crime_total = Crime.objects.count()` on both Recent pages, which counts every report, even removed ones)
+- `crime/views.py` line 27 (`title()`, the report page), and lines 17 and 62 (`show()` and `update()`, which look up a report by id without any filter)
+- `crime/models.py` line 52 (`recently_commented()`)
+- `feeds/feeders.py` lines 12 and 52 (`LatestEntries` and `UpdatedEntries`)
+- `main/urls.py` line 10 (`crime_infodict`, used by the sitemap)
+- `monitor/management/commands/send_all.py` line 23 (alert emails), which pyan3 skipped
+- `crime/forms.py` lines 43 and 76: both forms list `is_removed` in `exclude`. A Django `ModelForm` includes every model field that is not excluded, so if `is_approved` is not added there, someone could send `is_approved=on` in a handmade POST and approve their own report.
 
-- `crime/models.py` line 33: `@models.permalink` on `get_absolute_url()`, which reverses `crime-title`. Figure 1 shows `permalink` is gone in Django 5.2.
-- `crime/views.py` lines 18, 47 and 68: `redirect(crime)`, which calls `get_absolute_url()`, so the crime pages depend on the `crime-title` name.
-- `monitor/views.py` lines 36 and 55: `redirect('monitor-subscribe-done')` and `redirect('monitor-unsubscribe-done')`.
-- `crime/views.py` line 3, `main/views.py` line 3 and `monitor/views.py` line 6: `from django.core.urlresolvers import reverse`. A further search for `reverse(` found no calls, so the import is unused, but it still crashes on import in Django 5.2.
-- `crime/tests/create_tests.py` line 14, `show_tests.py` line 9, `update_tests.py` line 13 and `monitor/tests.py` line 17: `urls = 'crime.urls'` or `urls = 'monitor.urls'`, which points the test client at one app's URL file.
-- `settings_default.py` line 80: `ROOT_URLCONF = 'malaysiacrime.urls'`.
+The second search looked at the tests. Five test classes load fixtures from three files (`crime/fixtures/crimes.json`, `main/fixtures/crimes.json`, `monitor/fixtures/crimes.json`), `main/tests.py` line 92 and `feeds/tests.py` line 30 create reports in code, and `crime/tests/create_tests.py` line 56 expects posting a report to redirect to `/title/terrible-crime/`. With `default=False`, none of those reports would be approved, so many of these tests would fail until the test data sets `is_approved`.
 
-<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-2-grep-url-names.png?raw=true" width="800" alt="b2-2-grep-url-names">
+<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-2-grep-visibility.png?raw=true" width="800" alt="b2-2-grep-visibility">
 
-*Figure 4: grep results for `{% url %}` tags and URL-related Python code*
+*Figure 3: grep results for the queries on `Crime` and `is_removed`, and for the tests and fixtures that create reports*
 
-### Tool 3: git log (co-change history)
+### Tool 3: git log (history of the `is_removed` flag)
 
-I listed every file that changed in the same commits as any of the five URL files and counted them. `main/urls.py` changed in 15 commits, more than any other URL file. `monitor/urls.py` changed together with `monitor/views.py` in 6 commits and with `subscribe_email.txt` in 3, which agrees with the grep result that the email templates depend on the monitor URL names. The last commit that touched any URL file is `802fb01` from 2010-08-17, so the routing has not been changed in over 16 years.
+The best clue for this CR is that the original developer already added a very similar flag. I used `git log -S"is_removed"` to list every commit that added or removed that word, with the files each one changed:
 
-The most useful result was for `feeds/urls.py`. It was created in commit `aeed8f5` together with the six templates in `templates/feeds/` (`latest_title.html`, `latest_description.html` and so on), even though nothing in the code mentions those file names. That made me read the old feed framework in the Docker container. In Django 1.3, `django/contrib/syndication/feeds.py` lines 18-19 build the template name from the URL slug: `'feeds/%s_title.html' % slug`. So the word `latest` in the address `/feeds/latest.xml` is what picks `latest_description.html`, which adds the `LOCATION:` line and the Markdown details to each feed item. The new `Feed` class in Django 5.2 has `title_template = None` and does not do this, so `feeds/feeders.py` has to set `title_template` and `description_template` by hand or the feed descriptions silently change.
+- `c20ef51` (2010-08-16) added `is_removed` to `crime/models.py`, `crime/forms.py` and migration `0002`.
+- `023cba2` (same day) added it to the admin columns in `crime/admin.py`.
+- `b1aa535` (same day) added the filter to `crime/views.py`, `feeds/feeders.py`, `main/views.py` and `send_all.py`.
+- `802fb01` (the next day) added it to the sitemap in `main/urls.py`, which the first round had missed.
+- `2513748` (WP7, 2026-11-14) added it to the new `recently_commented()` in `crime/models.py`.
 
-<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-3-git-cochange.png?raw=true" width="750" alt="b2-3-git-cochange">
+So the same kind of change took four commits over two days in 2010, and the sitemap was only fixed a day later. That gives me a ready-made checklist of files for `is_approved`, and it shows that a place like the sitemap is easy to forget.
 
-*Figure 5: Files that changed together with the URL files, the last URL changes, and the commit that created the feeds app*
+<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-3-git-isremoved-history.png?raw=true" width="750" alt="b2-3-git-isremoved-history">
 
-### Tool 4: AI assistant (Claude Code)
+*Figure 4: Commits that added or changed `is_removed`, and the files each one touched*
 
-I used Claude Code in the repository to look for dependencies that the other tools might miss. The prompt was:
+### Tool 4: AI assistant
 
-> Which files in this repo depend on the URL config? I'm planning to rewrite urls.py in every app with path()/re_path() for Django 5.2, keeping the same paths and names. List the file and line for each, and include hidden ones like templates or hard-coded paths.
+I used an AI coding assistant in the repository to look for dependencies the other tools might miss. The prompt was:
 
-I opened every file and line it gave before using it, and the rows that came from it are marked "AI-suggested" in the B3 table. It pointed out that `TestCase.urls` was removed in Django 1.10, so the four test files need `@override_settings(ROOT_URLCONF=...)`; that the old feed framework picks templates by slug (which git log had also hinted at); that `icons.js` uses `{{ MEDIA_URL }}` on lines 9-10, so the `TemplateView` that replaces `direct_to_template` still needs the media context processor; that `<int:id>` passes an `int` instead of a `str` to `show()` and `update()`; and that a `NoReverseMatch` while rendering the subscribe email would not be caught by the `except` on line 33 of `monitor/views.py`. It also listed the hard-coded paths in `robots.txt` and `feeds/feeders.py` that I discuss in B4.
+> In this repo I want new crime reports to wait for admin approval before the public can see them. Which files and lines would need to change or be retested? Include templates, tests, fixtures and things that are easy to miss.
+
+I opened every file and line it gave before using it, and the rows that came from it are marked "AI-suggested" in the B3 table. Most of its list matched what pyan3 and grep had already found. The new points were:
+
+- The two form `Meta` classes must exclude the new fields, or a user could approve their own report with a handmade POST.
+- The fixtures and the reports made in `make_crimes()` and `_create_report()` will be unapproved by default, so many tests will fail.
+- `crime_total` on the Recent pages counts every report.
+- `show()` leaks the headline of a waiting report. I had marked `show()` as a false positive, so I checked this one carefully (see B4). The AI was right.
+- `update()` fills the edit form with the whole report on a GET, so anyone can read a waiting report at `/crime/update/<id>/`.
+- The crime tests set `TEMPLATE_DIRS = ()` (`crime/tests/create_tests.py` lines 16-20), so they load the copies in `crime/templates/crime/`. The new waiting page needs a copy there too, or its test fails with `TemplateDoesNotExist`.
+- The README sample-data steps (lines 107-113) tell you to open `/recent/updated/` to see the sample reports, which would be empty after the change.
+- `/comments/post/` still accepts any report id. The risk is low because the comment form in `show.html` is inside `{% comment %}`, but it should be retested.
+
+It also raised design questions that are not in the code yet, such as whether editing an approved report should send it back for review. I left those for the team to decide.
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b2-4-ai-prompt.png?raw=true" width="750" alt="b2-4-ai-prompt">
 
-*Figure 6: AI assistant prompt and response*
+*Figure 5: AI assistant prompt and response*
 
 ## B3. Build the CIS with ripple levels
 
 | Component | Dependency type | Ripple level | How found | Action |
 |---|---|---|---|---|
-| `urls.py` (root URLconf) | SIS | 0 | Reading the CR, grep for `django.conf.urls.defaults` | Modify |
-| `crime/urls.py` | SIS | 0 | grep, UI trace from `base.html` | Modify |
-| `main/urls.py` | SIS | 0 | grep for `direct_to_template`, Figure 1 | Modify |
-| `monitor/urls.py` | SIS | 0 | grep, UI trace from `base.html` | Modify |
-| `feeds/urls.py` | SIS | 0 | Figure 1, reading the file | Modify |
-| `ROOT_URLCONF` in `settings_default.py` line 80 | Configuration | 1 | grep | Retest only (update only if the new project skeleton renames the package) |
-| Admin URLs and comments URLs included from `urls.py` (`django.contrib.comments` moves to the `django-contrib-comments` package) | Configuration | 1 | Reading `urls.py`, Figure 1 | Retest only (the include line itself is in the SIS) |
-| `show()`, `title()`, `create()`, `update()` and the `urlresolvers` import (line 3) in `crime/views.py` | Call and data | 1 | pyan3, grep (AI-suggested: `<int:id>` now passes an `int`; checked, both views only use `id` in `get_object_or_404(Crime, pk=id)`, which accepts either) | Modify line 3, retest the views |
-| `index()`, `recent_updated()`, `recent_commented()` and the import on line 3 of `main/views.py` | Call | 1 | pyan3, grep | Modify line 3, retest the views |
-| `subscribe()`, `unsubscribe()`, `information()`, the import on line 6 and `redirect()` by name on lines 36 and 55 of `monitor/views.py` | Call and data | 1 | grep (pyan3 skipped this file) | Modify line 6, retest the views |
-| `Crime.get_absolute_url()` with `@models.permalink`, `crime/models.py` lines 33-35 | Data (URL name `crime-title`) | 1 | grep | Modify (use `reverse('crime-title', kwargs={'slug': self.slug})`) |
-| `LatestEntries`, `CommentedEntries`, `UpdatedEntries` in `feeds/feeders.py` | Call and inheritance | 1 | pyan3 | Modify (new-style `Feed` instances, set `title_template` and `description_template`) |
-| `templates/feeds/*.html` (6 files) | Configuration (template name built from the URL slug) | 1 | git log commit `aeed8f5` and Django 1.3 `syndication/feeds.py` lines 18-19 (AI-suggested, checked in the container) | Retest only (files stay, `feeders.py` points to them) |
-| 10 templates with live `{% url %}` tags: `templates/base.html`, `crime/create.html`, `crime/show.html`, `crime/update.html`, `main/index.html`, `main/recent_commented.html`, `main/recent_updated.html`, `monitor/subscribe.html`, `monitor/templates/monitor/subscribe_email.txt`, `notification_email.txt` | Data (URL name) | 1 | grep | Modify (quote the URL names) |
-| `crime/tests/create_tests.py` line 14, `show_tests.py` line 9, `update_tests.py` line 13, `monitor/tests.py` line 17 | Configuration | 1 | grep (AI-suggested that `TestCase.urls` was removed in Django 1.10, checked: `django/test/testcases.py` in Django 5.2 has no code that reads a `urls` attribute) | Modify (use `@override_settings(ROOT_URLCONF=...)`) |
-| `TemplateView` pages: `main/templates/main/icons.js`, `robots.txt`, `about.html`, `search.html`, `subscribe_done.html`, `unsubscribe_done.html` | Configuration | 1 | Reading `main/urls.py` and `monitor/urls.py` (AI-suggested: `icons.js` lines 9-10 need `MEDIA_URL`) | Retest only (check content type and `MEDIA_URL`) |
-| `templates/sitemap.xml` and the `sitemaps` dictionary | Call | 1 | pyan3 | Retest only |
-| `templates/comments/posted.html` line 16 | Data | 1 | grep | No action (the tag is inside `{% comment %}`) |
-| `subscribe_confirm.html`, `unsubscribe_confirm.html`, `unsubscribe_email.txt` | Co-change | 1 | git log | No action (deleted in commit `51146b7`) |
-| `{{ crime.get_absolute_url }}` links in `templates/main/index.html` (65, 96), `recent_commented.html` (42, 77), `recent_updated.html` (41, 76), `crime/update.html` (137), `notification_email.txt` (8) | Data | 2 | grep | Retest only |
-| `redirect(crime)` in `crime/views.py` lines 18, 47, 68 (goes through `get_absolute_url()`) | Call | 2 | grep, reading the views | Retest only |
-| `GenericSitemap` output at `/sitemap.xml` and its test in `main/tests.py` lines 57-79 | Call | 2 | pyan3, reading the test | Retest only |
-| Feed item links (Django's `Feed.item_link()` calls `get_absolute_url()`), the 15 tests in `feeds/tests.py` and the commented-feed tests in `main/tests.py` | Call | 2 | Reading the tests | Retest only |
-| `subscribe()` line 31 rendering `subscribe_email.txt`, and `send_all.py` line 35 rendering `notification_email.txt` | Call | 2 | grep, reading the code (AI-suggested: a `NoReverseMatch` here is not caught, checked lines 28-33) | Retest only |
+| `Crime` model, `crime/models.py` lines 6-24 | SIS | 0 | Reading the CR | Modify |
+| New migration `crime/migrations/0006_...py` | SIS | 0 | Reading migration `0002` | Modify (new file) |
+| `CrimeAdmin`, `crime/admin.py` lines 6-11 | SIS | 0 | Reading the CR | Modify |
+| `create()`, `crime/views.py` lines 37-56, and new `templates/crime/pending.html` | SIS | 0 | UI trace from "Report a Crime" | Modify |
+| `title()`, `crime/views.py` line 27 | Data | 1 | pyan3, grep | Modify (also filter `is_approved=True`) |
+| `show()`, `crime/views.py` lines 17-18 | Data and call | 1 | pyan3, grep (AI-suggested: it leaks the headline; checked, line 17 has no filter and line 18 redirects to an address made from the headline) | Modify (filter `is_approved=True` before redirecting) |
+| `update()`, `crime/views.py` lines 62 and 68 | Data and call | 1 | pyan3, grep (AI-suggested: a GET shows the whole waiting report; checked, the form only excludes `slug`, `remote_address`, `is_removed` and the dates) | Modify (do not fill the form for a waiting report, and after an edit go to the waiting page, not to a page that is hidden) |
+| `CrimeCreateForm.Meta` and `CrimeUpdateForm.Meta`, `crime/forms.py` lines 43 and 76 | Data | 1 | pyan3, grep (AI-suggested: a user could approve their own report; checked, both forms are `ModelForm`s with an `exclude` list) | Modify (add `is_approved` and `approved_at` to `exclude`) |
+| `recently_commented()`, `crime/models.py` line 52 | Data | 1 | pyan3, grep, git log `2513748` | Modify |
+| `index()` and `recent_updated()`, `main/views.py` lines 17 and 38 | Data | 1 | pyan3, grep, git log `b1aa535` | Modify |
+| `crime_total` on the Recent pages, `main/views.py` lines 44 and 60 | Data | 1 | grep (AI-suggested, checked: `Crime.objects.count()` has no filter) | Modify (count public reports only) |
+| `LatestEntries.items` and `UpdatedEntries.items`, `feeds/feeders.py` lines 12 and 52 | Data | 1 | pyan3, grep, git log `b1aa535` | Modify |
+| `crime_infodict` for the sitemap, `main/urls.py` line 10 | Data | 1 | pyan3, grep, git log `802fb01` | Modify |
+| `send_all.py` line 23 (alert emails) | Data | 1 | grep, git log `b1aa535` (pyan3 skipped this file) | Modify (filter approved reports and use `approved_at` for the 24-hour window, see B4) |
+| Fixtures `crime/fixtures/crimes.json` (1 report), `main/fixtures/crimes.json` (3), `monitor/fixtures/crimes.json` (4) | Data | 1 | grep (AI-suggested, checked: none of the fixtures has the field, so they would load as unapproved) | Modify (add `is_approved` and `approved_at`) |
+| `crime/tests/create_tests.py` line 56 | Call | 1 | grep | Modify (expect the waiting page instead of a redirect) |
+| Test copy of the waiting page, `crime/templates/crime/pending.html` (new file) | Configuration | 1 | AI-suggested, checked: `create_tests.py` lines 16-20 set `TEMPLATE_DIRS = ()`, and `crime/templates/crime/` already has its own `create.html`, `show.html` and `update.html` | Modify (new file) |
+| Comment posting at `/comments/post/` (included in `urls.py` line 12) | Data | 1 | AI-suggested, checked: the URL is live, but the form in `templates/crime/show.html` lines 61-108 is inside `{% comment %}` | Retest only (check that nobody can comment on a waiting report) |
+| `recent_commented()` view, `main/views.py` line 54 | Call | 2 | pyan3 | Retest only (it uses `recently_commented()`) |
+| `CommentedEntries.items`, `feeds/feeders.py` line 32 | Call | 2 | pyan3 | Retest only (it uses `recently_commented()`) |
+| Templates that list reports: `templates/main/index.html`, `recent_updated.html`, `recent_commented.html` and the "Showing X of Y" line | Data | 2 | Reading the views' context | Retest only |
+| `templates/crime/show.html`, and the Cancel link in `templates/crime/update.html` line 137 | Data | 2 | Reading `title()` and `update()` (the Cancel link is AI-suggested, checked: it uses `get_absolute_url`, which will give "Page not found" for a waiting report) | Retest only |
+| `monitor/templates/monitor/notification_email.txt` | Data | 2 | Reading `send_all.py` line 35 | Retest only |
+| `crime/tests/show_tests.py`, `update_tests.py`, `main/tests.py`, `feeds/tests.py`, `monitor/tests.py` | Data | 2 | grep (they use the fixtures or create reports) | Retest only (they pass again once the test data is approved; `main/tests.py` line 92 and `feeds/tests.py` line 30 may need `is_approved=True`) |
 | `.github/workflows/tests.yml` line 28 (runs the four test modules) | Configuration | 2 | Reading the CI file | Retest only |
-| `recently_commented()` in `crime/models.py` | Call | 2 | pyan3 | No action (false positive, see B4) |
+| README and `docs/ARCHITECTURE.md` sections on posting a report, and the README sample-data steps (lines 107-113) | Configuration | 1 | Light traceability check (AI-suggested for the sample-data steps, checked: line 113 says to open `/recent/updated/` to see the reports) | Modify (one line about approval, and say the sample reports must be approved first) |
+| `clean_icon()` and `ICONS` in `crime/forms.py` | Call | 2 | pyan3 | No action (false positive, about the icon only) |
 
 Rows marked "AI-suggested" were first pointed out by the AI assistant (Tool 4), and I checked each one in the code at the file and line given.
 
-The graph shows the ripple from the SIS outwards. Red is the SIS, orange is modify, yellow is retest only and grey dashed boxes are the likely false positives. An arrow from A to B means B depends on A.
+The graph shows the ripple from the SIS outwards. Red is the SIS, orange is modify, yellow is retest only, grey dashed boxes are no action or false positives, and the purple box is the possible DIS from B4. An arrow from A to B means B depends on A.
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b3-ripple-graph.png?raw=true" width="850" alt="b3-ripple-graph">
 
-*Figure 7: Ripple effect graph from the SIS, drawn in diagrams.net (the source is `b3-ripple-graph.drawio` in the same folder)*
+*Figure 6: Ripple effect graph from the SIS, drawn in diagrams.net (the source is `b3-ripple-graph.drawio` in the same folder)*
 
 ## B4. Check your estimate
 
 ### Hand trace from the SIS to a level-2 item
 
-I traced the unsubscribe link from `monitor/urls.py` (SIS) through `subscribe_email.txt` (level 1) to `subscribe()` in `monitor/views.py` (level 2).
+I traced the alert email from the `Crime` model (SIS) through `send_all.py` (level 1) to `notification_email.txt` (level 2).
 
-1. `monitor/urls.py` line 10 defines `url(r'^unsubscribe/(?P<uuid>[\w\d]{32})/$', unsubscribe, name='monitor-unsubscribe')`. The root `urls.py` line 10 mounts it under `monitor/`, so the full address is `/monitor/unsubscribe/<32 characters>/`.
-2. `monitor/templates/monitor/subscribe_email.txt` line 7 builds that address by name: `http://www.malaysiacrime.com{%url monitor-unsubscribe uuid %}`. It depends on the name `monitor-unsubscribe` and on the pattern accepting whatever is in `uuid`.
-3. `subscribe()` in `monitor/views.py` saves the new subscription with `moniton.uuid = uuid1().hex` on line 25. `uuid1().hex` is 32 hexadecimal characters with no dashes. Then lines 29-31 call `get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid}))` and send it with `send_mail()`.
+1. `crime/models.py` line 22 has `is_removed`, and `created_at` on line 23 is set once when the report is saved (`auto_now_add=True`). The CR adds `is_approved` and `approved_at` next to them.
+2. `monitor/management/commands/send_all.py` runs from a cron job. Line 22 sets `past = now - timedelta(1)` and line 23 picks `Crime.objects.filter(is_removed=False, created_at__gt=past)`, so only reports created in the last 24 hours. Lines 26-31 keep the ones inside each subscriber's map area.
+3. Line 35 renders `monitor/notification_email.txt` with those reports. Lines 5-9 of the template print each headline, location, date and the link from `get_absolute_url`, and the email goes to the subscriber.
 
-This trace changed my plan for `monitor/urls.py`. My first idea was to use Django's built-in `<uuid:uuid>` converter, but that converter only matches the dashed form (`8-4-4-4-12` characters). With it, `{% url %}` on line 7 would raise `NoReverseMatch` for a dashless 32-character value. That happens inside the `try` on lines 28-33, but the `except` only catches `smtplib.SMTPException` (and `smtplib` is not even imported), so the visitor would get an error page after their subscription was already saved. So the uuid routes stay as `re_path()` with the same 32-character pattern. The trace also showed that the path itself must not change: emails that were already sent contain `/monitor/unsubscribe/<uuid>/`, and those links have to keep working.
+The trace changed my plan for `send_all.py`. My first idea was to add `is_approved=True` to line 23 and stop there. But the window on line 23 uses `created_at`. If an admin approves a report more than 24 hours after it was posted, for example after a weekend, it is already outside the window and no subscriber ever gets an email about it. That is why the CR needs the `approved_at` field, and line 23 has to use `approved_at__gt=past`. `monitor/tests.py` lines 107-126 call `send_all` with fixed dates, so the monitor fixtures need `approved_at` values too.
 
 ### Likely false positive
 
-`recently_commented()` in `crime/models.py` is in the CIS only because pyan3 draws `feeds.urls → CommentedEntries → CommentedEntries.items → recently_commented`. But that arrow points the wrong way for impact: `items()` calls `recently_commented()`, so `recently_commented()` is something the feed uses, not something that depends on the routing. It builds a query from comment IDs and never touches a URL, a URL name or a view argument, so changing the routing cannot affect it. Two smaller false positives came from the other tools: grep matched the `{% url %}` tag in `templates/comments/posted.html`, which sits inside `{% comment %}` and is never rendered, and git log listed `unsubscribe_confirm.html` and two other templates that were deleted in commit `51146b7`.
+pyan3 draws arrows from `clean_icon()` to `ICONS` inside `CrimeCreateForm` and `CrimeUpdateForm`, so they show up next to the forms that use `Crime`. `clean_icon()` only checks that the chosen icon name is in the `ICONS` list. It never reads or writes the visibility of a report, so it needs no change. In Figure 4, git log also listed `75c3646` and `c10180f`, which only mention `is_removed` in the frozen model inside a migration, and `6940f9f`, where the word belongs to the comments in a fixture. Those are false positives too.
+
+My first choice of false positive was `show()`, and I was wrong. I thought it was safe because it only redirects to `title()`, and `title()` will hide unapproved reports. The AI assistant disagreed, so I read it again. Line 17 loads any report by id with no filter, and line 18 redirects to `/crime/title/<slug>/`. The slug is made from the headline (`crime/models.py` line 26). So opening `/crime/show/1/`, `/crime/show/2/` and so on would show the headline of every waiting report in the address bar, even though the page itself is "Page not found". I moved `show()` from false positive to modify.
 
 ### Possible missing item (DIS)
 
-Both main tools follow URL names and Python names, so they miss URL paths written as plain text. I found three places like this by reading the code:
+The admin site is the one part of the system this CR cannot work without, and none of the tools showed a problem with it. The known-issues table in `docs/ARCHITECTURE.md` says `/admin/` gives error 500 in Docker, and I checked it: it shows `TemplateDoesNotExist at /admin/`, because Django cannot find `admin/login.html` (Figure 7). So in our setup an admin could not approve a single report. That fix is not part of the CR as written and would join the DIS.
 
-- `templates/main/robots.txt` lines 2-6 list `/crime/create/`, `/crime/update/`, `/monitor/subscribe/*`, `/monitor/info/*` and `/monitor/unsubscribe/*`.
-- `feeds/feeders.py` lines 8, 28 and 48 set `link = "/"`, `"/recent/commented/"` and `"/recent/updated/"` as plain strings.
-- The tests call addresses directly, for example `self.client.get('/feeds/%s.xml' % name)` in `feeds/tests.py` line 52 and `'/create/'` in `crime/tests/create_tests.py` line 26.
+<img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b4-admin-error.png?raw=true" width="750" alt="b4-admin-error">
 
-As long as every path stays the same, these need no change, which is one more reason the CR keeps the paths. If anyone renames a path during the migration, these places would break silently and would join the DIS. Outside the repository there are also the links in emails already sent to subscribers and any bookmarks or search engine entries, which we cannot update at all.
+*Figure 7: Opening `/admin/` in our Docker setup gives `TemplateDoesNotExist` for `admin/login.html`, so nobody can log in to approve a report*
+
+Two more items are likely to be missed for the same reason, because they are not in the code yet. Gading's search CR and Yun Yu's remove-report CR will add new queries on `Crime`, and Arkana's CR changes the home page query. If any of them is merged before this CR, its query also needs `is_approved=True`, and no tool can find code that does not exist yet.
 
 ## B5. Effort, risk and tool reflection
 
 ### Size of the change
 
-- Modify: 23 files. That is the 5 SIS files, `crime/models.py`, `feeds/feeders.py`, one import line in each of the 3 `views.py` files, 10 templates with `{% url %}` tags and 4 test files. Most edits are small and mechanical (one import line, quoting a name, changing a test attribute). The real design work is in `feeds/urls.py` with `feeds/feeders.py`, and in `urls.py` for admin, comments and static files.
-- Retest only: about 12 components. These are the 10 view functions, the 6 `TemplateView` pages, the 6 feed templates, the sitemap, the `get_absolute_url()` links, the two email paths (`subscribe()` and `send_all.py`), the admin and comments URLs, `ROOT_URLCONF` and the CI workflow.
+- Modify: 19 files. That is `crime/models.py`, the new migration, `crime/admin.py`, `crime/views.py`, the new `pending.html` and its test copy, `crime/forms.py`, `main/views.py`, `main/urls.py`, `feeds/feeders.py`, `send_all.py`, the 3 fixture files, `create_tests.py`, `main/tests.py`, `feeds/tests.py`, the README and `docs/ARCHITECTURE.md`. Most edits are one line (adding a filter or a field to `exclude`). The real work is in the model and migration, the admin action and the `approved_at` window in `send_all.py`.
+- Retest only: about 11 components. These are the Cancel link in `templates/crime/update.html`, the `recent_commented()` view, the commented feed, the list templates and "Showing X of Y", the report page template, the sitemap, the alert email template, comment posting, the admin page, the test modules that use fixtures, and the CI workflow.
 
-For retesting we already have the 73 tests from WP6, which all pass on the legacy app (Figure 8). They cover crime, main, monitor and feeds, including the 15 RSS tests and the sitemap test. I would also rerun the request list from Figure 2 to check that the real addresses still return `200` and the look-alike ones now return `404`. My estimate is about two to three days of work for one person, including testing, once the Django 5.2 project skeleton from our lead is in place.
+For retesting we have the 73 tests from WP6, and they all pass on the legacy app (Figure 8). They cover the report pages, the Recent pages, all three feeds, the sitemap and the alert emails. I would also post a test report by hand, check it is missing from every public page, approve it in the admin and check it appears, and run `send_all` once to see the email. My estimate is about two days for one person, plus the admin fix from B4 if nobody has done it yet.
 
 <img src="https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/b5-baseline-tests.png?raw=true" width="650" alt="b5-baseline-tests">
 
@@ -196,13 +212,13 @@ For retesting we already have the 73 tests from WP6, which all pass on the legac
 
 ### Risk: medium
 
-The edits themselves are mostly mechanical, and keeping every path and URL name the same keeps the ripple to the files listed above. I still rate the risk as medium for three reasons. Routing is the entry point for every page, so one bad import or pattern in any `urls.py` stops every page on the site from loading. The four test files that use `urls =` have to be changed as part of the same CR, so part of the safety net is being edited at the same time as the code it protects. And some dependencies cannot be checked by tests at all, like the links in emails we already sent. It is not high, because no data or database schema changes and the URL layer is small (5 files, 25 patterns).
+Each edit is small, and the `is_removed` flag gives a pattern to copy. I still rate the risk as medium for three reasons. The change touches every query that shows reports, and one missed query leaks waiting reports to the public. The sitemap was missed in 2010 in exactly this way, and `show()` and `update()` look reports up by id, so they are easy to forget. The migration has to mark the old reports as approved, or the home page, feeds and sitemap go empty for everyone. And the forms must exclude the new field, otherwise the feature can be skipped with a handmade POST. It is not high, because there is no new page for the public, no outside service, and the database change only adds two columns.
 
 ### Tool reflection
 
 | Tool | Strength | Limitation |
 |---|---|---|
-| pyan3 | It builds a real usage graph from the source, resolved the `from views import *` star imports, and found the link from `main/urls.py` to the `Crime` model through `crime_infodict` that I would have missed | It parses with Python 3, so it skipped `monitor/views.py` because of the Python 2 `except` syntax. It cannot see string references such as `include('main.urls')` or templates, so the root URLconf had no arrows, and following its arrows gave the `recently_commented()` false positive |
-| grep | It finds the dependencies that live in strings, such as URL names in HTML and in the plain-text email templates, which no Python tool can see | It does not understand context, so it matched tags inside comments, and it misses paths written out as plain text (the DIS in B4). I had to check every match by hand |
-| git log | It showed that `feeds/urls.py` was created together with the feed templates, which led me to the slug-based template names, and that the URL files have not changed since 2010 | The history is old and thin (the URL files changed rarely), co-change is not proof of a dependency, and it lists files that no longer exist |
-| AI assistant | It knew which Django version removed each feature and found several dependencies quickly, such as `TestCase.urls`, the uuid converter format and `MEDIA_URL` in `icons.js` | Its answers sound just as sure when they are wrong, so nothing it said counted until I checked it in the file, in the Django source in the container, or with the Django 5.2 check script |
+| pyan3 | It showed every function and module that uses `Crime`, including the form `Meta` classes and the link from the feeds and Recent page through `recently_commented()` | It parses with Python 3, so it skipped `send_all.py` and missed the alert emails. It only shows that `Crime` is used, not whether a query filters the public reports, and it gave the `ICONS` false positive |
+| grep | It found the exact lines that decide what the public sees, including the counts and the form `exclude` lists that the graph does not explain | It matches text without understanding it, so I had to read every hit, and it cannot find code that does not exist yet (the teammates' CRs) |
+| git log | The history of `is_removed` gave a checklist of files for a very similar change, and showed the sitemap being missed the first time | It also lists commits that only mention the word (like `75c3646`), and the history only covers files that existed in 2010 |
+| AI assistant | It found risks I had not thought about, such as approving your own report through the form, and it showed that `show()` leaks headlines when I had marked it as a false positive | Its answers sound just as sure when they are wrong, so nothing it said counted until I checked it in the file |
