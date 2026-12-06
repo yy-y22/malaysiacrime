@@ -2,5 +2,6 @@
 __data/
 *.pyc
 dev.db
+modernise.db
 fabfile.py
 settings.py

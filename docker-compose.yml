@@ -1,9 +1,8 @@
 services:
   web:
     build: .
-    container_name: malaysiacrime_legacy
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY before starting the service}
     volumes:

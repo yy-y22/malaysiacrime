@@ -1,5 +1,8 @@
 
-class SetRemoteAddrFromForwardedFor(object):
+from django.utils.deprecation import MiddlewareMixin
+
+
+class SetRemoteAddrFromForwardedFor(MiddlewareMixin):
     """
     Set REMOTE_ADDR from a syntactically valid IPv4 X-Forwarded-For value.
 
