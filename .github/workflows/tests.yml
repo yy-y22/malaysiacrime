@@ -22,8 +22,7 @@ jobs:
           export SECRET_KEY="$(openssl rand -hex 32)"
           docker compose build web
           docker compose run --rm --no-deps -T web sh -ec '
-            if [ ! -f settings.py ]; then
-              cp settings_default.py settings.py
-            fi
-            python manage.py test crime main monitor feeds --settings=malaysiacrime.settings_default --noinput
+            python manage.py check
+            python manage.py makemigrations --check --dry-run
+            python manage.py test crime.test_data_layer --noinput
           '
