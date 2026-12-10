@@ -4,24 +4,22 @@ from datetime import datetime
 from django.conf import settings
 from django.core import mail
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from crime.models import Crime
-from models import Moniton
+from .models import Moniton
 
 
+# Use only the app's own simple templates, like the old TEMPLATE_DIRS = () trick.
+APP_TEMPLATES_ONLY = [dict(settings.TEMPLATES[0], DIRS=[])]
+
+
+@override_settings(ROOT_URLCONF='monitor.urls_test', TEMPLATES=APP_TEMPLATES_ONLY)
 class MonitonTestCase(TestCase):
     """
     Test operations for crime areas monitoring.
     """
-    urls = 'monitor.urls'
     fixtures = ['monitor/fixtures/monitons.json', 'monitor/fixtures/crimes.json']
-
-    def setUp(self):
-        # App-local templates match this test's isolated URL configuration.
-        original_dirs = settings.TEMPLATE_DIRS
-        self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
-        settings.TEMPLATE_DIRS = ()
 
     def test_get_subscribe(self):
         """
@@ -47,8 +45,8 @@ class MonitonTestCase(TestCase):
         response = self.client.post('/subscribe/', inputs)
 
         self.assertTrue(mail.outbox)
-        self.assertEquals(mail.outbox[0].to, [inputs['email']])
-        self.assertEquals(mail.outbox[0].subject, 'Malaysia Crime Monitor subscription')
+        self.assertEqual(mail.outbox[0].to, [inputs['email']])
+        self.assertEqual(mail.outbox[0].subject, 'Malaysia Crime Monitor subscription')
         self.assertRedirects(response, '/subscribe/done/')
 
     def test_post_subscribe_email_invalid(self):
@@ -64,7 +62,7 @@ class MonitonTestCase(TestCase):
             'zoom': 9,
         }
         response = self.client.post('/subscribe/', inputs, follow=True)
-        self.assertFormError(response, 'form', 'email', 'Enter a valid e-mail address.')
+        self.assertFormError(response.context['form'], 'email', 'Enter a valid email address.')
 
     def test_get_unsubscribe_uuid_invalid(self):
         """
@@ -79,7 +77,7 @@ class MonitonTestCase(TestCase):
         """
         response = self.client.get('/unsubscribe/%s/' % '4ad2302c454311de8b3387c74347e6f7')
         self.assertTemplateUsed(response, 'monitor/unsubscribe.html')
-        self.assertEquals(response.context['moniton'].email, 'zul@example.com')
+        self.assertEqual(response.context['moniton'].email, 'zul@example.com')
 
     def test_post_unsubscribe_uuid_invalid(self):
         """
@@ -102,7 +100,7 @@ class MonitonTestCase(TestCase):
         """
         response = self.client.get('/info/%s/' % '03619ac2453211de8c651fabc0151a16')
         self.assertTemplateUsed(response, 'monitor/information.html')
-        self.assertEquals(response.context['moniton'], Moniton.objects.get(pk=1))
+        self.assertEqual(response.context['moniton'], Moniton.objects.get(pk=1))
 
     def test_notification(self):
         """
@@ -110,20 +108,20 @@ class MonitonTestCase(TestCase):
         """
         call_command("send_all", 2009, 1, 3, 0, 0, 0) # 2009-01-03 midnight
 
-        self.assertEquals(len(mail.outbox), 3)
+        self.assertEqual(len(mail.outbox), 3)
 
-        self.assertEquals(mail.outbox[0].to, ['kegan@example.com'])
-        self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime Middle In Date'), -1)
-        self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime East'), -1)
-        self.assertNotEquals(mail.outbox[0].body.rfind('Terrible Crime West'), -1)
+        self.assertEqual(mail.outbox[0].to, ['kegan@example.com'])
+        self.assertNotEqual(mail.outbox[0].body.rfind('Terrible Crime Middle In Date'), -1)
+        self.assertNotEqual(mail.outbox[0].body.rfind('Terrible Crime East'), -1)
+        self.assertNotEqual(mail.outbox[0].body.rfind('Terrible Crime West'), -1)
 
-        self.assertEquals(mail.outbox[1].to, ['zul@example.com'])
-        self.assertNotEquals(mail.outbox[1].body.rfind('Terrible Crime Middle In Date'), -1)
-        self.assertNotEquals(mail.outbox[1].body.rfind('Terrible Crime East'), -1)
+        self.assertEqual(mail.outbox[1].to, ['zul@example.com'])
+        self.assertNotEqual(mail.outbox[1].body.rfind('Terrible Crime Middle In Date'), -1)
+        self.assertNotEqual(mail.outbox[1].body.rfind('Terrible Crime East'), -1)
 
-        self.assertEquals(mail.outbox[2].to, ['leremy@example.com'])
-        self.assertNotEquals(mail.outbox[2].body.rfind('Terrible Crime Middle In Date'), -1)
-        self.assertNotEquals(mail.outbox[2].body.rfind('Terrible Crime West'), -1)
+        self.assertEqual(mail.outbox[2].to, ['leremy@example.com'])
+        self.assertNotEqual(mail.outbox[2].body.rfind('Terrible Crime Middle In Date'), -1)
+        self.assertNotEqual(mail.outbox[2].body.rfind('Terrible Crime West'), -1)
 
     def test_notification_none(self):
         """
@@ -134,7 +132,7 @@ class MonitonTestCase(TestCase):
 
     def tearDown(self):
         pass
-
+    
 
 class AreaNotificationTestCase(TestCase):
     """Send alerts only for reports inside or on the subscribed rectangle."""
