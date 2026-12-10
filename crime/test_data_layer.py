@@ -113,6 +113,15 @@ class LegacyImportTests(TestCase):
 
 @override_settings(ROOT_URLCONF=__name__)
 class ModernModelTests(TestCase):
+    def test_seed_comments_link_to_reports_under_modern_django(self):
+        call_command(
+            "loaddata", "main/fixtures/crimes.json", "main/fixtures/comments.json",
+            verbosity=0,
+        )
+        linked_report_ids = [comment.content_object.pk for comment in Comment.objects.order_by("pk")]
+        self.assertEqual(linked_report_ids, [1, 2, 2])
+        self.assertEqual([crime.pk for crime in recently_commented(10, 3)], [2, 1])
+
     def test_report_slug_permalink_and_ipv6(self):
         crime = Crime.objects.create(
             headline="A sample report", date=date(2010, 2, 1),

@@ -70,6 +70,8 @@ docker compose exec web python manage.py check
 
 The crime and monitor data models are registered. Their public pages and routes are ported in later work packages. Run the M2 tests with `docker compose exec web python manage.py test crime.test_data_layer`.
 
+For a development database with no report records, load the sample reports and their linked comments with `docker compose exec web python manage.py loaddata main/fixtures/crimes.json main/fixtures/comments.json`.
+
 ## Import a legacy SQLite snapshot
 
 Use a consistent backup of the legacy `dev.db`. Put the backup where the Docker container can read it, for example temporarily as the ignored `dev.db` in the mounted repository. Use a freshly migrated modern database.
