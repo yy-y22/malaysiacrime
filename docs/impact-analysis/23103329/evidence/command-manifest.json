@@ -1,0 +1,98 @@
+{
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "source_paths": [
+    "monitor/models.py",
+    "monitor/views.py",
+    "monitor/forms.py",
+    "monitor/urls.py",
+    "monitor/management/commands/send_all.py",
+    "monitor/tests.py",
+    "monitor/admin.py",
+    "monitor/fixtures/monitons.json",
+    "templates/monitor/information.html",
+    "monitor/templates/monitor/information.html",
+    "templates/monitor/subscribe.html",
+    "monitor/templates/monitor/subscribe.html",
+    "monitor/templates/monitor/subscribe_email.txt",
+    "monitor/templates/monitor/notification_email.txt",
+    "settings_default.py",
+    "urls.py",
+    "Dockerfile",
+    "requirements.txt"
+  ],
+  "history_commands": [
+    [
+      "git",
+      "log",
+      "--no-merges",
+      "--format=%h %ad %s",
+      "--date=short",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "--",
+      "monitor/models.py",
+      "monitor/views.py",
+      "monitor/forms.py",
+      "monitor/management/commands/send_all.py"
+    ],
+    [
+      "git",
+      "show",
+      "--format=short",
+      "--stat",
+      "ee2a749",
+      "308c353",
+      "5812aa2"
+    ],
+    [
+      "git",
+      "blame",
+      "-L",
+      "1,20",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "--",
+      "monitor/models.py"
+    ],
+    [
+      "git",
+      "blame",
+      "-L",
+      "16,20",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "--",
+      "monitor/forms.py"
+    ],
+    [
+      "git",
+      "blame",
+      "-L",
+      "66,78",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "--",
+      "monitor/views.py"
+    ],
+    [
+      "git",
+      "blame",
+      "-L",
+      "19,38",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "--",
+      "monitor/management/commands/send_all.py"
+    ],
+    [
+      "git",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "3d58b3077520bdec4b0a13905119274adba012d1",
+      "monitor/migrations",
+      "crime/migrations"
+    ]
+  ],
+  "static_command": [
+    "sh",
+    "docs/impact-analysis/23103329/tools/run-static-analysis.sh"
+  ],
+  "tool_executed_by": "assistant",
+  "inherited_analyzer_source_commit": "8bf8e5236828fb1f9fa52cf2a9ae1ed5ede6749c"
+}

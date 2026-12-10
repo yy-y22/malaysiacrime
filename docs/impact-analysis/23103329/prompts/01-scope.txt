@@ -1,0 +1,12 @@
+Perform stage 1 of a real, logged impact-analysis rerun. Work read-only in this checkout; do not edit files, execute application changes or migrations, commit, push, contact anyone, create chats or delegate. Return the requested analysis in your final response. The user has already selected the CR and approved standalone documentation, so do not stop for routine scope questions.
+
+Repository: yy-y22/malaysiacrime. Baseline: 3d58b3077520bdec4b0a13905119274adba012d1 (legacy master). Inspect only that baseline source and the supplied evidence/team-scope.json and evidence/open-prs.json under docs/impact-analysis/23103329. Do not inspect other branches, prior report drafts, old conversations or user credentials.
+
+Proposed CR: Let subscribers pause and resume daily crime-alert emails while retaining the same subscription, UUID, email and monitored area. Keep existing information-page address. GET must remain read-only; state changes require explicit CSRF-protected POST and must be idempotent. Old/new subscriptions default active; daily recipient selection skips paused rows; resume has no special catch-up email. Unsubscribe behavior stays unchanged. Do not implement the feature, schema or migration. Exclude local search (Gading owns it), all listed teammate CRs, closed PR11-15 fixes and modernization.
+
+1. Verify current baseline behavior and explain why this is a distinct, moderate behavior change.
+2. Identify likely direct starting targets with exact baseline paths, functions/classes and line ranges. Clearly distinguish observations from proposed design.
+3. Identify scope overlap or integration risks from the supplied roster/PR evidence without claiming unpublished work or teammate confirmation is known.
+4. List uncertainties to resolve in dependency analysis, including framework, template, persisted-state and migration constraints.
+
+Keep this stage to about 700 words. Do not write an AI declaration or claim student-performed checks. This response itself will be saved as an actual model response, not passed off as student authorship.

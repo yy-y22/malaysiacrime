@@ -1,0 +1,83 @@
+{
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "direction": "changed semantic surface -> affected consumer",
+  "edges": [
+    [
+      "S1",
+      "C01"
+    ],
+    [
+      "S1",
+      "C06"
+    ],
+    [
+      "S1",
+      "C07"
+    ],
+    [
+      "S1",
+      "C10"
+    ],
+    [
+      "S1",
+      "C11"
+    ],
+    [
+      "S1",
+      "C04"
+    ],
+    [
+      "S2",
+      "C02"
+    ],
+    [
+      "S2",
+      "C03"
+    ],
+    [
+      "S2",
+      "C08"
+    ],
+    [
+      "S2",
+      "C04"
+    ],
+    [
+      "C08",
+      "C09"
+    ],
+    [
+      "C06",
+      "C12"
+    ],
+    [
+      "C06",
+      "C13"
+    ],
+    [
+      "C06",
+      "C14"
+    ],
+    [
+      "S3",
+      "C04"
+    ],
+    [
+      "S3",
+      "C05"
+    ],
+    [
+      "S3",
+      "C15"
+    ]
+  ],
+  "support_only": [
+    "C16",
+    "C17",
+    "C18",
+    "N01",
+    "N02",
+    "N03"
+  ],
+  "note": "Multiple labelled IDs may share a visual box or physical file; counts are file-deduplicated separately."
+}

@@ -1,0 +1,402 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pause/resume impact analysis — logged rerun</title><style>body{margin:0;background:#f5f7fa;color:#17324d;font:16px/1.65 Arial,sans-serif}main{max-width:1120px;margin:24px auto;background:white;padding:36px}h1{font-size:30px;line-height:1.3}h2{border-top:1px solid #d4dfe8;padding-top:22px;margin-top:32px}h3{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #c6d2de;text-align:left;vertical-align:top;padding:9px;overflow-wrap:anywhere}th{background:#edf3f8}a{color:#175e98}code{font-family:Menlo,monospace;font-size:.86em;overflow-wrap:anywhere}pre{padding:16px;background:#edf3f8;white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;height:auto;display:block;margin:24px auto;border:1px solid #dae3ed}li{margin:7px 0}</style><main><h1>Impact Analysis: Pause and Resume Crime Alerts</h1>
+<p><strong>Student:</strong> Osman Mohammedelamin Elsharief Ahmed<br />
+<strong>Matric number:</strong> 23103329<br />
+<strong>Repository:</strong> <code>yy-y22/malaysiacrime</code><br />
+<strong>Baseline:</strong> <code>3d58b3077520bdec4b0a13905119274adba012d1</code><br />
+<strong>Status:</strong> Analysis-only review draft; not submitted. All feature and migration code remains unimplemented.</p>
+<h2>A1 — Change request and classification</h2>
+<p>Allow subscribers to pause and resume crime-alert emails while retaining the same subscription record, UUID, email address and monitored area. Extend the existing <code>/monitor/info/&lt;uuid&gt;/</code> endpoint, preserving its <code>monitor-info</code> name, with explicit CSRF-protected POST actions; GET remains read-only.</p>
+<p>This is <strong>perfective maintenance</strong> under ISO/IEC 14764: it adds a useful capability to an existing service. It neither repairs an established pause/resume defect nor adapts the application to another platform. Its moderate scope spans persistence, request handling, presentation and recipient selection without requiring a system redesign.</p>
+<p>The baseline <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/models.py#L3-L20"><code>Moniton</code> model</a> stores subscription identity and geography without delivery state. <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L66-L78"><code>information()</code></a> displays a subscription on GET, while <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/management/commands/send_all.py#L19-L38"><code>Command.handle()</code></a> considers every subscription.</p>
+<p>The proposed contract is:</p>
+<ul>
+<li>Existing and newly created subscriptions default active.</li>
+<li>POST specifies the desired state, making repeated pause/resume requests idempotent.</li>
+<li>Ordinary daily recipient selection skips paused subscriptions.</li>
+<li>Resume triggers neither an immediate email nor a special catch-up mechanism.</li>
+<li>Identity and area remain unchanged; unsubscribe continues deleting the record.</li>
+</ul>
+<p>This is a locally specified CR without an issue URL. The <a href="evidence/team-scope.json">team-scope evidence</a> records authorization to select a non-overlapping CR; it does <strong>not</strong> establish teammate confirmation. Gading owns local search. <a href="evidence/open-prs.json">Captured PR metadata</a> identifies monitor modernization and model-import work as integration risks, without establishing duplicate ownership of pause/resume. Those changes remain outside this analysis.</p>
+<h2>A2 — Maintenance phase, inputs and decision</h2>
+<p>In IEEE 1219 terminology, this work belongs to the <strong>analysis phase</strong>, after problem identification and before design and implementation. Inputs are the frozen CR, baseline source and schema representation, tests, configuration, historical changes and supplied ownership information.</p>
+<p>The decision is whether pause/resume can proceed as a bounded change, which components need modification or verification, and what effort and risks must be accepted. The recommendation is to proceed to detailed design, conditional on demonstrating safe legacy-table adoption and protected state transitions.</p>
+<p>The <a href="evidence/assignment-brief.txt">original rubric</a>, <a href="responses/01-scope.md">scope response</a>, <a href="responses/02-dependencies.md">dependency response</a>, <a href="responses/03-report.md">stage-3 draft</a> and <a href="responses/04-review.md">stage-4 review</a> provide the analysis trail. The <a href="prompt-log.md">prompt log</a> is the consolidated package reference; the actual <a href="prompts/03-report.txt">report prompt</a>, <a href="prompts/04-review.txt">review prompt</a> and <a href="prompts/05-corrected-report.txt">correction prompt</a> are also directly linked.</p>
+<p>The <a href="evidence/orchestrator-checks.json">orchestrator checks</a> establish that all <strong>18 pinned source extracts</strong> match the baseline byte for byte and reconcile the inventory counts. These are recorded orchestrator-executed checks, not student verification or runtime acceptance. They supersede the review’s mistaken endorsement of 27 component rows. Implementation, migration execution and feature acceptance remain outstanding, as do final rendering and the rubric’s submission activities.</p>
+<h2>A3 — Impact-set definitions</h2>
+<p>Component nodes are the counting unit for impact sets. B5 separately deduplicates physical files for effort estimation.</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Meaning</th>
+<th>Application to this CR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIS — Starting Impact Set</td>
+<td>Initial components directly responsible for the requested behavior.</td>
+<td><code>Moniton</code>, <code>information()</code> and <code>Command.handle()</code>.</td>
+</tr>
+<tr>
+<td>CIS — Candidate Impact Set</td>
+<td>Components predicted to require modification or verification, including seeds and supporting candidates.</td>
+<td>The 24 rows in B3.</td>
+</tr>
+<tr>
+<td>AIS — Actual Impact Set</td>
+<td>Components ultimately demonstrated to require modification or verification.</td>
+<td>Unknown until implementation and validation establish actual obligations.</td>
+</tr>
+<tr>
+<td>FPIS — False Positive Impact Set</td>
+<td>CIS members later shown to require neither modification nor a distinct verification obligation under this convention.</td>
+<td>Unknown; C18 is a conditional candidate for exclusion, discussed in B4.</td>
+</tr>
+<tr>
+<td>DIS — Discovered Impact Set</td>
+<td>Necessary components subsequently found outside the CIS.</td>
+<td>Unknown; deployment-specific settings could emerge.</td>
+</tr>
+</tbody>
+</table>
+<p>Under consistent units, FPIS corresponds to predicted candidates outside AIS, while DIS contains actual impacts omitted from CIS. An unchanged component already predicted <strong>retest only</strong> is not automatically a false positive. No implementation does not imply empty AIS, FPIS or DIS.</p>
+<h2>A4 — Traceability versus dependency analysis</h2>
+<p>Traceability connects a requirement to its design, implementation and tests. For example, “GET remains read-only” should connect to <code>information()</code> and assertions that GET changes neither delivery state nor timestamps.</p>
+<p>Dependency analysis follows structural and behavioral relationships: views read model data, ModelForms derive fields from model metadata, and templates consume context. These relationships reveal consequences beyond an explicit requirement map.</p>
+<p>Dependency analysis is the principal method here because the supplied legacy material contains code, tests and configuration rather than a complete requirements-to-code matrix. Requirement traceability still explains why each proposed change is necessary. Historical co-change supplies discovery clues, not proof of runtime dependence or requirements traceability.</p>
+<h2>B1 — Starting Impact Set</h2>
+<p>The three seeds were located by following the subscription interface to its route and view, then tracing persistence and ordinary delivery.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Component and source</th>
+<th>Direct impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/models.py#L3-L20"><code>monitor/models.py:3–20</code>, <code>Moniton</code></a></td>
+<td>Add persistent active-default delivery state while retaining identity and geography.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L66-L78"><code>monitor/views.py:66–78</code>, <code>information()</code></a></td>
+<td>Add protected desired-state POST handling alongside read-only GET.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/management/commands/send_all.py#L19-L38"><code>monitor/management/commands/send_all.py:19–38</code>, <code>Command.handle()</code></a></td>
+<td>Replace unrestricted subscription selection with active-only selection.</td>
+</tr>
+</tbody>
+</table>
+<p>S1 implies a database-column change, but the table is not counted as another physical source file. Migration artifacts are separate proposals in B3.</p>
+<p>S2 also contains a baseline unsupported-method branch referencing <code>HttpResponseRedirect</code> without importing it. The new method-handling design must explicitly handle unsupported methods rather than assuming that branch works. This is within the already selected view edit, not an additional component or an invitation to repair unrelated view defects.</p>
+<h2>B2 — Dependency-analysis techniques and evidence</h2>
+<p><strong>Static Python AST inventory with source tracing.</strong> The <a href="tools/static_analysis.py">extractor</a> uses <code>git ls-tree</code> and <code>git show</code> to parse Python from the exact baseline with <code>ast.parse</code> and <code>NodeVisitor</code>, without importing application code. The <a href="tools/run-static-analysis.sh">runner</a> uses a Python 2 container with read-only mounts and networking disabled. The captured <a href="evidence/static-inventory.json">inventory</a> records Python <strong>2.7.18</strong> and <strong>43 Python files</strong>.</p>
+<p><img alt="Static-analysis captured-output display" src="evidence/static-analysis.png" /></p>
+<p><em>Screenshot of a faithful captured-output display, showing selected actual AST inventory rows. It is not a terminal screenshot or a resolved runtime graph. Raw evidence: <a href="evidence/static-screen.txt">display text</a>, <a href="evidence/static-inventory.json">complete JSON</a> and <a href="evidence/render-static-analysis.html">display HTML</a>.</em></p>
+<p>The extractor records imports, inheritance, definitions, call syntax and selected strings. It finds model consumers and rendering owners efficiently, but <code>Moniton.objects.all()</code> remains syntax evidence. It does not resolve Django managers, wildcard imports, metaclass behavior, template selection or runtime dispatch.</p>
+<p>For example, <a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/forms.py#L6-L20"><code>SubscribeForm.Meta</code></a> binds <code>Moniton</code> through an exclusion list. The recorded <a href="evidence/framework-source-check.json">framework-source check</a> examined tagged <a href="https://github.com/django/django/blob/1.3.1/django/forms/models.py#L132-L208">Django 1.3.1 form-generation code</a>. It supports the conclusion that a proposed editable state field must be excluded from public subscription binding. Explicit template fields alone do not prevent injected POST binding. This conclusion combines baseline and framework-source evidence; it is not an AST-resolved dependency.</p>
+<p><strong>Git history and blame.</strong> The <a href="evidence/command-manifest.json">command manifest</a> records baseline-bounded <code>git log --no-merges</code>, selected <code>git show --stat</code>, line-range <code>git blame</code>, and migration-tree inspection. The <a href="evidence/version-history.txt">captured output</a> shows:</p>
+<ul>
+<li><code>ee2a749</code>: models, forms, fixtures and tests changed together.</li>
+<li><code>308c353</code>: models, fixtures and tests changed together.</li>
+<li><code>5812aa2</code>: views, routes and an area template changed together.</li>
+</ul>
+<p><img alt="Git-history captured-output display" src="evidence/version-history.png" /></p>
+<p><em>Screenshot of a faithful captured-output display of actual Git history and blame evidence. It is not a terminal screenshot. Raw evidence: <a href="evidence/version-history.txt">complete commands/output</a>, <a href="evidence/history-screen.txt">display text</a> and <a href="evidence/render-version-history.html">display HTML</a>.</em></p>
+<p>Blame locates field origins, information rendering and recipient selection. Co-change suggests maintenance surfaces, but unrelated edits can share a commit and genuine dependencies may never co-change. The historical area template therefore does not automatically become a current edit target. These captured techniques provide documentary evidence, not application execution.</p>
+<h2>B3 — Candidate Impact Set and ripple levels</h2>
+<p>All adopted candidates carry <strong>[AI-suggested]</strong> provenance. Their inclusion is supported by the linked source or explicitly identified prediction.</p>
+<p><strong>L0</strong> denotes seeds. <strong>L1/L2</strong> denote the shortest relevant outward semantic impact path from any seed, including data contracts, dispatch integration, outputs and tests. They are not execution order or raw AST call depth. <strong>N/A</strong> separates upstream provider checks and absent proposed artifacts from baseline outward edges.</p>
+<table>
+<thead>
+<tr>
+<th>ID / component</th>
+<th>Dependency type</th>
+<th>Level / path</th>
+<th>Discovery and exact evidence</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 [AI-suggested] <code>Moniton</code></td>
+<td>Data</td>
+<td>L0</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/models.py#L3-L20">Model 3–20</a>; AST/blame</td>
+<td>Modify: active-default state</td>
+</tr>
+<tr>
+<td>S2 [AI-suggested] <code>information()</code></td>
+<td>Call/data</td>
+<td>L0</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L66-L78">View 66–78</a>; AST/source</td>
+<td>Modify: explicit protected POST</td>
+</tr>
+<tr>
+<td>S3 [AI-suggested] <code>Command.handle()</code></td>
+<td>Data</td>
+<td>L0</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/management/commands/send_all.py#L19-L38">Sender 19–38</a>; AST/blame</td>
+<td>Modify: active selection</td>
+</tr>
+<tr>
+<td>C01 [AI-suggested] <code>SubscribeForm.Meta</code></td>
+<td>Inheritance/data</td>
+<td>L1: S1 → C01</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/forms.py#L6-L20">Form 6–20</a>; framework check</td>
+<td>Modify: exclude state</td>
+</tr>
+<tr>
+<td>C02 [AI-suggested] project information template</td>
+<td>Data</td>
+<td>L1: S2 → C02</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/templates/monitor/information.html#L24-L34">Template 24–34</a>; render trace</td>
+<td>Modify: status/POST controls</td>
+</tr>
+<tr>
+<td>C03 [AI-suggested] app information template</td>
+<td>Data</td>
+<td>L1: S2 → C03</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/templates/monitor/information.html#L1-L13">Template 1–13</a>; alternate loader</td>
+<td>Modify: equivalent controls</td>
+</tr>
+<tr>
+<td>C04 [AI-suggested] <code>MonitonTestCase</code></td>
+<td>Call/data</td>
+<td>L1: seeds → C04</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/tests.py#L13-L133">Tests 13–133</a>; direct exercises</td>
+<td>Modify: state/security regressions</td>
+</tr>
+<tr>
+<td>C05 [AI-suggested] <code>AreaNotificationTestCase</code></td>
+<td>Call/data</td>
+<td>L1: S1/S3 → C05</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/tests.py#L139-L199">Tests 139–199</a></td>
+<td>Modify: eligibility/boundaries</td>
+</tr>
+<tr>
+<td>C06 [AI-suggested] <code>subscribe()</code></td>
+<td>Call/data</td>
+<td>L1: S1 → C06</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L16-L45">View 16–45</a>; direct model save</td>
+<td>Retest only: defaults/email</td>
+</tr>
+<tr>
+<td>C07 [AI-suggested] <code>unsubscribe()</code></td>
+<td>Data</td>
+<td>L1: S1 → C07</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L47-L64">View 47–64</a>; lookup/delete</td>
+<td>Retest only: both states</td>
+</tr>
+<tr>
+<td>C08 [AI-suggested] monitor routes</td>
+<td>Configuration/call</td>
+<td>L1: S2 → C08</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/urls.py#L4-L15">Routes 4–15</a>; binding</td>
+<td>Retest only: route/name</td>
+</tr>
+<tr>
+<td>C09 [AI-suggested] root routes</td>
+<td>Configuration</td>
+<td>L2: S2 → C08 → C09</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/urls.py#L7-L10">Include 7–10</a></td>
+<td>Retest only: full address</td>
+</tr>
+<tr>
+<td>C10 [AI-suggested] subscription fixture</td>
+<td>Data/co-change</td>
+<td>L1: S1 → C10</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/fixtures/monitons.json#L1-L41">Fixture 1–41</a>; history</td>
+<td>Retest only: omitted-field default</td>
+</tr>
+<tr>
+<td>C11 [AI-suggested] <code>MonitonAdmin</code></td>
+<td>Data/configuration</td>
+<td>L1: S1 → C11</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/admin.py#L3-L8">Admin 3–8</a>; registration</td>
+<td>Retest only: compatibility</td>
+</tr>
+<tr>
+<td>C12 [AI-suggested] project subscribe template</td>
+<td>Data</td>
+<td>L2: S1 → C01/C06 → C12</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/templates/monitor/subscribe.html#L56-L72">Template 56–72</a></td>
+<td>Retest only: public form</td>
+</tr>
+<tr>
+<td>C13 [AI-suggested] app subscribe template</td>
+<td>Data</td>
+<td>L2: S1 → C01/C06 → C13</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/templates/monitor/subscribe.html#L4-L13">Template 4–13</a></td>
+<td>Retest only: alternate form</td>
+</tr>
+<tr>
+<td>C14 [AI-suggested] subscription email</td>
+<td>Call/data</td>
+<td>L2: S1 → C06 → C14</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/templates/monitor/subscribe_email.txt#L3-L7">Email 3–7</a>; render trace</td>
+<td>Retest only: UUID links</td>
+</tr>
+<tr>
+<td>C15 [AI-suggested] notification email</td>
+<td>Call/data</td>
+<td>L1: S3 → C15</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/templates/monitor/notification_email.txt#L20-L24">Email 20–24</a>; render trace</td>
+<td>Retest only: links/content</td>
+</tr>
+<tr>
+<td>C16 [AI-suggested] <code>settings_default.py</code></td>
+<td>Configuration provider</td>
+<td>N/A</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/settings_default.py#L58-L84">Loaders/CSRF 58–84</a></td>
+<td>Retest only: effective settings</td>
+</tr>
+<tr>
+<td>C17 [AI-suggested] <code>Dockerfile</code></td>
+<td>Configuration provider</td>
+<td>N/A</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/Dockerfile#L2-L19">Runtime/startup 2–19</a></td>
+<td>Retest only: install/adoption</td>
+</tr>
+<tr>
+<td>C18 [AI-suggested] <code>requirements.txt</code></td>
+<td>Configuration provider</td>
+<td>N/A</td>
+<td><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/requirements.txt#L1-L3">Pins 1–3</a></td>
+<td>Retest only: compatibility; conditional</td>
+</tr>
+<tr>
+<td>N01 [AI-suggested] proposed <code>monitor/migrations/__init__.py</code></td>
+<td>Configuration</td>
+<td>N/A: proposed</td>
+<td><a href="evidence/version-history.txt">Captured baseline tree</a>; package absent</td>
+<td>Modify: create package</td>
+</tr>
+<tr>
+<td>N02 [AI-suggested] proposed <code>monitor/migrations/0001_initial.py</code></td>
+<td>Data</td>
+<td>N/A: proposed</td>
+<td>Baseline model and absent migration history</td>
+<td>Modify: create schema baseline</td>
+</tr>
+<tr>
+<td>N03 [AI-suggested] proposed <code>monitor/migrations/0002_auto__add_field_moniton_is_active.py</code></td>
+<td>Data</td>
+<td>N/A: proposed</td>
+<td>Active-default requirement</td>
+<td>Modify: create state migration</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Baseline dependency relationships" src="graphs/baseline-dependencies.png" /></p>
+<p><em>Baseline relationship diagram: focused source-backed dependency paths, with arrows directed from consumer → provider, including root routes → monitor routes → views, model consumers → model, and rendering owners → templates. Not every existing candidate component is individually drawn. C16–C18 are configuration providers, not outward ripple levels. Proposed N01–N03 are absent from the baseline and excluded from this diagram.</em></p>
+<p><img alt="Semantic outward ripple impact" src="graphs/ripple-impact.png" /></p>
+<p><em>Ripple diagram: changed component → potentially affected component, using the table’s IDs and typed semantic relationships. Inventory: 24 component rows—3 L0, 11 L1, 4 L2, and 6 N/A comprising 3 providers and 3 proposed artifacts. Supporting groups are separate from baseline outward edges; rendering relationships are consequences, not mechanical reversals of all dependencies.</em></p>
+<h2>B4 — Hand trace and estimate checks</h2>
+<p>A real level-2 path is <strong>S2 → C08 → C09</strong>:</p>
+<ol>
+<li><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/views.py#L66"><code>monitor/views.py:66</code></a> defines <code>information()</code>.</li>
+<li><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/monitor/urls.py#L4-L14"><code>monitor/urls.py:4–14</code></a> imports views and binds <code>information</code> to <code>monitor-info</code>.</li>
+<li><a href="https://github.com/yy-y22/malaysiacrime/blob/3d58b3077520bdec4b0a13905119274adba012d1/urls.py#L10"><code>urls.py:10</code></a> includes monitor routes beneath <code>^monitor/</code>.</li>
+</ol>
+<p>Dispatch runs root → monitor routes → view; outward compatibility checking runs in reverse. C09 is L2 because it includes C08 rather than directly binding the function. Route edits are unnecessary predictions, but route verification remains justified.</p>
+<p><strong>Likely false-positive candidate:</strong> C18’s <em>separate</em> verification obligation may be redundant. Exclude it only if implementation changes no dependency pins, package set or relevant API assumptions, and directed migration/runtime tests on the unchanged pinned stack cover every compatibility concern attributed to C18. The exclusion is falsifiable: a required version change, uncovered package-specific behavior or independent installation check keeps C18 necessary. It remains in the conservative forecast pending evidence; FPIS is unknown.</p>
+<p><strong>Possible missed item:</strong> an installation-specific <code>settings.py</code> may differ from defaults. Docker startup uses <code>cp -n</code>, so existing settings can survive unchanged; baseline defaults cannot establish effective CSRF or loader configuration. An external scheduler’s overlap policy is another possible deployment dependency. Neither uncertainty establishes observed DIS.</p>
+<p>The <a href="evidence/orchestrator-checks.json">orchestrator arithmetic</a> corrects both the stage-3 caption and the reviewer: <strong>24</strong>, not 27, component rows. Source coverage is <strong>18 matching extracts</strong>; stage 2’s earlier 16-extract comparison had not included Dockerfile and requirements. None of these checks demonstrates runtime behavior.</p>
+<h2>B5 — Size, effort, risk and tool reflection</h2>
+<table>
+<thead>
+<tr>
+<th>Counting unit</th>
+<th style="text-align: right;">Forecast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Component rows requiring modification/creation</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Component rows requiring retest only</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Total component rows</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Existing physical files to edit</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Proposed new physical files</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Existing physical files to retest only</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Total deduplicated physical files</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+<p>The seven edit files are models, views, forms, sender, tests and both information templates. S2/C06/C07 share <code>monitor/views.py</code>; C04/C05 share <code>monitor/tests.py</code>. C08–C18 supply eleven distinct retest-only files. Thus verification concerns all 21 forecast files, including modified and proposed files, without implying 21 individual tests.</p>
+<p>Migration names are illustrative. The baseline has no monitor migration package. Fresh installation must create the table; existing installations need safe reconciliation of an existing table with South history before adding state. South adoption commands, rollback and backfill behavior remain unverified. The Docker <code>syncdb</code>/<code>migrate</code> string is not a certified adoption procedure. Schema preparation must precede code reading the column.</p>
+<table>
+<thead>
+<tr>
+<th>Future activity</th>
+<th style="text-align: right;">Estimated hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistence and form design</td>
+<td style="text-align: right;">2–3</td>
+</tr>
+<tr>
+<td>View and two information templates</td>
+<td style="text-align: right;">3–5</td>
+</tr>
+<tr>
+<td>Sender filtering</td>
+<td style="text-align: right;">1–2</td>
+</tr>
+<tr>
+<td>Migration/adoption investigation</td>
+<td style="text-align: right;">4–8</td>
+</tr>
+<tr>
+<td>Regression and integration verification</td>
+<td style="text-align: right;">4–7</td>
+</tr>
+<tr>
+<td>Review and documentation</td>
+<td style="text-align: right;">1–2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>15–27</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These estimates assume a usable legacy environment. Overall risk is <strong>medium</strong>, with <strong>high deployment/data risk</strong> until legacy adoption is demonstrated. Principal hazards are subscription loss, public form binding, ineffective CSRF, inconsistent template paths and delivery races. Filtering cannot retract email already selected or in flight.</p>
+<p>Proposed tests are <strong>unrun</strong>:</p>
+<ul>
+<li>Enforced CSRF checks: valid POST succeeds; missing/invalid tokens fail. Invalid actions, unsupported methods and malformed/nonexistent UUIDs cause no mutation.</li>
+<li>GET preserves state and timestamps. Repeated desired-state requests preserve identity, email, coordinates, bounds, zoom and creation timestamp; define and test <code>updated_at</code> behavior deliberately.</li>
+<li>Existing-row backfill, new-row defaults, omitted-field fixtures, fresh installation and representative legacy adoption/rollback.</li>
+<li>Public ModelForm rejects injected state binding. Both filesystem and app-template paths show correct status and protected controls; existing tests clear <code>TEMPLATE_DIRS</code>.</li>
+<li>Paused exclusion and active delivery preserve geographic boundaries, removed-report filtering and the existing time cutoff.</li>
+<li>Resume sends nothing immediately; subscription emails, named links and unsubscribe deletion remain compatible in either state.</li>
+</ul>
+<p>“No catch-up” excludes special backlog processing. Reports created during a pause may still qualify after resume under the unchanged ordinary cutoff, <code>created_at__gt=past</code>; the baseline query adds no explicit upper bound.</p>
+<p>AST inspection provides reproducible syntax coverage but cannot resolve dynamic framework behavior. Git history reveals maintenance associations but cannot prove dependencies. Source tracing and the tagged framework check strengthen both techniques without replacing runtime validation. Final diagram rendering, deployment behavior and submission requirements remain unresolved; this report remains an analysis-only review draft.</p></main></html>

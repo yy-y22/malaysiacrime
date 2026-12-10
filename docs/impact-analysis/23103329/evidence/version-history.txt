@@ -1,0 +1,131 @@
+$ git log --no-merges --format=%h %ad %s --date=short 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/models.py monitor/views.py monitor/forms.py monitor/management/commands/send_all.py
+76a1568 2026-11-14 fix(security): enforce CSRF protection on POST forms
+528fd95 2026-11-14 [WP6] Add regression tests and Docker CI
+b1aa535 2010-08-16 Updated to filter out reports marked as is_removed.
+ee2a749 2009-11-01 Updated Moniton with center lat lng. Updated the corresponding forms, tests, and fixtures.
+45f1aab 2009-10-31 Updated cron job of sending notifications.
+27e3aef 2009-10-31 Handled email sending failure during monitor subscription.
+308c353 2009-10-31 Updated models and corresponding fixtures, tests.
+51146b7 2009-10-27 Refactored monitor service to simple subscribe/unsubscribe. Took out confirmation, etc.
+e6a8bfe 2009-05-26 Created management command that send emails to monitor subscribers.
+de0dd43 2009-05-26 Added Log model for logging daily monitor job start and end time.
+b2ebce9 2009-05-21 Refactored context data to return Moniton instance instead of just email string.
+77cadc6 2009-05-21 Fixed context data.
+4394ea4 2009-05-21 Added zoom field into Moniton. Updated fixtures and tests.
+21737db 2009-05-20 Refactored urls to handle uuid NOT as request parameter.
+5812aa2 2009-05-20 Added area view, urls, and skeleton template.
+74d0362 2009-05-20 Added unsubscribe_done and unsubscribe_confirm views, urls, and skeleton template.
+99af84c 2009-05-20 Updated Moniton, removed del_date field.
+2801872 2009-05-20 Added subscribe_confirm views, urls, and skeleton template.
+11e5dc5 2009-05-20 Updated view 'subscribe' and 'subscribe_done' with better comments.
+897025f 2009-05-20 Added view, urls, and skeleton templates for monitor 'subscribe' and 'subscribe done'.
+f6388ed 2009-05-20 Created form for subscribing to monitor.
+1405a38 2009-05-20 Add Moniton model that represent a monitored instance.
+3f9a896 2009-05-20 Create monitor app.
+
+$ git show --format=short --stat ee2a749 308c353 5812aa2
+commit ee2a749343a9f913cc9f38b8bfdf4ee04b2659d1
+Author: Kegan Gan <kegan@kebook.local>
+
+    Updated Moniton with center lat lng. Updated the corresponding forms, tests, and fixtures.
+
+ monitor/fixtures/monitons.json | 6 ++++++
+ monitor/forms.py               | 8 ++++++++
+ monitor/models.py              | 2 ++
+ monitor/tests.py               | 2 ++
+ 4 files changed, 18 insertions(+)
+
+commit 308c3537ef3c62b032e7dfa13c26a46199d2fe7d
+Author: Kegan Gan <kegan@kebook.local>
+
+    Updated models and corresponding fixtures, tests.
+
+ monitor/fixtures/monitons.json | 24 ++++++++++++------------
+ monitor/models.py              | 12 ++++++------
+ monitor/tests.py               | 18 +++++++++---------
+ 3 files changed, 27 insertions(+), 27 deletions(-)
+
+commit 5812aa25085b88002a0c9e7b35e719438f000cfa
+Author: Kegan Gan <kegan@kebook.local>
+
+    Added area view, urls, and skeleton template.
+
+ monitor/templates/monitor/area.html |  6 ++++++
+ monitor/urls.py                     |  1 +
+ monitor/views.py                    | 14 ++++++++++++++
+ 3 files changed, 21 insertions(+)
+
+$ git blame -L 1,20 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/models.py
+3f9a896b (Kegan Gan 2009-05-20 09:20:06 +0800  1) from django.db import models
+3f9a896b (Kegan Gan 2009-05-20 09:20:06 +0800  2) 
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800  3) class Moniton(models.Model):
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800  4)     """
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800  5)     A monitoring unit. Consist of the monitored area and email.
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800  6)     """
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800  7)     email      = models.EmailField()
+ee2a7493 (Kegan Gan 2009-11-01 19:29:49 +0800  8)     lat        = models.FloatField()
+ee2a7493 (Kegan Gan 2009-11-01 19:29:49 +0800  9)     lng        = models.FloatField()
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800 10)     top        = models.FloatField()
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800 11)     right      = models.FloatField()
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800 12)     bottom     = models.FloatField()
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800 13)     left       = models.FloatField()
+308c3537 (Kegan Gan 2009-10-31 11:33:26 +0800 14)     zoom       = models.IntegerField()
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 15)     uuid       = models.CharField(max_length=32, default='', blank=True)
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800 16)     created_at = models.DateTimeField(auto_now_add=True)
+1405a38a (Kegan Gan 2009-05-20 18:41:22 +0800 17)     updated_at = models.DateTimeField(auto_now=True)
+de0dd437 (Kegan Gan 2009-05-26 22:15:19 +0800 18) 
+de0dd437 (Kegan Gan 2009-05-26 22:15:19 +0800 19)     def __unicode__(self):
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 20)         return self.email
+
+$ git blame -L 16,20 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/forms.py
+ee2a7493 (Kegan Gan 2009-11-01 19:29:49 +0800 16)     zoom   = forms.IntegerField(widget=forms.HiddenInput())
+ee2a7493 (Kegan Gan 2009-11-01 19:29:49 +0800 17) 
+f6388eda (Kegan Gan 2009-05-20 18:46:34 +0800 18)     class Meta(object):
+f6388eda (Kegan Gan 2009-05-20 18:46:34 +0800 19)         model = Moniton
+51146b70 (Kegan Gan 2009-10-27 16:25:48 +0800 20)         exclude = ['registered', 'uuid', 'created_at', 'updated_at']
+
+$ git blame -L 66,78 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/views.py
+51146b70 (Kegan Gan     2009-10-27 16:25:48 +0800 66) def information(request, uuid, template_name='monitor/information.html'):
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 67)     """
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 68)     Show the monitoring area.
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 69)     """
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 70)     if request.method == 'GET':
+51146b70 (Kegan Gan     2009-10-27 16:25:48 +0800 71)         moniton = get_object_or_404(Moniton, uuid=uuid)
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 72)     else:
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 73)         return HttpResponseRedirect(request.path)
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 74) 
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 75)     context = RequestContext(request, {
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 76)         'moniton': moniton,
+5812aa25 (Kegan Gan     2009-05-20 23:43:10 +0800 77)     })
+76a15688 (raiyan-takrim 2026-11-14 14:36:51 +0800 78)     return render_to_response(template_name, context_instance=context)
+
+$ git blame -L 19,38 3d58b3077520bdec4b0a13905119274adba012d1 -- monitor/management/commands/send_all.py
+e6a8bfe3 (Kegan Gan    2009-05-26 22:16:10 +0800 19)     def handle(self, *args, **options):
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 20)         # Get crime reports in the last 24 hours.
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 21)         now = datetime(*args) if args else datetime.now()
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 22)         past = now - timedelta(1)
+b1aa5354 (Kegan        2010-08-16 22:05:47 +0800 23)         latest_crimes = Crime.objects.filter(is_removed=False, created_at__gt=past)
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 24) 
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 25)         # Iterate all monitons. Send emails on crimes that are of interest.
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 26)         for m in Moniton.objects.all():
+528fd95e (WANGZHE的Mac 2026-11-14 02:25:46 +0800 27)             crimes = [
+528fd95e (WANGZHE的Mac 2026-11-14 02:25:46 +0800 28)                 x for x in latest_crimes
+528fd95e (WANGZHE的Mac 2026-11-14 02:25:46 +0800 29)                 if m.bottom <= x.lat <= m.top
+528fd95e (WANGZHE的Mac 2026-11-14 02:25:46 +0800 30)                 and m.left <= x.lng <= m.right
+528fd95e (WANGZHE的Mac 2026-11-14 02:25:46 +0800 31)             ]
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 32)             if crimes:
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 33)                 try:
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 34)                     send_mail('[Malaysia Crime] Notification of Crimes',
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 35)                         get_template('monitor/notification_email.txt').render(Context({'uuid': m.uuid, 'crimes': crimes})),
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 36)                         'noreply@malaysiacrime.com', [m.email])
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 37)                 except smtplib.SMTPException, e:
+45f1aabf (Kegan Gan    2009-10-31 15:44:48 +0800 38)                     logging.error(e)
+
+$ git ls-tree -r --name-only 3d58b3077520bdec4b0a13905119274adba012d1 monitor/migrations crime/migrations
+crime/migrations/0001_initial.py
+crime/migrations/0002_auto__add_field_crime_is_removed.py
+crime/migrations/0003_auto__add_field_crime_remote_address.py
+crime/migrations/0004_auto__chg_field_crime_password.py
+crime/migrations/0005_hash_crime_passwords.py
+crime/migrations/__init__.py
+

@@ -1,0 +1,9 @@
+[
+  {
+    "attempt": 1,
+    "status": "interrupted_or_unverified",
+    "known_prompt": "prompts/03-report.txt",
+    "observed_response_bytes": 0,
+    "evidence": "Exec session58916 no longer present; no run_prompt.py/codex exec process found; no execution metadata; temporary event files absent on continuation. No completion or exit code is claimed."
+  }
+]

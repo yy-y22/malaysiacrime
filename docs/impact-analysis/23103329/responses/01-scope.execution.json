@@ -1,0 +1,30 @@
+{
+  "stage": "01-scope",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--json",
+    "--color",
+    "never",
+    "--sandbox",
+    "read-only",
+    "--cd",
+    "/Users/penrune/.codex/worktrees/osman-pause-rerun/malaysiacrime",
+    "--output-last-message",
+    "/Users/penrune/.codex/worktrees/osman-pause-rerun/malaysiacrime/docs/impact-analysis/23103329/responses/01-scope.md",
+    "-"
+  ],
+  "prompt_sha256": "28d78e090a65051c7662fbc1e969b4ccb018d536074a215391111e185abb98b5",
+  "response_sha256": "2ea59c92616ea4ca544124dcb443806d669806955382171cc9e5b48c6d14f929",
+  "exit_code": 0,
+  "timestamp_note": "Wall-clock launch time was not captured for stage1; no timestamp is invented. Stage2 onward records actual launch/finish times.",
+  "thread_id": "01a26003-efeb-7011-9fd3-6d8f46f1cad8",
+  "usage": {
+    "input_tokens": 212107,
+    "cached_input_tokens": 172544,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2274,
+    "reasoning_output_tokens": 70
+  }
+}

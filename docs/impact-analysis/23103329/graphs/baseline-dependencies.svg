@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1300" viewBox="0 0 1480 1300" role="img" aria-label="Baseline dependency graph — before pause/resume">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#3b657e"/></marker></defs>
+<rect width="1480" height="1300" fill="#f7f9fb"/>
+<text x="25" y="42" font-family="Arial" font-size="27" font-weight="bold" fill="#16354b">Baseline dependency graph — before pause/resume</text>
+<text x="25" y="77" font-family="Arial" font-size="16" fill="#416073">3d58b30 | Solid arrows: consumer -&gt; provider. Dashed: alternate template-loader path.</text>
+<rect x="25" y="155" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="182" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Root URL patterns</text>
+<text x="39" y="209" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">urls.py:10</text>
+<text x="39" y="233" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">includes monitor.urls</text>
+<rect x="390" y="155" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="404" y="182" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Monitor URL patterns</text>
+<text x="404" y="209" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/urls.py:14</text>
+<text x="404" y="233" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor-info binds information</text>
+<rect x="755" y="155" width="335" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="769" y="182" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">information()</text>
+<text x="769" y="209" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/views.py:66-78</text>
+<text x="769" y="233" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">GET; UUID lookup and render</text>
+<rect x="1120" y="155" width="335" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1134" y="182" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Moniton</text>
+<text x="1134" y="209" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/models.py:3-20</text>
+<text x="1134" y="233" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">email, UUID, area; no delivery state</text>
+<polyline points="360,210 390,210" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="725,210 755,210" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="1090,210 1120,210" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="755" y="390" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="769" y="417" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Project information template</text>
+<text x="769" y="444" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">templates/monitor/information.html</text>
+<text x="769" y="468" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">selected by default template dirs</text>
+<rect x="1120" y="390" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1134" y="417" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">App information template</text>
+<text x="1134" y="444" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/templates/monitor/</text>
+<text x="1134" y="468" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">information.html; isolated tests</text>
+<polyline points="920,267 920,390" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="757" y="285" width="154.0" height="20" fill="#f7f9fb"/>
+<text x="760" y="300" font-family="Arial" font-size="12" font-weight="normal" fill="#16354b">render template name</text>
+<polyline points="1045,267 1045,320 1285,320 1285,390" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="1077" y="294" width="190.5" height="20" fill="#f7f9fb"/>
+<text x="1080" y="309" font-family="Arial" font-size="12" font-weight="normal" fill="#16354b">tests clear TEMPLATE_DIRS</text>
+<rect x="25" y="650" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="677" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">subscribe()</text>
+<text x="39" y="704" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/views.py:16-45</text>
+<text x="39" y="728" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">form binding and model save</text>
+<rect x="390" y="650" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="404" y="677" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">SubscribeForm</text>
+<text x="404" y="704" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/forms.py:3,18-20</text>
+<text x="404" y="728" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">model binding + exclusion list</text>
+<rect x="755" y="650" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="769" y="677" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Moniton — same model</text>
+<text x="769" y="704" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">generated form-field contract</text>
+<text x="769" y="728" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">framework behavior checked</text>
+<polyline points="360,705 390,705" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="725,705 755,705" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="190,762 190,815 920,815 920,762" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="417" y="790" width="270.8" height="20" fill="#f7f9fb"/>
+<text x="420" y="805" font-family="Arial" font-size="12" font-weight="normal" fill="#16354b">direct persistence at views.py:23-25</text>
+<rect x="25" y="950" width="335" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="977" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Command.handle()</text>
+<text x="39" y="1004" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">send_all.py:19-38</text>
+<text x="39" y="1028" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">subscription and crime selection</text>
+<rect x="390" y="950" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="404" y="977" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Moniton — same model</text>
+<text x="404" y="1004" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">Moniton.objects.all():26</text>
+<text x="404" y="1028" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">no active/paused filter</text>
+<rect x="755" y="950" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="769" y="977" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Crime query</text>
+<text x="769" y="1004" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">Crime.objects.filter():23</text>
+<text x="769" y="1028" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">date/removal and area contract</text>
+<rect x="1120" y="950" width="335" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1134" y="977" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">Notification email template</text>
+<text x="1134" y="1004" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">send_all.py:35</text>
+<text x="1134" y="1028" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">UUID/crimes rendering contract</text>
+<polyline points="360,1005 390,1005" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="190,1062 190,1110 920,1110 920,1062" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="467" y="1085" width="146.7" height="20" fill="#f7f9fb"/>
+<text x="470" y="1100" font-family="Arial" font-size="12" font-weight="normal" fill="#16354b">query crime reports</text>
+<polyline points="160,1062 160,1175 1285,1175 1285,1062" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="627" y="1150" width="168.6" height="20" fill="#f7f9fb"/>
+<text x="630" y="1165" font-family="Arial" font-size="12" font-weight="normal" fill="#16354b">get_template + context</text>
+<text x="25" y="1240" font-family="Arial" font-size="16" font-weight="normal" fill="#16354b">The direct subscribe() -&gt; model save makes subscribe() level 1 in outward impact, despite a longer path through the form.</text>
+<text x="25" y="1264" font-family="Arial" font-size="16" font-weight="normal" fill="#16354b">This is a focused baseline graph; proposed state/migration files are not existing dependencies.</text>
+</svg>

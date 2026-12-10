@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1900" viewBox="0 0 1640 1900" role="img" aria-label="Outward ripple graph — corrected candidate structure">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#3b657e"/></marker></defs>
+<rect width="1640" height="1900" fill="#f7f9fb"/>
+<text x="25" y="42" font-family="Arial" font-size="27" font-weight="bold" fill="#16354b">Outward ripple graph — corrected candidate structure</text>
+<text x="25" y="77" font-family="Arial" font-size="16" fill="#416073">3d58b30 | Changed semantic surface -&gt; affected consumer. Grouped IDs preserve distinct table rows.</text>
+<text x="25" y="130" font-family="Arial" font-size="17" font-weight="bold" fill="#16354b">L0 — three SIS seeds</text>
+<text x="435" y="130" font-family="Arial" font-size="17" font-weight="bold" fill="#16354b">L1 — direct checks</text>
+<text x="835" y="130" font-family="Arial" font-size="17" font-weight="bold" fill="#16354b">L2 — indirect checks</text>
+<text x="1250" y="130" font-family="Arial" font-size="17" font-weight="bold" fill="#16354b">Shared L1 tests</text>
+<rect x="25" y="180" width="350" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="207" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">S1 — Moniton</text>
+<text x="39" y="234" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/models.py</text>
+<text x="39" y="258" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">modify: persistent active state</text>
+<rect x="435" y="180" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="207" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C01 — SubscribeForm</text>
+<text x="449" y="234" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/forms.py</text>
+<text x="449" y="258" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">modify: exclude state from input</text>
+<rect x="435" y="360" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="387" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C06 — subscribe()</text>
+<text x="449" y="414" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/views.py:16-45</text>
+<text x="449" y="438" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">retest direct model persistence</text>
+<rect x="435" y="540" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="567" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C07 — unsubscribe()</text>
+<text x="449" y="594" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/views.py:47-64</text>
+<text x="449" y="618" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">retest deletion in either state</text>
+<rect x="435" y="720" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="747" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C10 + C11 — fixture / admin</text>
+<text x="449" y="774" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitons.json and admin.py</text>
+<text x="449" y="798" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">two separate L1 candidates</text>
+<rect x="835" y="180" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="849" y="207" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C12 + C13 — subscribe templates</text>
+<text x="849" y="234" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">project + app-local copies</text>
+<text x="849" y="258" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">two L2 output checks</text>
+<rect x="835" y="360" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="849" y="387" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C14 — Subscription email</text>
+<text x="849" y="414" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">subscribe_email.txt</text>
+<text x="849" y="438" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">L2 via subscribe() output</text>
+<polyline points="375,235 405,235 405,235 435,235" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="375,235 405,235 405,415 435,415" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="375,235 405,235 405,595 435,595" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="375,235 405,235 405,775 435,775" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="785,415 805,415 805,235 835,235" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="785,415 835,415" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="700" width="350" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="727" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">S2 — information()</text>
+<text x="39" y="754" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/views.py:66-78</text>
+<text x="39" y="778" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">modify: protected POST actions</text>
+<rect x="435" y="900" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="927" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C02 + C03 — information templates</text>
+<text x="449" y="954" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">project + app-local copies</text>
+<text x="449" y="978" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">two L1 files to modify</text>
+<rect x="435" y="1080" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="1107" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C08 — Monitor URL patterns</text>
+<text x="449" y="1134" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/urls.py:14</text>
+<text x="449" y="1158" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">L1; retain existing route/name</text>
+<rect x="835" y="1080" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="849" y="1107" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C09 — Root URL include</text>
+<text x="849" y="1134" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">urls.py:10</text>
+<text x="849" y="1158" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">L2 via monitor URL patterns</text>
+<polyline points="200,812 200,955 435,955" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="160,812 160,1135 435,1135" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="785,1135 835,1135" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="1180" width="350" height="112" rx="8" fill="#e8f1f9" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="1207" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">S3 — Recipient selection</text>
+<text x="39" y="1234" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">send_all.py:19-38</text>
+<text x="39" y="1258" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">modify: skip inactive subscriptions</text>
+<rect x="435" y="1260" width="350" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="449" y="1287" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C15 — Notification output</text>
+<text x="449" y="1314" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">notification_email.txt</text>
+<text x="449" y="1338" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">L1 rendering/output contract check</text>
+<rect x="1250" y="990" width="350" height="140" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1264" y="1017" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C04 + C05 — Existing test classes</text>
+<text x="1264" y="1044" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/tests.py</text>
+<text x="1264" y="1068" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">MonitonTestCase / AreaNotification</text>
+<text x="1264" y="1092" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">two nodes, one modified file</text>
+<polyline points="375,1235 405,1235 405,1315 435,1315" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="375,1235 1220,1235 1220,1060 1250,1060" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="200,180 200,150 1420,150 1420,990" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="100,812 100,1030 1220,1030 1250,1030" fill="none" stroke="#3b657e" stroke-width="2" marker-end="url(#a)"/>
+<text x="25" y="1420" font-family="Arial" font-size="17" font-weight="bold" fill="#16354b">SUPPORTING PROVIDERS AND PROPOSED FILES — no invented baseline ripple levels</text>
+<rect x="25" y="1460" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="1487" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C16 — settings_default.py</text>
+<text x="39" y="1514" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">loaders / effective CSRF / South</text>
+<text x="39" y="1538" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">provider verification only</text>
+<rect x="570" y="1460" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="584" y="1487" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C17 — Dockerfile</text>
+<text x="584" y="1514" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">fresh versus legacy startup</text>
+<text x="584" y="1538" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">provider verification only</text>
+<rect x="1115" y="1460" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1129" y="1487" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">C18 — requirements.txt</text>
+<text x="1129" y="1514" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">unchanged pinned runtime</text>
+<text x="1129" y="1538" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">possible redundant dedicated check</text>
+<rect x="25" y="1610" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="39" y="1637" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">N01 — Proposed package</text>
+<text x="39" y="1664" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/migrations/__init__.py</text>
+<text x="39" y="1688" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">new file forecast; not created</text>
+<rect x="570" y="1610" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="584" y="1637" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">N02 — Proposed initial schema</text>
+<text x="584" y="1664" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">monitor/migrations/0001_initial.py</text>
+<text x="584" y="1688" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">new file forecast; legacy adoption unresolved</text>
+<rect x="1115" y="1610" width="500" height="112" rx="8" fill="white" stroke="#9fb3c1" stroke-width="1.5"/>
+<text x="1129" y="1637" font-family="Arial" font-size="16" font-weight="bold" fill="#16354b">N03 — Proposed state migration</text>
+<text x="1129" y="1664" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">0002_auto__add_field_moniton_is_active.py</text>
+<text x="1129" y="1688" font-family="Arial" font-size="14" font-weight="normal" fill="#16354b">new file forecast; not executed</text>
+<text x="25" y="1790" font-family="Arial" font-size="16" font-weight="normal" fill="#16354b">24 component rows: 3 L0 + 11 L1 + 4 L2 + 6 N/A. Grouped boxes contain labelled distinct IDs.</text>
+<text x="25" y="1814" font-family="Arial" font-size="16" font-weight="normal" fill="#16354b">21 unique files: 7 existing edits + 3 proposed new files + 11 retest-only files.</text>
+<text x="25" y="1838" font-family="Arial" font-size="16" font-weight="normal" fill="#16354b">AIS / FPIS / DIS remain unknown. Solid output edges represent contract effects, not mechanical inversion of every call.</text>
+</svg>

@@ -1,0 +1,42 @@
+STATIC ANALYSIS — selected actual inventory rows
+Command: sh docs/impact-analysis/23103329/tools/run-static-analysis.sh
+Output: --json | baseline 3d58b3077520bdec4b0a13905119274adba012d1
+Python 2.7.18 | parsed files 43
+Assistant-executed. Syntax is not resolved dependency evidence.
+Complete rows retained in static-inventory.json.
+
+monitor/models.py
+  L1   from_import  <module>       django.db.models
+  L3   class        <module>       Moniton
+  L3   inherits     <module>       models.Model
+
+monitor/forms.py
+  L1   from_import  <module>       django.forms
+  L3   from_import  <module>       models.Moniton
+  L6   class        <module>       SubscribeForm
+  L6   inherits     <module>       forms.ModelForm
+  L18  class        SubscribeForm  Meta
+  L18  inherits     SubscribeForm  object
+
+monitor/views.py
+  L12  from_import  <module>       models.Moniton
+  L13  from_import  <module>       forms.SubscribeForm
+  L16  function     <module>       subscribe
+  L21  call_syntax  subscribe      form_class
+  L22  call_syntax  subscribe      form.is_valid
+  L23  call_syntax  subscribe      form.save
+  L25  call_syntax  subscribe      moniton.save
+  L38  call_syntax  subscribe      form_class
+  L45  call_syntax  subscribe      render_to_response
+  L66  function     <module>       information
+  L71  call_syntax  information    get_object_or_404
+  L78  call_syntax  information    render_to_response
+
+monitor/management/commands/send_all.py
+  L10  from_import  <module>       crime.models.Crime
+  L11  from_import  <module>       monitor.models.Moniton
+  L19  function     Command        handle
+  L23  call_syntax  Command.handle Crime.objects.filter
+  L26  call_syntax  Command.handle Moniton.objects.all
+  L34  call_syntax  Command.handle send_mail
+  L35  call_syntax  Command.handle get_template

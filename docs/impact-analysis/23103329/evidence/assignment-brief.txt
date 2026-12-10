@@ -1,0 +1,131 @@
+                                      Assignment (10%)
+                                       Impact Analysis
+                              Due: Friday, 11:59 PM, 11 Dec 2026
+
+For this assignment, each student will work individually on the selected repository of your group
+project. You will act as the maintenance analyst for one change request (CR) and perform an
+impact analysis before any code is changed: what the change will touch, how far the ripple effect
+spreads, and how much effort and risk it carries.
+
+Instructions:
+1. Fork the Repository:
+    • Ensure that one of your team members has forked the original legacy system repository.
+    • Work only in the forked repository, not the original one.
+
+2. Create a New Branch:
+    • In the forked repository, you are required to create a new branch using this format:
+       assignment_<your name>.
+
+3. Choose Your Change Request (CR):
+    • Pick one CR for your group's repository. It can be an open or closed issue from the original
+       project's issue tracker, or a realistic CR that you write yourself.
+    • The CR must change the behaviour of the system. After the change, a user or another
+       part of the system should notice a difference. Ask yourself: “Will something work
+       differently when the system runs?” If the answer is no, choose another CR. Examples:
+           o Valid (new feature): “Allow organisers to export the attendee list of an event as a
+               CSV file.”
+           o Valid (bug fix): “Searching with special characters such as & or % shows an error
+               page; it should return the matching results.”
+           o Valid (new rule): “Lock a user account for 15 minutes after five failed login
+               attempts.”
+           o Valid (changed behaviour): “Show the date and time of each item in the user’s
+               own time zone instead of the server’s time zone.”
+           o Not valid: fixing typos in the README or code comments, upgrading library
+               versions in the build file, renaming variables, reformatting code, or adding unit
+               tests only. These change files but not what the system does.
+    • Choose a CR of moderate size: it should touch more than one class or module, but not
+       require a redesign of the whole system.
+    • Each member of the group must analyse a different CR. Confirm your CR with your
+       team members before you start.
+
+4. Perform the Impact Analysis (individually):
+    • Your whole report is written in the PR description (see step 5). GitHub PR descriptions
+        support headings, tables and images.
+    • Commit your graphs and screenshots to a folder named docs/impact-analysis/<your
+        matric number>/ in your branch, and show them in the PR description (drag and drop
+        them into the description box).
+    • Answer every task below in relation to your own CR, not in general terms. Support every
+        finding with evidence from the repository: file paths, class or function names, and
+        screenshots of tool output.
+    • You can draw the graphs using any online tool; hand-drawn graphs are also accepted.
+        Ensure each graph is clear and labelled correctly (refer to lecture notes Chapter 6).
+•   You may use an AI coding assistant as one of your analysis tools in B2, but not as the only
+    one. Show the prompt you used, check every result against the code, and mark AI-
+    suggested items in your CIS table.
+
+    Part A: Impact Analysis in the Maintenance Process (4 marks)
+            A1. Describe and classify the CR (1 mark):
+                    State the CR in one or two sentences, with its issue link if any. Classify it
+                    as corrective, adaptive, perfective or preventive (ISO/IEC 14764) and
+                    justify your classification in two or three sentences.
+            A2. Position impact analysis in the maintenance process (1 mark):
+                    Using the IEEE 1219 or ISO/IEC 14764 maintenance process, name the
+                    phase in which impact analysis takes place. Explain what this phase
+                    receives as input and what decision it supports for your CR.
+            A3. Define the impact sets (1 mark):
+                    In your own words, define the Starting Impact Set (SIS), Candidate Impact
+                    Set (CIS), Actual Impact Set (AIS), False Positive Impact Set (FPIS) and
+                    Discovered Impact Set (DIS). For each, state in one line what it would
+                    contain for your CR.
+            A4. Traceability versus dependency analysis (1 mark):
+                    Explain the difference between traceability analysis and dependency
+                    analysis. State which one you will mainly rely on for your CR, and why,
+                    given the documentation your legacy system has.
+
+    Part B: Performing the Impact Analysis (6 marks)
+            B1. Identify the SIS (1 mark):
+                   List the classes, methods, files or database tables you expect to change
+                   directly, with their file paths. Explain how you found each one (for
+                   example: keyword search, reading the issue, tracing from the user
+                   interface to the code that handles it).
+            B2. Dependency analysis with tools (2 marks):
+                   Use at least two different techniques or tools to trace what depends on
+                   your SIS. At least one must be a static analysis tool. Include a screenshot
+                   of each tool’s output and explain what it shows. Examples:
+                   ▪ Call or dependency graphs: IDE Call Hierarchy / Find Usages (IntelliJ,
+                        Eclipse, VS Code), jdeps, Doxygen with Graphviz, pydeps or pyan
+                        (Python), PhpStorm or phpDocumentor (PHP).
+                ▪ Data dependency: where a field, database column or configuration value
+                   is read and written.
+                ▪ Version history: git log and git blame to find files that often change
+                   together with your SIS.
+            B3. Build the CIS with ripple levels (1 mark):
+                   Present your CIS as a table with these columns: component, dependency
+                   type (call, data, inheritance, configuration or co-change), ripple level (1 =
+                   depends directly on the SIS, 2 = depends on a level-1 item, and so on), how
+                   you found it, and action (modify, or retest only). Add a graph that shows
+                   the ripple effect from the SIS outward, for example a call graph or a
+                   program dependency graph.
+            B4. Check your estimate (1 mark):
+                   Trace one path from the SIS to a level-2 item by hand through the code.
+                   Identify at least one likely false positive in your CIS and one item that could
+                       be missing (a possible DIS), such as reflection, configuration files, SQL
+                       strings or templates.
+               B5. Effort, risk and tool reflection (1 mark):
+                       Estimate the size of the change (number of components to modify and to
+                       retest) and rate its risk as low, medium or high, with a reason. State one
+                       strength and one limitation of each tool you used.
+
+5. Create a Pull Request (PR):
+    • Once your analysis is complete, submit your work as a PR (as done in Tutorial 1) and
+       ensure the PR is comparing your branch with the main branch of the forked repository.
+    • In the PR description, write your CR title, then your answers to A1–A4 and B1–B5, using
+       the task codes as headings (the 10 marks for the assignment will be based on what is
+       reported here).
+
+6. Submit Your Pull Request:
+    • Once the PR is created with a complete description, submit it.
+    • Add me (@suhadaudd11) as a reviewer or assignee for the PR, enabling direct feedback
+       and grading.
+    • No marks will be given for pull requests that are not assigned by the deadline. The
+       deadline is the end of Week 9, 11:59 PM on Friday, 11 Dec 2026.
+
+Checklist for Assignment:
+   [ ] Created a new branch (assignment_<your name>) in the forked repository.
+   [ ] Chosen a CR and confirmed with team members that no one else is analysing it.
+   [ ] Committed your graphs and screenshots to docs/impact-analysis/<your matric
+       number>/ in your branch.
+   [ ] Created a pull request (PR) with your CR title and your answers to A1–A4 and B1–B5,
+       with graphs and screenshots, in the description.
+   [ ] Added @suhadaudd11 as a reviewer or assignee on the pull request.
+
