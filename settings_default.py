@@ -23,6 +23,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.sites",
     "django.contrib.staticfiles",
+    "django_comments",
+    "crime",
+    "monitor",
 ]
 
 MIDDLEWARE = [
@@ -69,7 +72,7 @@ TIME_ZONE = "Asia/Kuala_Lumpur"
 USE_I18N = True
 USE_TZ = False
 
-SITE_ID = 1
+SITE_ID = int(os.environ.get("SITE_ID", "1"))
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
 STATIC_URL = "/static/"
