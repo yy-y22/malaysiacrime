@@ -1,16 +1,13 @@
-from datetime import datetime
+import smtplib
 from uuid import uuid1
 
-from django.contrib.sites.models import Site
 from django.core.mail import send_mail
-from django.core.urlresolvers import reverse
-from django.http import Http404
-from django.shortcuts import get_object_or_404, render_to_response, redirect
-from django.template import Context, RequestContext, Template
+from django.http import HttpResponseRedirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import get_template
 
-from models import Moniton
-from forms import SubscribeForm
+from .forms import SubscribeForm
+from .models import Moniton
 
 
 def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscribe.html'):
@@ -28,9 +25,9 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
             try:
                 send_mail(
                     'Malaysia Crime Monitor subscription',
-                    get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
+                    get_template('monitor/subscribe_email.txt').render({'uuid': moniton.uuid}),
                     'noreply@malaysiacrime.com', [moniton.email])
-            except smtplib.SMTPException, e:
+            except smtplib.SMTPException:
                 pass # Email sending is unreliable service anyway. So don't bother handling it.
 
             return redirect('monitor-subscribe-done')
@@ -39,10 +36,9 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
     else:
         return HttpResponseRedirect(request.path)
 
-    context = RequestContext(request, {
+    return render(request, template_name, {
         'form': form,
     })
-    return render_to_response(template_name, context_instance=context)
 
 def unsubscribe(request, uuid, template_name='monitor/unsubscribe.html'):
     """
@@ -58,10 +54,9 @@ def unsubscribe(request, uuid, template_name='monitor/unsubscribe.html'):
     else:
         return HttpResponseRedirect(request.path)
 
-    context = RequestContext(request, {
+    return render(request, template_name, {
         'moniton': moniton,
     })
-    return render_to_response(template_name, context_instance=context)
 
 def information(request, uuid, template_name='monitor/information.html'):
     """
@@ -72,7 +67,6 @@ def information(request, uuid, template_name='monitor/information.html'):
     else:
         return HttpResponseRedirect(request.path)
 
-    context = RequestContext(request, {
+    return render(request, template_name, {
         'moniton': moniton,
     })
-    return render_to_response(template_name, context_instance=context)
