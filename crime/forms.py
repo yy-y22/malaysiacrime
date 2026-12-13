@@ -1,7 +1,7 @@
 from django import forms
-from django.utils.translation import ugettext as _
+from django.utils.translation import gettext as _
 
-from models import Crime
+from .models import Crime
 from crime.passwords import check_report_password, make_report_password
 
 
