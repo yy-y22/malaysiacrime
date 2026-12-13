@@ -18,7 +18,7 @@ http://blog.malaysiacrime.com
 * You are receiving this email because you have subscribed to Malaysia Crime Monitor service.
 
 You can view your subscription information using the link below:
-http://www.malaysiacrime.com{% url monitor-info uuid %}
+http://www.malaysiacrime.com{% url 'monitor-info' uuid %}
 
 You can, at anytime, unsubscribe using the link below:
-http://www.malaysiacrime.com{%url monitor-unsubscribe uuid %}
+http://www.malaysiacrime.com{% url 'monitor-unsubscribe' uuid %}
