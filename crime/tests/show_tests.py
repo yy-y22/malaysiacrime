@@ -1,19 +1,16 @@
 from django.conf import settings
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 
+@override_settings(
+    ROOT_URLCONF='crime.urls',
+    TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': []}],
+)
 class ShowTestCase(TestCase):
     """
     Test reading a crime report.
     """
-    urls = 'crime.urls'
     fixtures = ['crime/fixtures/crimes']
-
-    def setUp(self):
-        # App-local templates match this test's isolated URL configuration.
-        original_dirs = settings.TEMPLATE_DIRS
-        self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
-        settings.TEMPLATE_DIRS = ()
 
     def test_get_show_id(self):
         """
@@ -29,8 +26,8 @@ class ShowTestCase(TestCase):
         response = self.client.get('/title/terrible-crime/')
         self.assertTemplateUsed(response, 'crime/show.html')
 
-        self.assertEquals(response.context['crime'].id, 1)
-        self.assertEquals(response.context['crime'].headline, "Terrible Crime")
+        self.assertEqual(response.context['crime'].id, 1)
+        self.assertEqual(response.context['crime'].headline, "Terrible Crime")
 
     def tearDown(self):
         pass

@@ -68,7 +68,22 @@ With the development server running, open a second terminal, set `SECRET_KEY` th
 docker compose exec web python manage.py check
 ```
 
-The feature apps are intentionally not registered in the M1 foundation yet because they still use APIs removed from modern Django. Their migration packages will register them as they are ported. Do not treat the current minimal shell as production-ready.
+The crime and monitor data models are registered. Their public pages and routes are ported in later work packages. Run the M2 tests with `docker compose exec web python manage.py test crime.test_data_layer`.
+
+For a development database with no report records, load the sample reports and their linked comments with `docker compose exec web python manage.py loaddata main/fixtures/crimes.json main/fixtures/comments.json`.
+
+## Import a legacy SQLite snapshot
+
+Use a consistent backup of the legacy `dev.db`. Put the backup where the Docker container can read it, for example temporarily as the ignored `dev.db` in the mounted repository. Use a freshly migrated modern database.
+
+```sh
+docker compose exec web python manage.py migrate --noinput
+docker compose exec web python manage.py import_legacy_data /malaysiacrime/dev.db
+```
+
+The importer opens the source read-only and imports reports, area subscriptions, comments and comment flags in a single transaction. It preserves primary keys, timestamps, report slugs and subscription tokens. It preserves existing report password hashes and hashes pre-migration report passwords. The command refuses to write into a destination with domain records. If the old comments or flags reference user accounts, provision those accounts in the destination first with the same usernames. User credentials, sessions, and permission records are outside this import. Content types are matched by app label and model. Sites are matched or created by domain. If the imported site has a different primary key, set the container's `SITE_ID` to that key before testing comment display.
+
+Verify the reported counts, sample report permalinks and comment links on the migrated copy once their routes are available.
 
 ## Project layout
 

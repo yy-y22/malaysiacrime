@@ -1,7 +1,8 @@
-from django.contrib.comments.models import Comment
+from django.contrib.contenttypes.models import ContentType
 from django.db import models
-from django.utils.translation import ugettext as _
-from django.template.defaultfilters import slugify
+from django.urls import reverse
+from django.utils.text import slugify
+from django_comments import get_model
 
 class Crime(models.Model):
     """
@@ -17,7 +18,7 @@ class Crime(models.Model):
     zoom           = models.IntegerField()
     details        = models.TextField()
     author         = models.CharField(max_length=50)
-    remote_address = models.IPAddressField(null=True)
+    remote_address = models.GenericIPAddressField(null=True)
     password       = models.CharField(max_length=128)
     is_removed     = models.BooleanField(default=False)
     created_at     = models.DateTimeField(auto_now_add=True)
@@ -25,14 +26,16 @@ class Crime(models.Model):
 
     def save(self, *args, **kwargs):
         self.slug = slugify(self.headline)
-        super(Crime, self).save()
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'headline' in update_fields:
+            kwargs['update_fields'] = set(update_fields) | {'slug'}
+        super().save(*args, **kwargs)
 
-    def __unicode__(self):
+    def __str__(self):
         return self.headline
 
-    @models.permalink
     def get_absolute_url(self):
-        return ('crime-title', (), {'slug': self.slug})
+        return reverse('crime-title', kwargs={'slug': self.slug})
 
 def recently_commented(comment_window, limit):
     """
@@ -41,7 +44,9 @@ def recently_commented(comment_window, limit):
     are returned.
     """
     ids = []
-    for pk in Comment.objects.order_by('-submit_date').values_list('object_pk', flat=True)[:comment_window]:
+    content_type = ContentType.objects.get_for_model(Crime)
+    comments = get_model().objects.filter(content_type=content_type).order_by('-submit_date', '-pk')
+    for pk in comments.values_list('object_pk', flat=True)[:comment_window]:
         try:
             pk = int(pk)
         except ValueError:

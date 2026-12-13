@@ -6,7 +6,7 @@ from malaysiacrime import SetRemoteAddrFromForwardedFor
 
 class ForwardedForTestCase(TestCase):
     def setUp(self):
-        self.middleware = SetRemoteAddrFromForwardedFor()
+        self.middleware = SetRemoteAddrFromForwardedFor(lambda request: None)
         self.request = HttpRequest()
         self.request.META['REMOTE_ADDR'] = '127.0.0.1'
 

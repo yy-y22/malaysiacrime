@@ -1,23 +1,21 @@
 from datetime import date
+
 from django.conf import settings
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from crime.models import Crime
 from crime.passwords import check_report_password
 
 
+@override_settings(
+    ROOT_URLCONF='crime.urls',
+    TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': []}],
+)
 class UpdateTestCase(TestCase):
     """
     Test updating a crime report.
     """
-    urls = 'crime.urls'
     fixtures = ['crime/fixtures/crimes']
-
-    def setUp(self):
-        # App-local templates match this test's isolated URL configuration.
-        original_dirs = settings.TEMPLATE_DIRS
-        self.addCleanup(setattr, settings, 'TEMPLATE_DIRS', original_dirs)
-        settings.TEMPLATE_DIRS = ()
 
     def test_get_update(self):
         """
@@ -26,8 +24,8 @@ class UpdateTestCase(TestCase):
         response = self.client.get('/update/1/')
         self.assertTemplateUsed(response, 'crime/update.html')
 
-        self.assertEquals(response.context['crime'].id, 1)
-        self.assertEquals(response.context['crime'].headline, "Terrible Crime")
+        self.assertEqual(response.context['crime'].id, 1)
+        self.assertEqual(response.context['crime'].headline, "Terrible Crime")
 
     def test_post_update(self):
         """
@@ -49,7 +47,7 @@ class UpdateTestCase(TestCase):
         self.assertRedirects(response, '/title/terrible-crime-updated/')
 
         crime = Crime.objects.get(pk=1)
-        self.assertEquals(crime.headline, inputs['headline'])
+        self.assertEqual(crime.headline, inputs['headline'])
         self.assertTrue(check_report_password(inputs['password'], crime.password))
 
     def test_post_update_password_unmatch(self):
@@ -70,7 +68,9 @@ class UpdateTestCase(TestCase):
         }
         response = self.client.post('/update/1/', inputs)
         self.assertTemplateUsed(response, 'crime/update.html')
-        self.assertFormError(response, 'form', 'password', "The password is incorrect.")
+        self.assertFormError(
+            response.context['form'], 'password', "The password is incorrect."
+        )
 
     def test_post_update_icon_invalid(self):
         """
@@ -90,7 +90,7 @@ class UpdateTestCase(TestCase):
         }
         response = self.client.post('/update/1/', inputs)
         self.assertTemplateUsed(response, 'crime/update.html')
-        self.assertFormError(response, 'form', 'icon', "Invalid icon.")
+        self.assertFormError(response.context['form'], 'icon', "Invalid icon.")
 
     def tearDown(self):
         pass

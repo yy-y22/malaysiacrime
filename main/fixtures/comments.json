@@ -1,5 +1,5 @@
 [
-    {"pk": 1, "model": "comments.comment", "fields": {
+    {"pk": 1, "model": "django_comments.comment", "fields": {
         "comment": "This should not have happend!",
         "user_url": "",
         "submit_date": "2009-04-01 00:00:00",
@@ -8,12 +8,12 @@
         "site": 1,
         "is_removed": false,
         "user": null,
-        "content_type": 11,
+        "content_type": ["crime", "crime"],
         "is_public": true,
         "user_name": "paklah",
         "user_email": "paklah@gmail.com"}},
 
-    {"pk": 2, "model": "comments.comment", "fields": {
+    {"pk": 2, "model": "django_comments.comment", "fields": {
         "comment": "This should not have happend!",
         "user_url": "",
         "submit_date": "2009-04-02 00:00:00",
@@ -22,12 +22,12 @@
         "site": 1,
         "is_removed": false,
         "user": null,
-        "content_type": 11,
+        "content_type": ["crime", "crime"],
         "is_public": true,
         "user_name": "paklah",
         "user_email": "paklah@gmail.com"}},
 
-    {"pk": 3, "model": "comments.comment", "fields": {
+    {"pk": 3, "model": "django_comments.comment", "fields": {
         "comment": "This should not have happend!",
         "user_url": "",
         "submit_date": "2009-04-03 00:00:00",
@@ -36,7 +36,7 @@
         "site": 1,
         "is_removed": false,
         "user": null,
-        "content_type": 11,
+        "content_type": ["crime", "crime"],
         "is_public": true,
         "user_name": "paklah",
         "user_email": "paklah@gmail.com"}}
