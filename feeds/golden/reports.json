@@ -1,0 +1,33 @@
+{
+  "reports": [
+    {"headline": "Snatch theft & assault <night>", "location": "Jalan Ampang, Kuala Lumpur", "icon": "G_DEFAULT_ICON",
+     "lat": 3.1601, "lng": 101.7217, "author": "Reporter One",
+     "details": "**Two** men on a *motorbike*.\n\n* bag taken\n* no injuries",
+     "created_at": "2009-01-01 08:00:00", "updated_at": "2009-03-04 10:30:00", "is_removed": false},
+    {"headline": "House break-in", "location": "Petaling Jaya", "icon": "ICON_HOUSE",
+     "lat": 3.1073, "lng": 101.6067, "author": "Reporter Two",
+     "details": "See [police notice](http://example.org/notice?id=1&lang=en) or [this page](/about/).",
+     "created_at": "2009-01-02 23:59:59", "updated_at": "2009-03-03 00:00:00", "is_removed": false},
+    {"headline": "Report with a script", "location": "Shah Alam <b>Seksyen 7</b>", "icon": "G_DEFAULT_ICON",
+     "lat": 3.0733, "lng": 101.5185, "author": "Attacker",
+     "details": "before <script>alert(1)</script> after\n\n[click me](javascript:alert(1)) and <b onclick=\"alert(1)\">this</b>",
+     "created_at": "2009-01-03 12:00:00", "updated_at": "2009-03-02 12:00:00", "is_removed": false},
+    {"headline": "Rompakan di Jalan T\u00fcn \u62a2\u52ab", "location": "Ipoh \u6021\u4fdd", "icon": "G_DEFAULT_ICON",
+     "lat": 4.5975, "lng": 101.0901, "author": "Pelapor \u00e9",
+     "details": "Kejadian di hadapan kedai \u62a2\u52ab.",
+     "created_at": "2009-01-04 12:00:00", "updated_at": "2009-03-01 12:00:00", "is_removed": false},
+    {"headline": "Removed report", "location": "Hidden", "icon": "G_DEFAULT_ICON",
+     "lat": 1.0, "lng": 100.0, "author": "Spammer", "details": "Must never appear.",
+     "created_at": "2009-01-05 12:00:00", "updated_at": "2009-03-05 12:00:00", "is_removed": true},
+    {"headline": "South of the equator", "location": "Test point", "icon": "G_DEFAULT_ICON",
+     "lat": -1.25, "lng": -100.5, "author": "Reporter Three", "details": "Negative coordinates.",
+     "created_at": "2009-01-06 12:00:00", "updated_at": "2009-02-28 12:00:00", "is_removed": false}
+  ],
+  "comments": [
+    {"report": 0, "submit_date": "2009-04-01 00:00:00"},
+    {"report": 2, "submit_date": "2009-04-02 00:00:00"},
+    {"report": 4, "submit_date": "2009-04-03 00:00:00"},
+    {"report": 0, "submit_date": "2009-04-04 00:00:00"},
+    {"report": 3, "submit_date": "2009-04-05 00:00:00"}
+  ]
+}
