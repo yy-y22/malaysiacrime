@@ -1,0 +1,128 @@
+[
+    {
+        "pk": 1,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "Snatch theft & assault <night>",
+            "slug": "snatch-theft-assault-night",
+            "date": "2009-01-01",
+            "location": "Jalan Ampang, Kuala Lumpur",
+            "icon": "G_DEFAULT_ICON",
+            "lat": 3.1601,
+            "lng": 101.7217,
+            "zoom": 12,
+            "details": "**Two** men on a *motorbike*.\n\n* bag taken\n* no injuries",
+            "author": "Reporter One",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": false,
+            "created_at": "2009-01-01 08:00:00",
+            "updated_at": "2009-03-04 10:30:00"
+        }
+    },
+    {
+        "pk": 2,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "House break-in",
+            "slug": "house-break-in",
+            "date": "2009-01-02",
+            "location": "Petaling Jaya",
+            "icon": "ICON_HOUSE",
+            "lat": 3.1073,
+            "lng": 101.6067,
+            "zoom": 12,
+            "details": "See [police notice](http://example.org/notice?id=1&lang=en) or [this page](/about/).",
+            "author": "Reporter Two",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": false,
+            "created_at": "2009-01-02 23:59:59",
+            "updated_at": "2009-03-03 00:00:00"
+        }
+    },
+    {
+        "pk": 3,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "Report with a script",
+            "slug": "report-with-a-script",
+            "date": "2009-01-03",
+            "location": "Shah Alam <b>Seksyen 7</b>",
+            "icon": "G_DEFAULT_ICON",
+            "lat": 3.0733,
+            "lng": 101.5185,
+            "zoom": 12,
+            "details": "before <script>alert(1)</script> after\n\n[click me](javascript:alert(1)) and <b onclick=\"alert(1)\">this</b>",
+            "author": "Attacker",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": false,
+            "created_at": "2009-01-03 12:00:00",
+            "updated_at": "2009-03-02 12:00:00"
+        }
+    },
+    {
+        "pk": 4,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "Rompakan di Jalan Tün 抢劫",
+            "slug": "rompakan-di-jalan-tun",
+            "date": "2009-01-04",
+            "location": "Ipoh 怡保",
+            "icon": "G_DEFAULT_ICON",
+            "lat": 4.5975,
+            "lng": 101.0901,
+            "zoom": 12,
+            "details": "Kejadian di hadapan kedai 抢劫.",
+            "author": "Pelapor é",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": false,
+            "created_at": "2009-01-04 12:00:00",
+            "updated_at": "2009-03-01 12:00:00"
+        }
+    },
+    {
+        "pk": 5,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "Removed report",
+            "slug": "removed-report",
+            "date": "2009-01-05",
+            "location": "Hidden",
+            "icon": "G_DEFAULT_ICON",
+            "lat": 1.0,
+            "lng": 100.0,
+            "zoom": 12,
+            "details": "Must never appear.",
+            "author": "Spammer",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": true,
+            "created_at": "2009-01-05 12:00:00",
+            "updated_at": "2009-03-05 12:00:00"
+        }
+    },
+    {
+        "pk": 6,
+        "model": "crime.crime",
+        "fields": {
+            "headline": "South of the equator",
+            "slug": "south-of-the-equator",
+            "date": "2009-01-06",
+            "location": "Test point",
+            "icon": "G_DEFAULT_ICON",
+            "lat": -1.25,
+            "lng": -100.5,
+            "zoom": 12,
+            "details": "Negative coordinates.",
+            "author": "Reporter Three",
+            "remote_address": "127.0.0.1",
+            "password": "x",
+            "is_removed": false,
+            "created_at": "2009-01-06 12:00:00",
+            "updated_at": "2009-02-28 12:00:00"
+        }
+    }
+]

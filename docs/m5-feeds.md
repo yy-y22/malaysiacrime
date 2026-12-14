@@ -1,68 +1,53 @@
-# M5: port the feeds app to Python 3.13 and Django 5.2
+# M5: feeds app on Django 5.2
 
-Maintenance type: **Adaptive** (new platform), with one small **corrective** fix (control characters).
+The `feeds` app sends the crime reports as RSS with map positions (GeoRSS). There are three feeds: `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`.
 
-The `feeds` app publishes the crime reports as GeoRSS, which is RSS with a map position for each item. It has three feeds: `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. On Django 5.2 the old code can't even be imported.
+This is adaptive maintenance, because we moved the app to Python 3.13 and Django 5.2 and kept the same feature. There is also one small corrective fix for control characters.
 
 ## What changed
 
-| Legacy (Django 1.3.1) | Now (Django 5.2) | File |
+| Old code | New code | File |
 | --- | --- | --- |
-| `django.conf.urls.defaults`, `patterns()` and the `syndication.views.feed` function, all removed from Django | One `path()` per feed that calls the feed class | `feeds/urls.py` |
-| `from feeders import *` | Explicit relative import | `feeds/urls.py` |
-| The old view guessed the template from the URL | `title_template` and `description_template` on each class | `feeds/feeders.py` |
-| The same four `item_...` methods copied in three classes | Moved up into one parent class, `CrimeFeed` (pull up method) | `feeds/feeders.py` |
-| `django.contrib.markup`, removed from Django | Our own `markdown` filter with the same name | `feeds/templatetags/markup.py` |
-| Markdown `safe_mode`, removed from Markdown 3 | A small Markdown extension that does the same job | `feeds/templatetags/markup.py` |
-| `django.contrib.comments` in the tests | `django_comments` | `feeds/tests.py` |
+| `patterns()` and the old `feed` view, which Django removed | One `path()` for each feed | `feeds/urls.py` |
+| Django found the templates from the URL | Each class has `title_template` and `description_template` | `feeds/feeders.py` |
+| The same four methods copied in three classes | One parent class, `CrimeFeed` (pull up method) | `feeds/feeders.py` |
+| `django.contrib.markup`, which Django removed | Our own `markdown` filter | `feeds/templatetags/markup.py` |
 
-Shared files: `feeds` is added to `INSTALLED_APPS`, the `/feeds/` route is added to the root `urls.py`, and CI now runs the feeds tests. The six files in `templates/feeds/` didn't need any change.
+We also added `feeds` to `INSTALLED_APPS`, `/feeds/` to the main `urls.py`, and the feeds tests to CI. The templates in `templates/feeds/` are the same as before.
 
-## The problem the old tests didn't catch
+## The Markdown problem
 
-Report details are Markdown written by anyone who visits the site. The legacy templates use `{{ obj.details|markdown:"safe" }}`, and safe mode removed raw HTML and `javascript:` links. Markdown 3 has no safe mode.
+Anyone can write a report, and the details are written in Markdown. The old Markdown library had a safe mode that removed HTML and `javascript:` links. Markdown 3 doesn't have it.
 
-We tried the simple port, calling `markdown.markdown(text)`. All 15 tests from WP6 passed, but a report with `<script>` in it went into the feed unchanged. So the filter in `markup.py` puts safe mode back, and `feeds/test_port.py` checks it.
+When we tried Markdown 3 without safe mode, all 15 old tests passed, but a report could put a `<script>` in the feed. So our filter removes HTML and unsafe links itself, and `feeds/test_port.py` tests this.
 
-`crime/show.html`, `comments/posted.html` and `comments/preview.html` load the same filter, so M7 can use it without changing those lines.
+The report page and the comment pages use the same filter, so M7 can keep `{% load markup %}` in those templates.
 
-## How we checked that the behaviour is the same
+## Testing
 
-1. `feeds/golden/reports.json` has 6 reports and 5 comments. They cover normal Markdown, a script attack, Malay and Chinese text, special XML characters, negative coordinates and a removed report.
-2. `feeds/golden/capture_legacy.py` loaded them into the legacy app (`master`, commit `3d58b30`) and saved the three feeds as XML files.
-3. `test_feeds_match_the_legacy_xml` loads the same data into the new app and compares the whole XML document with the saved one. Only syntax such as attribute order is ignored.
+The 15 tests from WP6 pass on the old app and the new app. We only changed the `Comment` import and used a simple 404 page in one test, because the real `404.html` needs M4 and M7.
 
-| Check | Legacy | Modern |
-| --- | --- | --- |
-| WP6 feed tests | 15 of 15 pass | 15 of 15 pass |
-| XML compared with the golden files | recorded here | same for all 3 feeds |
-| New tests in `feeds/test_port.py` | not applicable | 9 of 9 pass |
-| Both servers running on the same imported data (M2 importer) | 200 on all 3 feeds | 200 on all 3 feeds, same XML |
+We also compared the new feeds with the old ones:
 
-The assertions in the 15 WP6 tests are unchanged. We changed the `Comment` import, and the unknown-feed test uses a simple 404 page until M4 and M7 are merged, because the shared `404.html` isn't ported yet.
+1. `feeds/golden/` has 6 sample reports and 5 comments. One report has a script in it, one has Chinese text and one is removed.
+2. We loaded them into the old app and saved its three feeds as XML files in the same folder.
+3. A test loads the same data in the new app and compares the XML. All three feeds are the same.
 
-## What is different on purpose
-
-| Case | Legacy | Modern |
-| --- | --- | --- |
-| A report contains a control character, for example from pasted text | The feed is sent, but it isn't valid XML, so a reader can't open it | The character is removed and the feed works |
-| `/feeds/latestXxml` and `/feeds/latest/junk.xml` | 200, because of a loose pattern | 404 |
-| Link to `javascript://x/%0aalert(1)` | Kept | Emptied |
-| Normal web link with a colon in the path, such as a Wikipedia `Help:Contents` link | Emptied by mistake | Kept |
-
-## Known problem, not fixed here
-
-If a headline has no Latin letters or digits at all, for example only Chinese characters, `slugify()` returns an empty slug. `Crime.get_absolute_url()` then raises `NoReverseMatch`, and any feed that includes the report gives an error 500. The legacy app does the same. The fix belongs in `crime/models.py`, so it needs the M2 and M3 owners.
-
-## Run the checks
+With this test there are 7 new tests in `feeds/test_port.py`, so 22 in total. To run them:
 
 ```sh
 docker compose run --rm --no-deps -T web python manage.py test feeds --noinput
 ```
 
-To record the golden files again (only needed if `reports.json` changes), check out `master` in another folder, build its image, and run this from the `modernise` folder:
+If the sample data changes, the XML files must be saved again. Start the old app from `master` with an empty database, load the two JSON files with `loaddata`, and download the three feeds. In `comments.json`, change `django_comments` to `comments` first, because the old app uses that name.
 
-```sh
-docker build -t malaysiacrime-legacy ../malaysiacrime-legacy
-docker run --rm -e SECRET_KEY=test -v "$PWD/feeds/golden:/golden" malaysiacrime-legacy python /golden/capture_legacy.py
-```
+## What works differently now
+
+- A report with a control character (this can happen with copied text) made a feed that RSS readers couldn't open. Now the character is removed.
+- `/feeds/latestXxml` and `/feeds/latest/junk.xml` worked by mistake. Now they give a 404.
+- The old safe mode missed links that start with `javascript://`. Now they are removed too.
+- The old safe mode also removed some good links, such as Wikipedia links with `Help:Contents` in them. Now they are kept.
+
+## Known problem
+
+If a headline has only Chinese characters, for example, its slug is empty and the feeds give an error 500. The old app has the same problem. It should be fixed in `crime/models.py`, so we left it for M2 and M3.

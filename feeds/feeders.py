@@ -5,33 +5,22 @@ from django.contrib.gis.feeds import Feed, GeoRSSFeed
 from crime.models import Crime, recently_commented
 
 
-# Characters that XML 1.0 does not allow, for example the vertical tab that
-# some programs put in copied text.
+# XML does not allow these characters. They can come from copied text.
 CONTROL_CHARACTERS = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
 
 
 class CrimeRSSFeed(GeoRSSFeed):
-    """
-    GeoRSS output that drops control characters from the report text.
+    """Remove control characters, because Django 5.2 gives an error for them."""
 
-    Django 5.2 raises an error for them, so without this a single report could
-    turn the whole feed into an error 500.
-    """
-
-    def add_item(self, title, link, description, author_name=None, categories=(), **kwargs):
-        def clean(text):
-            return CONTROL_CHARACTERS.sub('', text)
-
-        super().add_item(
-            clean(title), link, clean(description),
-            author_name=clean(author_name),
-            categories=[clean(category) for category in categories],
-            **kwargs,
-        )
+    def add_item(self, **item):
+        for field in ('title', 'description', 'author_name'):
+            item[field] = CONTROL_CHARACTERS.sub('', item[field])
+        item['categories'] = [CONTROL_CHARACTERS.sub('', c) for c in item['categories']]
+        super().add_item(**item)
 
 
 class CrimeFeed(Feed):
-    """What the three feeds share: how one report becomes one feed item."""
+    """The parts that are the same in all three feeds."""
     feed_type = CrimeRSSFeed
 
     def item_pubdate(self, item):

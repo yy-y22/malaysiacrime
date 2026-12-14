@@ -10,8 +10,8 @@ from django_comments.models import Comment
 from crime.models import Crime
 
 
-# Render 404s with the simple page in monitor/templates. The shared 404.html
-# needs the main routes (M4) and the template port (M7); remove this after both.
+# Use the simple 404 page from monitor. The real 404.html does not work until
+# M4 and M7 are merged, so this can be removed after that.
 SIMPLE_404_PAGE = override_settings(TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': []}])
 
 

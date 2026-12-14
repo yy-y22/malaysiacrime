@@ -70,7 +70,7 @@ docker compose exec web python manage.py check
 
 The crime and monitor data models are registered. Their public pages and routes are ported in later work packages. Run the M2 tests with `docker compose exec web python manage.py test crime.test_data_layer`.
 
-The GeoRSS feeds are ported (M5) and served at `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. Run their tests with `docker compose exec web python manage.py test feeds`. [docs/m5-feeds.md](docs/m5-feeds.md) explains how we compared them with the legacy feeds.
+The feeds work too (M5): `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. Run the M5 tests with `docker compose exec web python manage.py test feeds`. See [docs/m5-feeds.md](docs/m5-feeds.md) for what changed.
 
 For a development database with no report records, load the sample reports and their linked comments with `docker compose exec web python manage.py loaddata main/fixtures/crimes.json main/fixtures/comments.json`.
 
@@ -93,7 +93,7 @@ Verify the reported counts, sample report permalinks and comment links on the mi
 malaysiacrime/
 ├── crime/                 # Crime model and report pages (being ported)
 ├── main/                  # Home page and report lists (being ported)
-├── feeds/                 # GeoRSS feeds and the markdown template filter
+├── feeds/                 # GeoRSS feeds
 ├── monitor/               # Area subscriptions (being ported)
 ├── templates/             # HTML templates
 ├── static/                # CSS, images and map icons

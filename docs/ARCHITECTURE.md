@@ -155,11 +155,11 @@ URLs: `/`, `/recent/updated/`, `/recent/commented/`, `/about/`, `/search/`, `/si
 
 URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
 
-All three inherit from `CrimeFeed`, which says how one report becomes one feed item. The item titles and descriptions come from the templates in [`templates/feeds/`](../templates/feeds).
+The three feed classes share a parent class, `CrimeFeed`. The titles and descriptions come from [`templates/feeds/`](../templates/feeds).
 
-[`templatetags/markup.py`](../feeds/templatetags/markup.py) has the `markdown` filter. It replaces `django.contrib.markup`, which newer Django versions don't have, and it removes raw HTML and unsafe links from text that visitors wrote. The report page and the comment templates load the same filter with `{% load markup %}`.
+[`templatetags/markup.py`](../feeds/templatetags/markup.py) has the `markdown` filter. It turns the report text into HTML and removes unsafe parts, such as scripts. The report page and the comment pages use it too.
 
-[`golden/`](../feeds/golden) has feeds recorded from the legacy app. `feeds/test_port.py` checks that the new feeds are still the same. See [`m5-feeds.md`](m5-feeds.md).
+See [`m5-feeds.md`](m5-feeds.md) for how we moved this app to Django 5.2.
 
 ### `monitor`: email alerts for an area
 
