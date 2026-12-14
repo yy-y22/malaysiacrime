@@ -149,14 +149,16 @@ It also raised design questions that are not in the code yet, such as whether ed
 | `send_all.py` line 23 (alert emails) | Data | 1 | grep, git log `b1aa535` (pyan3 skipped this file) | Modify (filter approved reports and use `approved_at` for the 24-hour window, see B4) |
 | Fixtures `crime/fixtures/crimes.json` (1 report), `main/fixtures/crimes.json` (3), `monitor/fixtures/crimes.json` (4) | Data | 1 | grep (AI-suggested, checked: none of the fixtures has the field, so they would load as unapproved) | Modify (add `is_approved` and `approved_at`) |
 | `crime/tests/create_tests.py` line 56 | Call | 1 | grep | Modify (expect the waiting page instead of a redirect) |
+| `make_crimes()` in `main/tests.py` line 92 and `_create_report()` in `feeds/tests.py` line 30 | Data | 1 | grep (the AI listed both too) | Modify (the reports they create in code must be approved, or the tests that use them fail) |
 | Test copy of the waiting page, `crime/templates/crime/pending.html` (new file) | Configuration | 1 | AI-suggested, checked: `create_tests.py` lines 16-20 set `TEMPLATE_DIRS = ()`, and `crime/templates/crime/` already has its own `create.html`, `show.html` and `update.html` | Modify (new file) |
 | Comment posting at `/comments/post/` (included in `urls.py` line 12) | Data | 1 | AI-suggested, checked: the URL is live, but the form in `templates/crime/show.html` lines 61-108 is inside `{% comment %}` | Retest only (check that nobody can comment on a waiting report) |
 | `recent_commented()` view, `main/views.py` line 54 | Call | 2 | pyan3 | Retest only (it uses `recently_commented()`) |
 | `CommentedEntries.items`, `feeds/feeders.py` line 32 | Call | 2 | pyan3 | Retest only (it uses `recently_commented()`) |
+| `/sitemap.xml` output, `templates/sitemap.xml` (checked by `test_get_sitemap` in `main/tests.py` line 57) | Data | 2 | Reading `main/urls.py`, which passes `crime_infodict` to the sitemap | Retest only (a waiting report must not be listed) |
 | Templates that list reports: `templates/main/index.html`, `recent_updated.html`, `recent_commented.html` and the "Showing X of Y" line | Data | 2 | Reading the views' context | Retest only |
 | `templates/crime/show.html`, and the Cancel link in `templates/crime/update.html` line 137 | Data | 2 | Reading `title()` and `update()` (the Cancel link is AI-suggested, checked: it uses `get_absolute_url`, which will give "Page not found" for a waiting report) | Retest only |
 | `monitor/templates/monitor/notification_email.txt` | Data | 2 | Reading `send_all.py` line 35 | Retest only |
-| `crime/tests/show_tests.py`, `update_tests.py`, `main/tests.py`, `feeds/tests.py`, `monitor/tests.py` | Data | 2 | grep (they use the fixtures or create reports) | Retest only (they pass again once the test data is approved; `main/tests.py` line 92 and `feeds/tests.py` line 30 may need `is_approved=True`) |
+| `crime/tests/show_tests.py`, `crime/tests/update_tests.py`, `monitor/tests.py` | Data | 2 | grep (they load the fixtures) | Retest only (they pass again once the fixtures are approved) |
 | `.github/workflows/tests.yml` line 28 (runs the four test modules) | Configuration | 2 | Reading the CI file | Retest only |
 | README and `docs/ARCHITECTURE.md` sections on posting a report, and the README sample-data steps (lines 107-113) | Configuration | 1 | Light traceability check (AI-suggested for the sample-data steps, checked: line 113 says to open `/recent/updated/` to see the reports) | Modify (one line about approval, and say the sample reports must be approved first) |
 | `clean_icon()` and `ICONS` in `crime/forms.py` | Call | 2 | pyan3 | No action (false positive, about the icon only) |
@@ -202,7 +204,10 @@ Two more items are likely to be missed for the same reason, because they are not
 ### Size of the change
 
 - Modify: 19 files. That is `crime/models.py`, the new migration, `crime/admin.py`, `crime/views.py`, the new `pending.html` and its test copy, `crime/forms.py`, `main/views.py`, `main/urls.py`, `feeds/feeders.py`, `send_all.py`, the 3 fixture files, `create_tests.py`, `main/tests.py`, `feeds/tests.py`, the README and `docs/ARCHITECTURE.md`. Most edits are one line (adding a filter or a field to `exclude`). The real work is in the model and migration, the admin action and the `approved_at` window in `send_all.py`.
-- Retest only: about 11 components. These are the Cancel link in `templates/crime/update.html`, the `recent_commented()` view, the commented feed, the list templates and "Showing X of Y", the report page template, the sitemap, the alert email template, comment posting, the admin page, the test modules that use fixtures, and the CI workflow.
+- Retest only: 9 components, one for each "Retest only" row in B3. They are comment posting, the `recent_commented()` view, `CommentedEntries.items`, the `/sitemap.xml` output, the list templates with "Showing X of Y", `show.html` with the Cancel link in `update.html`, `notification_email.txt`, the tests in `show_tests.py`, `update_tests.py` and `monitor/tests.py`, and the CI workflow.
+- Not counted above: the admin site fix from B4. It is a possible DIS, so it is not in the CIS, but if nobody fixes it first it adds at least one more file to modify.
+
+Both lists come from the Action column in B3. A file with any "Modify" row is counted only under modify, even if its other parts just need retesting.
 
 For retesting we have the 73 tests from WP6, and they all pass on the legacy app (Figure 8). They cover the report pages, the Recent pages, all three feeds, the sitemap and the alert emails. I would also post a test report by hand, check it is missing from every public page, approve it in the admin and check it appears, and run `send_all` once to see the email. My estimate is about two days for one person, plus the admin fix from B4 if nobody has done it yet.
 
