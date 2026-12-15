@@ -8,7 +8,7 @@ from crime.models import Crime
 from . import views
 
 
-crime_infodict = {'queryset': Crime.objects.filter(is_removed=False), 'date_field': 'updated_at'}
+crime_infodict = {'queryset': Crime.objects.filter(is_removed=False).order_by('id'), 'date_field': 'updated_at'}
 sitemaps = {'blog': GenericSitemap(crime_infodict)}
 
 urlpatterns = [
