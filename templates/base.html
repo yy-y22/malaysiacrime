@@ -1,4 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+{% load static %}
 
 <html lang="en">
 <head>
@@ -6,8 +7,8 @@
     <meta name="verify-v1" content="9tSmkqhEItR2vb4NQ9111/akEBcEgiodn23Zbn8fLI0=" />
     {% block meta %}{% endblock %}
     <title>{% block title %}{% endblock %}</title>
-    <link href="{{ MEDIA_URL }}stylesheets/base.css" rel="stylesheet" type="text/css" media="screen, projection"/>
-    <!--[if IE]><link href="/stylesheets/blueprint/ie.css" rel="stylesheet" type="text/css" media="screen, projection"/><![endif]-->
+    <link href="{% static 'stylesheets/base.css' %}" rel="stylesheet" type="text/css" media="screen, projection"/>
+    <!--[if IE]><link href="{% static 'stylesheets/blueprint/ie.css' %}" rel="stylesheet" type="text/css" media="screen, projection"/><![endif]-->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     {% block map_script %}{% endblock %}
@@ -16,18 +17,18 @@
 <div class="container">
 {% block header %}
     <div class="span-6" style="padding-top: 8px; text-align: left;">
-        <a href="/"><img src="{{ MEDIA_URL }}images/logo.gif" alt="Malaysia Crime Logo" title="Malaysia Crime"/></a>
+        <a href="{% url 'main-index' %}"><img src="{% static 'images/logo.gif' %}" alt="Malaysia Crime Logo" title="Malaysia Crime"/></a>
     </div>
     <div class="span-14" id="nav">
         <ul>
-            {# {% block tab0 %}<li><a href="{% url main-index %}"><span>Home</span></a></li>{% endblock %} #}
-            {% block tab1 %}<li><a href="{% url main-recent-commented %}"><span>Commented</span></a></li>{% endblock %}
-            {# {% block tab2 %}<li><a href="{% url main-recent-updated %}"><span>Recent Updated</span></a></li>{% endblock %} #}
-            {% block tab3 %}<li><a href="{% url monitor-subscribe %}"><span>Monitor</span></a></li>{% endblock %}
-            {% block tab4 %}<li><a href="{% url main-search %}"><span>Search</span></a></li>{% endblock %}
+            {# {% block tab0 %}<li><a href="{% url 'main-index' %}"><span>Home</span></a></li>{% endblock %} #}
+            {% block tab1 %}<li><a href="{% url 'main-recent-commented' %}"><span>Commented</span></a></li>{% endblock %}
+            {# {% block tab2 %}<li><a href="{% url 'main-recent-updated' %}"><span>Recent Updated</span></a></li>{% endblock %} #}
+            {% block tab3 %}<li><a href="{% url 'monitor-subscribe' %}"><span>Monitor</span></a></li>{% endblock %}
+            {% block tab4 %}<li><a href="{% url 'main-search' %}"><span>Search</span></a></li>{% endblock %}
             <li><a href="http://blog.malaysiacrime.com"><span>Blog</span></a></li>
-            {% block tababout %}<li><a href="{% url main-about %}"><span>About</span></a></li>{% endblock %}
-            {% block tab5 %}<li><a href="{% url crime-create %}"><span>Report a Crime</span></a></li>{% endblock %}
+            {% block tababout %}<li><a href="{% url 'main-about' %}"><span>About</span></a></li>{% endblock %}
+            {% block tab5 %}<li><a href="{% url 'crime-create' %}"><span>Report a Crime</span></a></li>{% endblock %}
         </ul>
     </div>
 <div class="clear"></div>
