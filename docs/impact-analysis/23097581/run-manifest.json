@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "static",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+      "docs/impact-analysis/23097581/inspect_dependencies.py",
+      "--mode",
+      "static"
+    ],
+    "started_utc": "2026-12-15T23:18:31+00:00",
+    "exit_code": 0
+  },
+  {
+    "mode": "history",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+      "docs/impact-analysis/23097581/inspect_dependencies.py",
+      "--mode",
+      "history"
+    ],
+    "started_utc": "2026-12-15T23:18:31+00:00",
+    "exit_code": 0
+  },
+  {
+    "mode": "templates",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+      "docs/impact-analysis/23097581/inspect_dependencies.py",
+      "--mode",
+      "templates"
+    ],
+    "started_utc": "2026-12-15T23:18:31+00:00",
+    "exit_code": 0
+  }
+]

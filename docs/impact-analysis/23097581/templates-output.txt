@@ -1,0 +1,21 @@
+TOOL 3: Git grep (text search of the same baseline)
+Baseline: 3d58b3077520bdec4b0a13905119274adba012d1
+$ git grep -n -E PATTERN BASELINE -- PATHS
+crime/templates/crime/create.html:9:        {{ form.lat }} <!-- must have id_lat -->
+crime/templates/crime/create.html:10:        {{ form.lng }} <!-- must have id_lng -->
+crime/templates/crime/update.html:9:        {{ form.lat }} <!-- must have id_lat -->
+crime/templates/crime/update.html:10:        {{ form.lng }} <!-- must have id_lng -->
+templates/crime/create.html:50:            document.getElementById("id_lat").value = map.getCenter().lat;
+templates/crime/create.html:51:            document.getElementById("id_lng").value = map.getCenter().lng;
+templates/crime/create.html:112:        <div class="span-24 last">{{ form.icon }} {{ form.lat }} {{ form.lng }} {{ form.zoom }}</div>
+templates/crime/update.html:47:            document.getElementById("id_lat").value = map.getCenter().lat;
+templates/crime/update.html:48:            document.getElementById("id_lng").value = map.getCenter().lng;
+templates/crime/update.html:107:        <div class="span-24 last">{{ form.icon }} {{ form.lat }} {{ form.lng }} {{ form.zoom }}</div>
+crime/tests/create_tests.py:20:        settings.TEMPLATE_DIRS = ()
+crime/tests/update_tests.py:20:        settings.TEMPLATE_DIRS = ()
+settings_default.py:59:    'django.template.loaders.filesystem.load_template_source',
+settings_default.py:60:    'django.template.loaders.app_directories.load_template_source',
+settings_default.py:82:TEMPLATE_DIRS = (
+Interpretation: both template locations contain the hidden form fields;
+test setup clears TEMPLATE_DIRS, so app-local templates also need checks.
+Search results show references, not a completed browser/rendering test.
