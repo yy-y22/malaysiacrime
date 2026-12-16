@@ -19,7 +19,12 @@ lines.extend(['## Later assistant-assisted editorial updates', '',
  '> '+amendments['request'], ''])
 for update in amendments.get('follow_up_updates', []):
  lines.extend(['Follow-up user request ('+update['date']+'):', '', '> '+update['request'], ''])
-lines.extend(['The assistant generated the report drafts, suggested all 24 CIS rows, helped review/correct them, and prepared the diagrams, evidence displays and submission. Hash checks verify the recorded inputs and outputs; they do not establish independent student authorship or personal verification of every result. Student approval is recorded, but it is not treated as proof of those checks. No specific CLI model version or level of limited AI use is invented.', ''])
+lines.extend(['The assistant generated the report drafts, suggested all 24 CIS rows, helped review/correct them, and prepared the diagrams, evidence displays and submission. Hash checks verify the recorded inputs and outputs; they do not establish independent student authorship. The student’s subsequent review confirmation is recorded below. No specific CLI model version or level of limited AI use is invented.', ''])
+attestation=amendments['student_review_attestation']
+lines.extend(['## Student review confirmation', '',
+ 'On '+attestation['date']+', after reviewing this AI-use log, the student stated:', '',
+ '> '+attestation['statement'], '',
+ 'This records the student’s confirmation that they checked, reviewed and approved the report and supporting material, including this AI-use log. The account of AI assistance and the original prompt/response records remain unchanged.', ''])
 for name,title in zip(names,headings):
  text=(r/'prompts'/(name+'.txt')).read_text()
  lines.extend([f'## Prompt {name[:2]} — {title}','','```text',text.rstrip(),'```',''])

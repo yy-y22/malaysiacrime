@@ -33,7 +33,15 @@ Follow-up user request (2026-12-16):
 
 > Fix the outdated closing paragraph in the report and PR #29 so it reflects that rendering is verified and the report is submitted for review. and i want you to check the ai declaration log. Keep the master baseline and leave the PR unmerged.
 
-The assistant generated the report drafts, suggested all 24 CIS rows, helped review/correct them, and prepared the diagrams, evidence displays and submission. Hash checks verify the recorded inputs and outputs; they do not establish independent student authorship or personal verification of every result. Student approval is recorded, but it is not treated as proof of those checks. No specific CLI model version or level of limited AI use is invented.
+The assistant generated the report drafts, suggested all 24 CIS rows, helped review/correct them, and prepared the diagrams, evidence displays and submission. Hash checks verify the recorded inputs and outputs; they do not establish independent student authorship. The student’s subsequent review confirmation is recorded below. No specific CLI model version or level of limited AI use is invented.
+
+## Student review confirmation
+
+On 2026-12-16, after reviewing this AI-use log, the student stated:
+
+> I checked, reviewed and then approved everything
+
+This records the student’s confirmation that they checked, reviewed and approved the report and supporting material, including this AI-use log. The account of AI assistance and the original prompt/response records remain unchanged.
 
 ## Prompt 01 — Scope and overlap
 
