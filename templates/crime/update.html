@@ -24,9 +24,7 @@
             });
             map.setView([{{ crime.lat }}, {{ crime.lng }}], {{ crime.zoom }});
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
 
             // start with the crime's saved icon, so the map and the hidden field match
             var iconName = "{{ crime.icon }}";

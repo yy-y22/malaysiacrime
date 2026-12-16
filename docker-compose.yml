@@ -6,5 +6,6 @@ services:
     environment:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY before starting the service}
       SITE_ID: ${SITE_ID:-1}
+      MAPTILER_API_KEY: ${MAPTILER_API_KEY:-}
     volumes:
       - .:/malaysiacrime

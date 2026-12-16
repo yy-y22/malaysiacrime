@@ -57,6 +57,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.static",
+                "malaysiacrime.context_processors.map_settings",
             ],
         },
     },
@@ -76,6 +77,7 @@ USE_TZ = False
 
 SITE_ID = int(os.environ.get("SITE_ID", "1"))
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+MAPTILER_API_KEY = os.environ.get("MAPTILER_API_KEY", "").strip()
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]

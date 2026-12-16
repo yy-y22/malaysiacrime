@@ -13,9 +13,7 @@
                 [parseFloat(+"{{ request.POST.lat }}") || 3.0, parseFloat(+"{{ request.POST.lng }}") || 102.2],
                 parseInt(+"{{ request.POST.zoom }}") || 9);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
 
             setupHandler();
         }

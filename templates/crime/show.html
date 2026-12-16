@@ -17,9 +17,7 @@
             });
             map.setView([{{ crime.lat }}, {{ crime.lng }}], {{ crime.zoom }});
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
 
             L.marker([{{ crime.lat }}, {{ crime.lng }}], {icon: {{ crime.icon|default:"G_DEFAULT_ICON" }}}).addTo(map);
         }
