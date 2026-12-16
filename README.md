@@ -28,21 +28,24 @@ You need Git and Docker Desktop with the Docker engine running.
 
    ```powershell
    $env:SECRET_KEY = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+   $env:MAPTILER_API_KEY = "your-restricted-maptiler-key"
    ```
 
    Command Prompt:
 
    ```bat
    set SECRET_KEY=%RANDOM%%RANDOM%%RANDOM%%RANDOM%%RANDOM%%RANDOM%%RANDOM%%RANDOM%
+   set MAPTILER_API_KEY=your-restricted-maptiler-key
    ```
 
    macOS or Linux:
 
    ```bash
    export SECRET_KEY="$(openssl rand -hex 32)"
+   export MAPTILER_API_KEY="your-restricted-maptiler-key"
    ```
 
-   Do not save the key in the repository.
+   Create a key in your team's MapTiler account. Restrict it to the local demo host and final website domain in the provider settings. Map keys are sent to the browser, so domain restrictions are important. Do not commit the key or paste it into source code.
 
 3. Build and start the development server:
 
@@ -59,6 +62,8 @@ You need Git and Docker Desktop with the Docker engine running.
    ```
 
 The container uses `settings_default.py` directly, applies Django migrations at startup, and uses the SQLite database `modernise.db`. This is kept separate from the legacy `dev.db` so the latter remains available as migration input. Both databases are local and ignored by Git.
+
+The maps use MapTiler raster tiles and OpenStreetMap attribution. The `MAPTILER_API_KEY` environment variable is required for map tiles; without it, the pages still load but no tile requests are made. MapTiler API keys are exposed to the browser by design, so restrict the key to the required website origins and follow the provider's plan and usage terms.
 
 ## Checks
 

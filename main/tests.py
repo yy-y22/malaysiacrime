@@ -31,6 +31,24 @@ class MainTestCase(TestCase):
         self.assertEqual(response.context['crimes'][1].id, 2)
         self.assertEqual(response.context['crimes'][2].id, 3)
 
+    def test_map_uses_configured_maptiler_key(self):
+        with self.settings(MAPTILER_API_KEY="test-map-key"):
+            response = self.client.get("/")
+
+        self.assertContains(
+            response,
+            "https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=test\\u002Dmap\\u002Dkey",
+        )
+        self.assertContains(response, "MapTiler</a>")
+        self.assertNotContains(response, "tile.openstreetmap.org")
+
+    def test_map_does_not_request_tiles_without_provider_key(self):
+        with self.settings(MAPTILER_API_KEY=""):
+            response = self.client.get("/")
+
+        self.assertContains(response, "set MAPTILER_API_KEY")
+        self.assertNotContains(response, "tile.openstreetmap.org")
+
     def test_get_recent_updated(self):
         """
         Test accessing most updated page.

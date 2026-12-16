@@ -13,9 +13,7 @@
             });
             map.setView([{{ moniton.lat }}, {{ moniton.lng }}], {{ moniton.zoom }});
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
         }
         document.addEventListener('DOMContentLoaded', initialize);
     </script>

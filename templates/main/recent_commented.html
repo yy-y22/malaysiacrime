@@ -15,10 +15,7 @@
         function initialize() {
             map = L.map('map_index', {scrollWheelZoom: false}).setView([4.0, 102.2], 7);
 
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
 
             var markerLayer = L.layerGroup().addTo(map);
 

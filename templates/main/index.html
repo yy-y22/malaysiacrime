@@ -17,10 +17,7 @@
             map = L.map('map_index').setView([4.0, 102.2], 7);
             // Alternative tighter view: map = L.map('map_index').setView([3.1, 101.7], 11);
 
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
+            {% include "maps/tile_layer.html" %}
 
             map.scrollWheelZoom.disable();
 
