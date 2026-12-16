@@ -1,0 +1,8 @@
+Python 3.13.3
+macOS arm64; native virtual environment, SQLite
+
+asgiref==3.14.0
+Django==5.2.20
+django-contrib-comments==2.2.0
+Markdown==3.11.4
+sqlparse==0.6.1

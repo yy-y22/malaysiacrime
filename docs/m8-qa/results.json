@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-12-16",
+  "timezone": "Asia/Kuala_Lumpur",
+  "work_package": "M8",
+  "maintenance_type": "Preventive",
+  "status": "local_qa_complete_with_limitations",
+  "sources": {
+    "integrated_base": "bd3542c858d101aa34a5ae3baacf72eafe267a89",
+    "m4": "378333ead84f429b8923cd15835664866f867f2b",
+    "m5": "6a23b247b0f4199dd34167aefbde6c1cb23d10ab",
+    "m7": "c1122ffe74e1a5bdc34f6be57588d80359f43748",
+    "local_candidate": "5e305471e2932d2d22cd2174030aabce1913530d"
+  },
+  "candidate_published": false,
+  "candidate_merge_conflicts": false,
+  "runtime": {
+    "python": "3.13.3",
+    "django": "5.2.20",
+    "packages": [
+      "asgiref==3.14.0",
+      "Django==5.2.20",
+      "django-contrib-comments==2.2.0",
+      "Markdown==3.11.4",
+      "sqlparse==0.6.1"
+    ],
+    "database": "SQLite",
+    "execution": "native virtual environment; Docker daemon stopped"
+  },
+  "runs": [
+    {
+      "snapshot": "integrated-base",
+      "sha": "bd3542c858d101aa34a5ae3baacf72eafe267a89",
+      "command": [
+        "python",
+        "manage.py",
+        "check"
+      ],
+      "started_at": "2026-12-16T01:52:30.108482+00:00",
+      "duration_seconds": 0.359,
+      "exit_code": 0,
+      "log": "integrated-base-check.log"
+    },
+    {
+      "snapshot": "integrated-base",
+      "sha": "bd3542c858d101aa34a5ae3baacf72eafe267a89",
+      "command": [
+        "python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "started_at": "2026-12-16T01:52:30.467923+00:00",
+      "duration_seconds": 0.218,
+      "exit_code": 0,
+      "log": "integrated-base-makemigrations.log"
+    },
+    {
+      "snapshot": "integrated-base",
+      "sha": "bd3542c858d101aa34a5ae3baacf72eafe267a89",
+      "command": [
+        "python",
+        "manage.py",
+        "test",
+        "crime.tests",
+        "crime.test_data_layer",
+        "monitor.tests",
+        "--noinput",
+        "--verbosity=2"
+      ],
+      "started_at": "2026-12-16T01:52:30.686045+00:00",
+      "duration_seconds": 1.588,
+      "exit_code": 0,
+      "log": "integrated-base-test.log",
+      "tests": {
+        "total": 41,
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "snapshot": "local-candidate",
+      "sha": "5e305471e2932d2d22cd2174030aabce1913530d",
+      "command": [
+        "python",
+        "manage.py",
+        "check"
+      ],
+      "started_at": "2026-12-16T01:52:32.290143+00:00",
+      "duration_seconds": 0.217,
+      "exit_code": 0,
+      "log": "local-candidate-check.log"
+    },
+    {
+      "snapshot": "local-candidate",
+      "sha": "5e305471e2932d2d22cd2174030aabce1913530d",
+      "command": [
+        "python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "started_at": "2026-12-16T01:52:32.507797+00:00",
+      "duration_seconds": 0.204,
+      "exit_code": 0,
+      "log": "local-candidate-makemigrations.log"
+    },
+    {
+      "snapshot": "local-candidate",
+      "sha": "5e305471e2932d2d22cd2174030aabce1913530d",
+      "command": [
+        "python",
+        "manage.py",
+        "test",
+        "crime.tests",
+        "crime.test_data_layer",
+        "main.tests",
+        "monitor.tests",
+        "feeds",
+        "--noinput",
+        "--verbosity=2"
+      ],
+      "started_at": "2026-12-16T01:52:32.712034+00:00",
+      "duration_seconds": 37.306,
+      "exit_code": 0,
+      "log": "local-candidate-test.log",
+      "tests": {
+        "total": 84,
+        "passed": 84,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "snapshot": "local-candidate",
+      "sha": "5e305471e2932d2d22cd2174030aabce1913530d",
+      "command": [
+        "python",
+        "manage.py",
+        "collectstatic",
+        "--noinput"
+      ],
+      "started_at": "2026-12-16T01:53:10.019101+00:00",
+      "duration_seconds": 0.234,
+      "exit_code": 0,
+      "log": "local-candidate-collectstatic.log"
+    }
+  ],
+  "http": {
+    "at": "2026-12-16T01:56:53.345758+00:00",
+    "routes": [
+      {
+        "route": "/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 7949
+      },
+      {
+        "route": "/recent/updated/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 7146
+      },
+      {
+        "route": "/recent/commented/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 5882
+      },
+      {
+        "route": "/crime/title/m8-local-qa-report-updated/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 3969
+      },
+      {
+        "route": "/crime/create/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 9400
+      },
+      {
+        "route": "/crime/update/4/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 9076
+      },
+      {
+        "route": "/monitor/subscribe/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 5978
+      },
+      {
+        "route": "/monitor/subscribe/done/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2765
+      },
+      {
+        "route": "/monitor/unsubscribe/done/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2723
+      },
+      {
+        "route": "/about/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 4645
+      },
+      {
+        "route": "/search/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 3147
+      },
+      {
+        "route": "/icons.js",
+        "status": 200,
+        "content_type": "application/javascript",
+        "bytes": 1403
+      },
+      {
+        "route": "/robots.txt",
+        "status": 200,
+        "content_type": "text/plain",
+        "bytes": 163
+      },
+      {
+        "route": "/feeds/latest.xml",
+        "status": 200,
+        "content_type": "application/rss+xml; charset=utf-8",
+        "bytes": 2380,
+        "xml_root": "rss",
+        "xml_valid": true
+      },
+      {
+        "route": "/feeds/updated.xml",
+        "status": 200,
+        "content_type": "application/rss+xml; charset=utf-8",
+        "bytes": 2307,
+        "xml_root": "rss",
+        "xml_valid": true
+      },
+      {
+        "route": "/feeds/commented.xml",
+        "status": 200,
+        "content_type": "application/rss+xml; charset=utf-8",
+        "bytes": 1233,
+        "xml_root": "rss",
+        "xml_valid": true
+      },
+      {
+        "route": "/sitemap.xml",
+        "status": 200,
+        "content_type": "application/xml",
+        "bytes": 624,
+        "xml_root": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+        "xml_valid": true
+      },
+      {
+        "route": "/static/stylesheets/base.css",
+        "status": 200,
+        "content_type": "text/css",
+        "bytes": 5611
+      },
+      {
+        "route": "/static/images/logo.gif",
+        "status": 200,
+        "content_type": "image/gif",
+        "bytes": 7450
+      },
+      {
+        "route": "/static/images/icons/gun/image.png",
+        "status": 200,
+        "content_type": "image/png",
+        "bytes": 6191
+      },
+      {
+        "route": "/monitor/info/c01b0f6cf8f311f1bd9759b908ee4bf8/",
+        "status": 404,
+        "expected": 404,
+        "reason": "subscription deleted by browser"
+      },
+      {
+        "route": "/monitor/unsubscribe/c01b0f6cf8f311f1bd9759b908ee4bf8/",
+        "status": 404,
+        "expected": 404,
+        "reason": "subscription deleted by browser"
+      }
+    ]
+  },
+  "browser_database_assertions": {
+    "wrong_password_preserved_original_headline": true,
+    "correct_password_updated_headline": true,
+    "created_report_id": 4,
+    "subscription_count_after_submit": 1,
+    "subscription_uuid": "c01b0f6cf8f311f1bd9759b908ee4bf8",
+    "subscription_count_after_unsubscribe": 0
+  },
+  "browser_flows": {
+    "home_and_recent_maps": "passed",
+    "create_report": "passed",
+    "reject_wrong_edit_password": "passed",
+    "accept_correct_edit_password": "passed",
+    "subscription": "saved and console email generated; automatic browser redirect unverified after timeout",
+    "subscription_confirmation_page": "passed on separate GET",
+    "subscription_information": "passed before deletion",
+    "unsubscribe": "passed; deleted row and token URLs return 404"
+  },
+  "findings": [
+    {
+      "id": "M8-01",
+      "severity": "release_gate",
+      "title": "M4/M5/M7 not all integrated on published modernise",
+      "owner": "M4/M5/M7 and integration maintainer"
+    },
+    {
+      "id": "M8-02",
+      "severity": "medium",
+      "title": "Confirmation links use old public domain",
+      "owner": "M6/M1",
+      "evidence": "evidence/confirmation-email.txt"
+    },
+    {
+      "id": "M8-03",
+      "severity": "low",
+      "title": "Legacy analytics parser-blocking warnings",
+      "owner": "M7/M1",
+      "evidence": "evidence/browser-actions.jsonl"
+    },
+    {
+      "id": "M8-04",
+      "severity": "documentation",
+      "title": "58 versus 73 legacy test count in documentation",
+      "owner": "documentation owner/M8"
+    }
+  ],
+  "deferred": [
+    "public deployment",
+    "coverage comparison",
+    "performance benchmark",
+    "dependency scanning",
+    "real populated legacy snapshot import rehearsal",
+    "real SMTP delivery",
+    "full CI after teammate integration",
+    "final slides/report assembly"
+  ],
+  "historical_legacy_ci": {
+    "url": "https://github.com/yy-y22/malaysiacrime/actions/runs/44152682510/job/134284977413",
+    "tests": 73,
+    "rerun_this_session": false
+  },
+  "screenshot_note": "test-results.png renders actual saved log excerpts in a browser; not a native terminal screenshot",
+  "automation_limitations": [
+    "Initial goto timeout; retry succeeded",
+    "Subscription browser click timed out; server POST/302, saved record and console email verified; destination opened separately"
+  ],
+  "evidence": [
+    {
+      "path": "evidence/browser-actions.jsonl",
+      "sha256": "599176723ac88c0ba65d3477b1a9d1dc8611395cbd96ec30a0bad89100abaef6",
+      "bytes": 49539
+    },
+    {
+      "path": "evidence/browser-db-checks.json",
+      "sha256": "98a0888d3c4ee58b4c61792abb27aa71c0e4a2ca5bd63dfb1965e8f8d1bde42c",
+      "bytes": 272
+    },
+    {
+      "path": "evidence/confirmation-email.txt",
+      "sha256": "14c77273c46cc4811560ade90273f91f8f0f4147b35be0a78d5d4c51d06ef724",
+      "bytes": 509
+    },
+    {
+      "path": "evidence/edit-success.png",
+      "sha256": "86eae77258d8008c545aa4b834b876f9ca810c988cfa678eb3c0a09391c49991",
+      "bytes": 398241
+    },
+    {
+      "path": "evidence/edit-wrong-password.png",
+      "sha256": "f9b135dc92086b5fc757efdb43a6daf3ce36049fe84da8131f76f20e96e58128",
+      "bytes": 396623
+    },
+    {
+      "path": "evidence/homepage.png",
+      "sha256": "19b156366e4e28003f89363d748c13dfe5079f47b7e0d9ab68c36e33a93be72b",
+      "bytes": 331846
+    },
+    {
+      "path": "evidence/http-results.json",
+      "sha256": "72620b7bd1905ecd6e4f4bf6cc35ca2632d352e168c707698bc921c35d6f4945",
+      "bytes": 3444
+    },
+    {
+      "path": "evidence/integrated-base-check.log",
+      "sha256": "1e3e63f221bde88816c4a4ef7367691607b20cc1d194028a02ec9ae0586cf9b1",
+      "bytes": 48
+    },
+    {
+      "path": "evidence/integrated-base-makemigrations.log",
+      "sha256": "a2bfa7b376c38062f77ce2b1e703876aaa04662f96355cdf5dc9d0d075302b05",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/integrated-base-test.log",
+      "sha256": "fd6eabaf34af104830a917c87a9cb677abed63e8b47f96d8ccb073ec1783dd42",
+      "bytes": 7659
+    },
+    {
+      "path": "evidence/local-candidate-check.log",
+      "sha256": "1e3e63f221bde88816c4a4ef7367691607b20cc1d194028a02ec9ae0586cf9b1",
+      "bytes": 48
+    },
+    {
+      "path": "evidence/local-candidate-collectstatic.log",
+      "sha256": "32ce3f17043404bd7f357d915d58147a444e673ddb25612652875bce8d0429cf",
+      "bytes": 104
+    },
+    {
+      "path": "evidence/local-candidate-makemigrations.log",
+      "sha256": "a2bfa7b376c38062f77ce2b1e703876aaa04662f96355cdf5dc9d0d075302b05",
+      "bytes": 20
+    },
+    {
+      "path": "evidence/local-candidate-test.log",
+      "sha256": "e25910d6c1f97d18514569db4b7db51b617cf5329e03e173e102f55139cb9d0e",
+      "bytes": 13587
+    },
+    {
+      "path": "evidence/monitor-information.png",
+      "sha256": "2a40bf40f292c860ba4ee9d017ad19599adfee4caf795b084f702d87d5e5a58c",
+      "bytes": 257297
+    },
+    {
+      "path": "evidence/report-detail.png",
+      "sha256": "de2b9df2259199ff6eb3875d524e73a34f1fa18d8cda646e18b4a1d1ce82dd0f",
+      "bytes": 396109
+    },
+    {
+      "path": "evidence/runtime.txt",
+      "sha256": "2339a156835f5fee2e90fadb7ff0ba5cf9adf51045af6953e6bb9d04365cd66d",
+      "bytes": 158
+    },
+    {
+      "path": "evidence/subscribe-confirmation.png",
+      "sha256": "bd973ba8bc306482f853a150cfa32702f6eca977790b0f8c678b3d7961a374be",
+      "bytes": 43524
+    },
+    {
+      "path": "evidence/test-results.png",
+      "sha256": "a478eabb7bdf3810ac85d1cc6fcb6e6aae1cd2fdffbda60a44ed7dd99e8d36bd",
+      "bytes": 95775
+    },
+    {
+      "path": "evidence/unsubscribe-success.png",
+      "sha256": "09fc381db92d58f5d1612da576bfca1cba0bc8e01c8816e34d5c52935ed3a34a",
+      "bytes": 41733
+    }
+  ]
+}

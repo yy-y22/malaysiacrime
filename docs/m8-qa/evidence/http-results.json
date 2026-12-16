@@ -1,0 +1,145 @@
+{
+  "at": "2026-12-16T01:56:53.345758+00:00",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7949
+    },
+    {
+      "route": "/recent/updated/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7146
+    },
+    {
+      "route": "/recent/commented/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 5882
+    },
+    {
+      "route": "/crime/title/m8-local-qa-report-updated/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 3969
+    },
+    {
+      "route": "/crime/create/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9400
+    },
+    {
+      "route": "/crime/update/4/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9076
+    },
+    {
+      "route": "/monitor/subscribe/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 5978
+    },
+    {
+      "route": "/monitor/subscribe/done/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 2765
+    },
+    {
+      "route": "/monitor/unsubscribe/done/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 2723
+    },
+    {
+      "route": "/about/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 4645
+    },
+    {
+      "route": "/search/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 3147
+    },
+    {
+      "route": "/icons.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 1403
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 163
+    },
+    {
+      "route": "/feeds/latest.xml",
+      "status": 200,
+      "content_type": "application/rss+xml; charset=utf-8",
+      "bytes": 2380,
+      "xml_root": "rss",
+      "xml_valid": true
+    },
+    {
+      "route": "/feeds/updated.xml",
+      "status": 200,
+      "content_type": "application/rss+xml; charset=utf-8",
+      "bytes": 2307,
+      "xml_root": "rss",
+      "xml_valid": true
+    },
+    {
+      "route": "/feeds/commented.xml",
+      "status": 200,
+      "content_type": "application/rss+xml; charset=utf-8",
+      "bytes": 1233,
+      "xml_root": "rss",
+      "xml_valid": true
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "bytes": 624,
+      "xml_root": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "xml_valid": true
+    },
+    {
+      "route": "/static/stylesheets/base.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 5611
+    },
+    {
+      "route": "/static/images/logo.gif",
+      "status": 200,
+      "content_type": "image/gif",
+      "bytes": 7450
+    },
+    {
+      "route": "/static/images/icons/gun/image.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6191
+    },
+    {
+      "route": "/monitor/info/c01b0f6cf8f311f1bd9759b908ee4bf8/",
+      "status": 404,
+      "expected": 404,
+      "reason": "subscription deleted by browser"
+    },
+    {
+      "route": "/monitor/unsubscribe/c01b0f6cf8f311f1bd9759b908ee4bf8/",
+      "status": 404,
+      "expected": 404,
+      "reason": "subscription deleted by browser"
+    }
+  ]
+}
