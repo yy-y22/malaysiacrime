@@ -1,12 +1,12 @@
 # Pause/resume impact analysis — actual prompt-sequence rerun
 
-Completed locally from baseline `3d58b3077520bdec4b0a13905119274adba012d1` on `assignment_osman_mohammedelamin`. Previous drafts/history are preserved in their original branches/worktrees. No feature, schema or migration implementation. The original rerun was local; subsequent publication status is recorded in the saved handoff.
+Completed locally from baseline `3d58b3077520bdec4b0a13905119274adba012d1` on `assignment_osman_mohammedelamin`. Previous drafts/history are preserved in their original branches/worktrees. No feature, schema or migration implementation. The student-approved report is submitted in [PR #29](https://github.com/yy-y22/malaysiacrime/pull/29) against `master`, with `suhadaudd11` requested as reviewer; it remains unmerged. Rendering and evidence links were verified on 16 December 2026.
 
 ## Read the results
 - [Actual prompt log](prompt-log.md), with the exact six prompts inline and links to responses/metadata.
 - [Prompt-log preview](prompt-log-preview.html), for reading/copying the actual prompts.
 - [Corrected report](report.md) and [rendered report](report-preview.html).
-- [Unpublished full PR body](submission-pr-body.md), prepared with future branch-hosted links. Branch-hosted links require the analysis branch to be pushed; no submission PR is created by this update.
+- [Current full PR body](submission-pr-body.md), with published branch-hosted evidence links.
 - [Structured candidate table](candidate-data.json), [graph edges](graphs/graph-data.json), and [validation output](evidence/validation.txt).
 
 ## Actual runs
@@ -17,7 +17,7 @@ Completed locally from baseline `3d58b3077520bdec4b0a13905119274adba012d1` on `a
 5. Corrected report — prompts/05-corrected-report.txt.
 6. Narrow arithmetic/caption correction — prompts/06-final-arithmetic.txt.
 
-The six completed executions are logged with input/output hashes, response files and metadata. The first stage3 attempt was interrupted with no completed response; its recorded retry is disclosed in the prompt log. No response was retroactively edited to hide errors. The original report was stage5 plus the exact-match replacements returned by stage6. The current report also applies the separately recorded [editorial amendment](editorial-amendments.json), authorized on 16 December 2026 to clarify the boundary with Anas’s admin-approval CR and shared sender integration risk. This amendment is not a seventh CLI prompt run. Raw response Markdown is archived unchanged; root-relative links are intended for the final report location.
+The six completed executions are logged with input/output hashes, response files and metadata. The first stage3 attempt was interrupted with no completed response; its recorded retry is disclosed in the prompt log. No response was retroactively edited to hide errors. The original report was stage5 plus the exact-match replacements returned by stage6. The current report also applies the separately recorded [editorial amendment](editorial-amendments.json), authorized on 16 December 2026 to clarify the boundary with Anas’s admin-approval CR and shared sender integration risk. The later submission/rendering correction is recorded in the same amendment file. These chat edits are not additional CLI prompt runs. Raw response Markdown is archived unchanged; root-relative links are intended for the final report location.
 
 ## Scope and findings
 CR: pause/resume daily crime alerts while retaining subscription/UUID/email/area, existing info endpoint, explicit CSRF-protected POST, read-only GET, idempotent desired states, active defaults, ordinary recipient selection and no special catch-up send. Unsubscribe stays unchanged. Search belongs to Gading and is excluded; other roster CRs/prior closed fixes/modernization are excluded. The user authorized selection based on no identified roster overlap; teammate confirmation is not invented.
@@ -31,4 +31,4 @@ The assistant captured fresh AST inventory over43 Python files, Git history/blam
 
 The model calls use read-only Codex CLI. tools/run_prompt.py can execute a named input; do not rerun it on top of the preserved logs without backing them up. tools/build_prompt_log.py checks execution hashes and builds the log. tools/render_graphs.py and prepare_evidence.py generate source-backed diagram/output HTML; gstack browse captures PNGs. tools/render_report.py uses Markdown3.7 installed outside the repo at ~/.gstack/tooling/osman-report. tools/validate_rerun.py checks source/provenance/counts/links and analysis-only scope. No application dependency was added.
 
-The final package omits a separate declaration section. Factual prompt/tool provenance and rubric-required AI-suggested markers remain. User review and assignment submission remain outstanding; no lecturer request was sent. The recorded assignment deadline is11December2026,23:59Malaysia time.
+The final package omits a separate declaration section. Factual prompt/tool provenance and rubric-required AI-suggested markers remain. The student approved the report; PR #29 is submitted and review was requested from `suhadaudd11`. Lecturer review and feature implementation remain outstanding. The recorded assignment deadline is11December2026,23:59Malaysia time.

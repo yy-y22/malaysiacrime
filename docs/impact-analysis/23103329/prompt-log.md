@@ -1,6 +1,6 @@
 # Actual prompt log
 
-The six prompts below were composed and executed sequentially through read-only Codex CLI calls. Each input file, unedited final response and execution record is linked. These are actual inputs used for this rerun, not example prompts reconstructed afterward. Assistant-executed checks are not student verification. The final report combines the unedited stage5 response with the exact replacements returned by stage6; both raw responses are preserved.
+The six prompts below were composed and executed sequentially through read-only Codex CLI calls. Each input file, unedited final response and execution record is linked. These are actual inputs used for this rerun, not example prompts reconstructed afterward. Assistant-executed checks are not student verification. The original report combines the unedited stage5 response with the exact replacements returned by stage6. The current report also includes the separately recorded editorial amendments below; all six raw responses are preserved.
 
 The CLI used its configured default model. A specific model version was not exposed in the saved execution records and is not invented. Private raw CLI event logs are kept outside the repository; final responses and metadata are included here. Archived response Markdown preserves model output exactly; its evidence links target the final report root, rather than the archival responses folder.
 
@@ -20,6 +20,20 @@ The first stage3 attempt was interrupted before a final response. Its process wa
 ## Tool work between model calls
 
 The orchestrating assistant captured fresh baseline source extracts, Python2.7 AST inventory, Git history/blame/tree output and exact-version Django source-check metadata. The analyzer was reused unchanged from commit8bf8e52; it is an inherited tool, not newly authored by the student. Commands and baseline are in [command-manifest.json](evidence/command-manifest.json). Evidence screenshots display real captured output; they are not simulated terminal sessions. The assistant also rendered graphs/report and checked the resulting artifacts.
+
+## Later assistant-assisted editorial updates
+
+The assistant also clarified the boundary with Anas’s CR, recorded the shared sender risk, checked GitHub display and links, and updated submission/rendering status after the student approved the report. These later chat edits are not additional CLI runs. The six response files above remain the original model outputs; they do not by themselves equal the current amended report.
+
+Exact report replacements and user requests are retained in [editorial-amendments.json](editorial-amendments.json). The initial recorded request was:
+
+> Update my pause/resume impact-analysis report to clarify the boundary with Anas’s CR and the shared send_all.py integration risk. Keep the analysis based on master and don’t change application code.
+
+Follow-up user request (2026-12-16):
+
+> Fix the outdated closing paragraph in the report and PR #29 so it reflects that rendering is verified and the report is submitted for review. and i want you to check the ai declaration log. Keep the master baseline and leave the PR unmerged.
+
+The assistant generated the report drafts, suggested all 24 CIS rows, helped review/correct them, and prepared the diagrams, evidence displays and submission. Hash checks verify the recorded inputs and outputs; they do not establish independent student authorship or personal verification of every result. Student approval is recorded, but it is not treated as proof of those checks. No specific CLI model version or level of limited AI use is invented.
 
 ## Prompt 01 — Scope and overlap
 
