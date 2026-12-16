@@ -1,5 +1,4 @@
 import logging
-import smtplib
 from datetime import datetime, timedelta
 
 from django.core.mail import send_mail
@@ -40,5 +39,5 @@ class Command(BaseCommand):
                     send_mail('[Malaysia Crime] Notification of Crimes',
                         get_template('monitor/notification_email.txt').render({'uuid': m.uuid, 'crimes': crimes}),
                         'noreply@malaysiacrime.com', [m.email])
-                except smtplib.SMTPException as e:
+                except OSError as e:
                     logging.error(e)

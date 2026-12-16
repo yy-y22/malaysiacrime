@@ -1,4 +1,3 @@
-import smtplib
 from uuid import uuid1
 
 from django.core.mail import send_mail
@@ -27,8 +26,9 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
                     'Malaysia Crime Monitor subscription',
                     get_template('monitor/subscribe_email.txt').render({'uuid': moniton.uuid}),
                     'noreply@malaysiacrime.com', [moniton.email])
-            except smtplib.SMTPException:
-                pass # Email sending is unreliable service anyway. So don't bother handling it.
+            except OSError:
+                # OSError covers SMTPException and also a missing or unreachable mail server.
+                pass # Email sending is unreliable service anyway, so don't bother handling it.
 
             return redirect('monitor-subscribe-done')
     elif request.method == 'GET':
