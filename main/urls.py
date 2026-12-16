@@ -1,24 +1,25 @@
-from django.conf.urls.defaults import *
 from django.contrib.sitemaps import GenericSitemap
 from django.contrib.sitemaps.views import sitemap
-from django.views.generic.simple import direct_to_template
+from django.urls import path
+from django.views.generic import TemplateView
 
 from crime.models import Crime
-from views import *
+
+from . import views
 
 
-crime_infodict = {'queryset': Crime.objects.filter(is_removed=False), 'date_field': 'updated_at'}
+crime_infodict = {'queryset': Crime.objects.filter(is_removed=False).order_by('id'), 'date_field': 'updated_at'}
 sitemaps = {'blog': GenericSitemap(crime_infodict)}
 
-urlpatterns = patterns('',
-    url(r'^$', index, name='main-index'),
-    url(r'^recent/updated/$', recent_updated, name='main-recent-updated'),
-    url(r'^recent/commented/$', recent_commented, name='main-recent-commented'),
-    url(r'^search/$', direct_to_template, {'template': 'main/search.html'}, name='main-search'),
+urlpatterns = [
+    path('', views.index, name='main-index'),
+    path('recent/updated/', views.recent_updated, name='main-recent-updated'),
+    path('recent/commented/', views.recent_commented, name='main-recent-commented'),
+    path('search/', TemplateView.as_view(template_name='main/search.html'), name='main-search'),
 
-    url(r'^icons.js$', direct_to_template, {'template': 'main/icons.js', 'mimetype': 'application/javascript'}, name='main-icons-js'),
-    url(r'^robots.txt$', direct_to_template, {'template': 'main/robots.txt', 'mimetype': 'text/plain'}),
-    url(r'^sitemap.xml$', sitemap, {'sitemaps': sitemaps}),
+    path('icons.js', TemplateView.as_view(template_name='main/icons.js', content_type='application/javascript'), name='main-icons-js'),
+    path('robots.txt', TemplateView.as_view(template_name='main/robots.txt', content_type='text/plain')),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}),
 
-    url(r'^about/$', direct_to_template, {'template': 'main/about.html'}, name="main-about"),
-)
+    path('about/', TemplateView.as_view(template_name='main/about.html'), name='main-about'),
+]

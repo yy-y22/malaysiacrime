@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "crime",
     "feeds",
     "monitor",
+    "main",
 ]
 
 MIDDLEWARE = [
