@@ -1,5 +1,6 @@
 import django
 from datetime import datetime
+from unittest import mock
 
 from django.conf import settings
 from django.core import mail
@@ -129,6 +130,34 @@ class MonitonTestCase(TestCase):
         """
         call_command("send_all", 2009, 1, 20, 0, 0, 0) # 2009-01-20 midnight
         self.assertFalse(mail.outbox)
+
+    def test_post_subscribe_mail_server_down(self):
+        """
+        Test that subscribing still works when the mail server cannot be reached.
+        """
+        inputs = {
+            'email': 'kegan@kegan.info',
+            'lat': 1.1234,
+            'lng': 1.1234,
+            'top': 1.1234,
+            'right': 1.1234,
+            'bottom': 1.1234,
+            'left': 1.1234,
+            'zoom': 9,
+        }
+        with mock.patch('monitor.views.send_mail', side_effect=ConnectionRefusedError):
+            response = self.client.post('/subscribe/', inputs)
+
+        self.assertRedirects(response, '/subscribe/done/')
+        self.assertTrue(Moniton.objects.filter(email='kegan@kegan.info').exists())
+
+    def test_notification_mail_server_down(self):
+        """
+        Test that send_all logs the error instead of crashing when the mail server cannot be reached.
+        """
+        with mock.patch('monitor.management.commands.send_all.send_mail', side_effect=ConnectionRefusedError):
+            with self.assertLogs(level='ERROR'):
+                call_command("send_all", 2009, 1, 3, 0, 0, 0)
 
     def tearDown(self):
         pass

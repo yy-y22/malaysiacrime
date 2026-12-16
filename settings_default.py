@@ -78,6 +78,11 @@ USE_TZ = False
 SITE_ID = int(os.environ.get("SITE_ID", "1"))
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 MAPTILER_API_KEY = os.environ.get("MAPTILER_API_KEY", "").strip()
+# Print emails in the server log by default, so the app works without a mail server.
+# Set EMAIL_BACKEND to django.core.mail.backends.smtp.EmailBackend for real delivery.
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
