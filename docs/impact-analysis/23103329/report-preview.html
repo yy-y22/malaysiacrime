@@ -16,7 +16,30 @@
 <li>Resume triggers neither an immediate email nor a special catch-up mechanism.</li>
 <li>Identity and area remain unchanged; unsubscribe continues deleting the record.</li>
 </ul>
-<p>This is a locally specified CR without an issue URL. The <a href="evidence/team-scope.json">team-scope evidence</a> records authorization to select a non-overlapping CR; it does <strong>not</strong> establish teammate confirmation. Gading owns local search. <a href="evidence/open-prs.json">Captured PR metadata</a> identifies monitor modernization and model-import work as integration risks, without establishing duplicate ownership of pause/resume. Those changes remain outside this analysis.</p>
+<p>This is a locally specified CR without an issue URL. The <a href="evidence/team-scope.json">team-scope evidence</a> records authorization to select a non-overlapping CR; it does <strong>not</strong> establish teammate confirmation. Gading owns local search.</p>
+<p><strong>Boundary with Anas's CR (editorial update, 16 December 2026).</strong> Anas's <a href="https://github.com/yy-y22/malaysiacrime/pull/16">PR #16</a> proposes admin approval before crime reports become public, including eligibility for Monitor alerts. The <a href="evidence/anas-cr16-boundary.json">captured PR record</a> records its open status and <code>master</code> target at this review. It is a proposed integration dependency, not behavior present in the analysed baseline.</p>
+<table>
+<thead>
+<tr>
+<th>CR owner</th>
+<th>Responsibility</th>
+<th>Scope boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Osman: pause/resume</td>
+<td>Select active subscriptions and skip paused subscriptions in <code>Moniton</code> iteration</td>
+<td>Do not add approval fields or change crime eligibility, geographic matching or the existing time window.</td>
+</tr>
+<tr>
+<td>Anas: admin approval</td>
+<td>Select reports eligible for publication and alert delivery</td>
+<td>Approval policy and any approval-date semantics belong to Anas's CR; they must preserve the subscription-status filter when integrated.</td>
+</tr>
+</tbody>
+</table>
+<p>The analysis remains pinned to <code>master</code> at <code>3d58b3077520bdec4b0a13905119274adba012d1</code>. Modernization is outside this analysis. Reusing <code>send_all.py</code> does not duplicate the requirement: one CR controls recipients, the other controls report eligibility. No agreement from Anas or implementation of either CR is claimed.</p>
 <h2>A2 — Maintenance phase, inputs and decision</h2>
 <p>In IEEE 1219 terminology, this work belongs to the <strong>analysis phase</strong>, after problem identification and before design and implementation. Inputs are the frozen CR, baseline source and schema representation, tests, configuration, historical changes and supplied ownership information.</p>
 <p>The decision is whether pause/resume can proceed as a bounded change, which components need modification or verification, and what effort and risks must be accepted. The recommendation is to proceed to detailed design, conditional on demonstrating safe legacy-table adoption and protected state transitions.</p>
@@ -389,6 +412,41 @@
 </tbody>
 </table>
 <p>These estimates assume a usable legacy environment. Overall risk is <strong>medium</strong>, with <strong>high deployment/data risk</strong> until legacy adoption is demonstrated. Principal hazards are subscription loss, public form binding, ineffective CSRF, inconsistent template paths and delivery races. Filtering cannot retract email already selected or in flight.</p>
+<p><strong>Shared sender integration risk.</strong> Both CRs would modify <code>Command.handle()</code> in <code>monitor/management/commands/send_all.py</code>, already S3 in this analysis. Pause/resume changes subscription selection (<code>Moniton.objects.all()</code> at baseline line 26); admin approval changes report selection (the baseline crime query is at line 23). Nearby edits can cause textual merge conflicts, while a clean merge can still accidentally overwrite one filter. The combined contract is: an alert is sent only for an active subscription with at least one report eligible under the integrated publication rules and the applicable area/time rules.</p>
+<p>To reduce conflict, propose the ownership boundary in A1 to Anas before implementation, keep subscription and report selection edits separate, and use separate named test classes or test files. Integrate one CR into <code>master</code> first, then update and review the other against that commit. Inspect the final sender to confirm that both filters remain; do not introduce a shared refactor into this pause/resume CR. These are recommended coordination steps, not completed actions.</p>
+<p>After both CRs are integrated, run the following combined checks with an otherwise matching report (inside the area and time window and not removed):</p>
+<table>
+<thead>
+<tr>
+<th>Subscription state</th>
+<th>Report eligible under approval policy</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active</td>
+<td>Yes</td>
+<td>Alert delivered by the normal command</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>No</td>
+<td>No alert for that report</td>
+</tr>
+<tr>
+<td>Paused</td>
+<td>Yes</td>
+<td>No alert</td>
+</tr>
+<tr>
+<td>Paused</td>
+<td>No</td>
+<td>No alert</td>
+</tr>
+</tbody>
+</table>
+<p>These combined tests are conditional on Anas's implementation and remain unrun. Before that integration, standalone pause/resume verification is to use the baseline's existing report eligibility. The shared sender and monitor tests are already in the CIS, so this clarification adds no component or file to the forecast: 24 component rows and 21 unique files remain unchanged. The 15–27 hour estimate covers the standalone pause/resume CR; additional joint integration effort depends on Anas's eventual implementation and must be estimated separately. Overall risk remains medium, with the existing high deployment/data risk and this explicit cross-CR integration risk.</p>
 <p>Proposed tests are <strong>unrun</strong>:</p>
 <ul>
 <li>Enforced CSRF checks: valid POST succeeds; missing/invalid tokens fail. Invalid actions, unsupported methods and malformed/nonexistent UUIDs cause no mutation.</li>

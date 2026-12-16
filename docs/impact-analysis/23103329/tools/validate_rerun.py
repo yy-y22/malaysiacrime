@@ -28,6 +28,13 @@ if patch_text.startswith('```'):patch_text='\n'.join(patch_text.splitlines()[1:-
 for change in json.loads(patch_text)['replacements']:
     assert expected.count(change['old'])==1
     expected=expected.replace(change['old'],change['new'],1)
+# Preserve the six original CLI responses; apply the separately recorded editorial update.
+amendment=json.loads((r/'editorial-amendments.json').read_text())
+assert amendment['baseline']=='3d58b3077520bdec4b0a13905119274adba012d1'
+assert hashlib.sha256(expected.encode()).hexdigest()==amendment['input_report_sha256']
+for change in amendment['replacements']:
+    assert expected.count(change['old'])==1
+    expected=expected.replace(change['old'],change['new'],1)
 assert report==expected
 for h in ['A1','A2','A3','A4','B1','B2','B3','B4','B5']:assert re.search(r'^#{1,3} '+h+r'[. :—–-]',report,re.M),h
 assert len(report)<60000
@@ -38,7 +45,7 @@ assert '| Component rows requiring modification/creation | 11 |' in report
 assert '| Component rows requiring retest only | 13 |' in report
 for path,a,b in re.findall(r'https://github.com/yy-y22/malaysiacrime/blob/'+base+r'/([^\s)#]+)#L(\d+)(?:-L(\d+))?',report):
  n=len(git('show',base+':'+path).decode().splitlines());assert 1<=int(a)<=int(b or a)<=n,(path,a,b,n)
-checks.append('Final report is exactly stage5 plus the actual stage6 replacements, covers all nine rubric headings, marks suggestions and has no declaration/disclosure heading.')
+checks.append('Final report is exactly stage5 plus the actual stage6 replacements and recorded editorial amendment, covers all nine rubric headings, marks suggestions and has no declaration/disclosure heading.')
 for label,target in re.findall(r'!?\[([^\]]*)\]\(([^)]+)\)',report):
  if '://' not in target and not target.startswith('#'):assert (r/target).is_file(),target
 for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',report):

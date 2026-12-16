@@ -3,7 +3,7 @@ Baseline: 3d58b3077520bdec4b0a13905119274adba012d1
 PASS Six actual prompt/response pairs have successful executions and matching input/output hashes.
 PASS 18 source extracts match baseline byte-for-byte; static inventory covers all 43 baseline Python files.
 PASS Raw Git transcript replays exactly, retaining original blame whitespace.
-PASS Final report is exactly stage5 plus the actual stage6 replacements, covers all nine rubric headings, marks suggestions and has no declaration/disclosure heading.
+PASS Final report is exactly stage5 plus the actual stage6 replacements and recorded editorial amendment, covers all nine rubric headings, marks suggestions and has no declaration/disclosure heading.
 PASS Local report links and four readable evidence/graph images exist; SVG documents parse.
 PASS Structured candidates deduplicate to 21 files: 7 existing edits, 3 proposed new and 11 retest-only files; new migrations absent at baseline.
 PASS Graph IDs and shortest semantic levels match all 24 table rows; supporting/new nodes remain unnumbered.

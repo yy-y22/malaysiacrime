@@ -22,7 +22,16 @@ The proposed contract is:
 - Resume triggers neither an immediate email nor a special catch-up mechanism.
 - Identity and area remain unchanged; unsubscribe continues deleting the record.
 
-This is a locally specified CR without an issue URL. The [team-scope evidence](evidence/team-scope.json) records authorization to select a non-overlapping CR; it does **not** establish teammate confirmation. Gading owns local search. [Captured PR metadata](evidence/open-prs.json) identifies monitor modernization and model-import work as integration risks, without establishing duplicate ownership of pause/resume. Those changes remain outside this analysis.
+This is a locally specified CR without an issue URL. The [team-scope evidence](evidence/team-scope.json) records authorization to select a non-overlapping CR; it does **not** establish teammate confirmation. Gading owns local search.
+
+**Boundary with Anas's CR (editorial update, 16 December 2026).** Anas's [PR #16](https://github.com/yy-y22/malaysiacrime/pull/16) proposes admin approval before crime reports become public, including eligibility for Monitor alerts. The [captured PR record](evidence/anas-cr16-boundary.json) records its open status and `master` target at this review. It is a proposed integration dependency, not behavior present in the analysed baseline.
+
+| CR owner | Responsibility | Scope boundary |
+|---|---|---|
+| Osman: pause/resume | Select active subscriptions and skip paused subscriptions in `Moniton` iteration | Do not add approval fields or change crime eligibility, geographic matching or the existing time window. |
+| Anas: admin approval | Select reports eligible for publication and alert delivery | Approval policy and any approval-date semantics belong to Anas's CR; they must preserve the subscription-status filter when integrated. |
+
+The analysis remains pinned to `master` at `3d58b3077520bdec4b0a13905119274adba012d1`. Modernization is outside this analysis. Reusing `send_all.py` does not duplicate the requirement: one CR controls recipients, the other controls report eligibility. No agreement from Anas or implementation of either CR is claimed.
 
 ## A2 — Maintenance phase, inputs and decision
 
@@ -178,6 +187,21 @@ Migration names are illustrative. The baseline has no monitor migration package.
 | **Total** | **15–27** |
 
 These estimates assume a usable legacy environment. Overall risk is **medium**, with **high deployment/data risk** until legacy adoption is demonstrated. Principal hazards are subscription loss, public form binding, ineffective CSRF, inconsistent template paths and delivery races. Filtering cannot retract email already selected or in flight.
+
+**Shared sender integration risk.** Both CRs would modify `Command.handle()` in `monitor/management/commands/send_all.py`, already S3 in this analysis. Pause/resume changes subscription selection (`Moniton.objects.all()` at baseline line 26); admin approval changes report selection (the baseline crime query is at line 23). Nearby edits can cause textual merge conflicts, while a clean merge can still accidentally overwrite one filter. The combined contract is: an alert is sent only for an active subscription with at least one report eligible under the integrated publication rules and the applicable area/time rules.
+
+To reduce conflict, propose the ownership boundary in A1 to Anas before implementation, keep subscription and report selection edits separate, and use separate named test classes or test files. Integrate one CR into `master` first, then update and review the other against that commit. Inspect the final sender to confirm that both filters remain; do not introduce a shared refactor into this pause/resume CR. These are recommended coordination steps, not completed actions.
+
+After both CRs are integrated, run the following combined checks with an otherwise matching report (inside the area and time window and not removed):
+
+| Subscription state | Report eligible under approval policy | Expected result |
+|---|---|---|
+| Active | Yes | Alert delivered by the normal command |
+| Active | No | No alert for that report |
+| Paused | Yes | No alert |
+| Paused | No | No alert |
+
+These combined tests are conditional on Anas's implementation and remain unrun. Before that integration, standalone pause/resume verification is to use the baseline's existing report eligibility. The shared sender and monitor tests are already in the CIS, so this clarification adds no component or file to the forecast: 24 component rows and 21 unique files remain unchanged. The 15–27 hour estimate covers the standalone pause/resume CR; additional joint integration effort depends on Anas's eventual implementation and must be estimated separately. Overall risk remains medium, with the existing high deployment/data risk and this explicit cross-CR integration risk.
 
 Proposed tests are **unrun**:
 
