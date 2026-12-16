@@ -1,6 +1,6 @@
 # Architecture overview
 
-MalaysiaCrime is a Django 1.3.1 website running on Python 2.7. People mark a crime on a map, and other people can comment on it (posting comments is turned off now). Anyone can also subscribe to an area of the map and get email alerts about new reports there.
+MalaysiaCrime is a Django 1.3.1 website running on Python 2.7. People mark a crime on a map, and other people can comment on it. Anyone can also subscribe to an area of the map and get email alerts about new reports there.
 
 The code has four Django apps: `crime`, `main`, `feeds` and `monitor`. All four depend on one shared model, `Crime`, in [`crime/models.py`](../crime/models.py).
 
@@ -125,7 +125,7 @@ This is the main app. All four apps use its `Crime` model, and it has the pages 
 - [`models.py`](../crime/models.py) has the `Crime` model. Each report has a headline, date, location text, map position (`lat`, `lng`, `zoom`), an icon type, details, the author's name, the IP address of whoever posted it, an edit password and an `is_removed` flag. `save()` makes the URL slug from the headline. The same file has `recently_commented()`, which finds the reports with the newest comments. Both `main` and `feeds` use it. WP7 moved it here so the query is only written once.
 - [`passwords.py`](../crime/passwords.py) turns the edit password into a hash (PBKDF2 with SHA-256, 600,000 rounds) before it's saved, and checks the password when someone edits a report. WP5 added it, so passwords aren't saved as plain text anymore.
 - [`views.py`](../crime/views.py) has `create`, `update`, `show` (redirects from an id to the slug URL) and `title` (shows a report by its slug).
-- The report page, [`templates/crime/show.html`](../templates/crime/show.html), also lists the comments on that report using Django's comments app. The form for posting a new comment is inside a `{% comment %}` block (lines 63-110), so it doesn't show. The original author turned it off in October 2011 (commit `375ff40`).
+- The report page, [`templates/crime/show.html`](../templates/crime/show.html), also lists the comments on that report using Django's comments app. Below them is the form for posting a new comment, which sends to `/comments/post/`. The original author turned the form off in October 2011 (commit `375ff40`), and the modernise branch turned it back on. After posting, `comments/posted.html` links back to the report and to the Commented page, and the report moves to the top of `/recent/commented/`.
 - [`forms.py`](../crime/forms.py) has `CrimeCreateForm` and `CrimeUpdateForm`. To edit a report, all you need is the password that was set when the report was made.
 - [`migrations/`](../crime/migrations) has five South migrations. WP5 added `0004`, which makes the password field longer (128 characters) so a hash fits, and `0005`, which turns the passwords already in the database into hashes. You can't undo `0005`. `crime` is the only app that uses South, so its tables are made by `manage.py migrate`, not by `syncdb`.
 - [`admin.py`](../crime/admin.py) shows the reports in the Django admin site.
@@ -207,7 +207,6 @@ These are the problems we know about so far. The "WP" column says which work pac
 | The tests set `TEMPLATE_DIRS` to empty for the whole test run | `crime/tests/__init__.py` lines 7-9, `monitor/tests.py` lines 134-136 | WP6 |
 | `/admin/` and `/sitemap.xml` give error 500 in Docker (`TemplateDoesNotExist`) | Docker image: Django's own templates are installed in `/usr/local/django/` instead of `site-packages/django/` | not assigned |
 | Subscribing gives error 500 (`NameError`) when the email can't be sent, which always happens in Docker. The subscription is saved before that. `smtplib` and `HttpResponseRedirect` are used but never imported. | `monitor/views.py` line 33 (`smtplib`), lines 40, 59, 73 (`HttpResponseRedirect`) | not assigned |
-| You can't post comments, because the comment form is inside a `{% comment %}` block | `templates/crime/show.html` lines 63-110 | not assigned |
 | The sample comments use `content_type` 11, which isn't the `Crime` type in a new database. They show up in the Commented list (which only reads `object_pk`) but not on the report pages. | `main/fixtures/comments.json` | not assigned |
 
 ### Two copies of the templates
