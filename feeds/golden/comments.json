@@ -1,0 +1,82 @@
+[
+    {
+        "pk": 1,
+        "model": "django_comments.comment",
+        "fields": {
+            "content_type": [
+                "crime",
+                "crime"
+            ],
+            "object_pk": "1",
+            "site": 1,
+            "user_name": "Reader",
+            "user_email": "reader@example.com",
+            "comment": "A comment",
+            "submit_date": "2009-04-01 00:00:00"
+        }
+    },
+    {
+        "pk": 2,
+        "model": "django_comments.comment",
+        "fields": {
+            "content_type": [
+                "crime",
+                "crime"
+            ],
+            "object_pk": "3",
+            "site": 1,
+            "user_name": "Reader",
+            "user_email": "reader@example.com",
+            "comment": "A comment",
+            "submit_date": "2009-04-02 00:00:00"
+        }
+    },
+    {
+        "pk": 3,
+        "model": "django_comments.comment",
+        "fields": {
+            "content_type": [
+                "crime",
+                "crime"
+            ],
+            "object_pk": "5",
+            "site": 1,
+            "user_name": "Reader",
+            "user_email": "reader@example.com",
+            "comment": "A comment",
+            "submit_date": "2009-04-03 00:00:00"
+        }
+    },
+    {
+        "pk": 4,
+        "model": "django_comments.comment",
+        "fields": {
+            "content_type": [
+                "crime",
+                "crime"
+            ],
+            "object_pk": "1",
+            "site": 1,
+            "user_name": "Reader",
+            "user_email": "reader@example.com",
+            "comment": "A comment",
+            "submit_date": "2009-04-04 00:00:00"
+        }
+    },
+    {
+        "pk": 5,
+        "model": "django_comments.comment",
+        "fields": {
+            "content_type": [
+                "crime",
+                "crime"
+            ],
+            "object_pk": "4",
+            "site": 1,
+            "user_name": "Reader",
+            "user_email": "reader@example.com",
+            "comment": "A comment",
+            "submit_date": "2009-04-05 00:00:00"
+        }
+    }
+]

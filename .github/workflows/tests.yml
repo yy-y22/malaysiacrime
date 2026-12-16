@@ -24,5 +24,5 @@ jobs:
           docker compose run --rm --no-deps -T web sh -ec '
             python manage.py check
             python manage.py makemigrations --check --dry-run
-            python manage.py test crime.test_data_layer monitor.tests --noinput
+            python manage.py test crime.test_data_layer monitor.tests feeds --noinput
           '

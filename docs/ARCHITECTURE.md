@@ -155,7 +155,11 @@ URLs: `/`, `/recent/updated/`, `/recent/commented/`, `/about/`, `/search/`, `/si
 
 URLs: `/feeds/latest.xml`, `/feeds/updated.xml`, `/feeds/commented.xml`.
 
-`feeds` isn't in `INSTALLED_APPS` in [`settings_default.py`](../settings_default.py). The feed URLs still work because `urls.py` includes them, but `manage.py test feeds` fails with "App with label feeds could not be found".
+The three feed classes share a parent class, `CrimeFeed`. The titles and descriptions come from [`templates/feeds/`](../templates/feeds).
+
+[`templatetags/markup.py`](../feeds/templatetags/markup.py) has the `markdown` filter. It turns the report text into HTML and removes unsafe parts, such as scripts. The report page and the comment pages use it too.
+
+See [`m5-feeds.md`](m5-feeds.md) for how we moved this app to Django 5.2.
 
 ### `monitor`: email alerts for an area
 
@@ -199,7 +203,6 @@ These are the problems we know about so far. The "WP" column says which work pac
 | Problem | Where | WP |
 | --- | --- | --- |
 | The Commented and Recently updated pages still call Google Maps API v2 (`GMap2`), which is shut down, so their map is empty. Their lists still work. | `templates/main/recent_commented.html`, `templates/main/recent_updated.html` | not assigned |
-| `feeds/tests.py` only checks that 1 + 1 = 2 | `feeds/tests.py` | WP6 |
 | The area check compares `m.bottom <= m.right` instead of `m.bottom <= x.lat` | `monitor/management/commands/send_all.py` line 27 | WP6 |
 | The tests set `TEMPLATE_DIRS` to empty for the whole test run | `crime/tests/__init__.py` lines 7-9, `monitor/tests.py` lines 134-136 | WP6 |
 | `/admin/` and `/sitemap.xml` give error 500 in Docker (`TemplateDoesNotExist`) | Docker image: Django's own templates are installed in `/usr/local/django/` instead of `site-packages/django/` | not assigned |

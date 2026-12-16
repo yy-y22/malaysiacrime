@@ -1,14 +1,10 @@
-from django.conf.urls.defaults import *
+from django.urls import path
 
-from feeders import *
+from .feeders import CommentedEntries, LatestEntries, UpdatedEntries
 
 
-feeds = {
-    'latest': LatestEntries,
-    'commented' : CommentedEntries,
-    'updated' : UpdatedEntries,
-}
-
-urlpatterns = patterns('',
-    url(r'(?P<url>.*).xml$', 'django.contrib.syndication.views.feed', {'feed_dict': feeds}, name='feeds-latest'),
-)
+urlpatterns = [
+    path('latest.xml', LatestEntries(), name='feeds-latest'),
+    path('commented.xml', CommentedEntries(), name='feeds-commented'),
+    path('updated.xml', UpdatedEntries(), name='feeds-updated'),
+]

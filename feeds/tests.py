@@ -3,11 +3,16 @@ from email.utils import parsedate
 from xml.etree import ElementTree
 
 from django.conf import settings
-from django.contrib.comments.models import Comment
 from django.contrib.contenttypes.models import ContentType
-from django.test import TestCase
+from django.test import TestCase, override_settings
+from django_comments.models import Comment
 
 from crime.models import Crime
+
+
+# Use the simple 404 page from monitor. The real 404.html does not work until
+# M4 and M7 are merged, so this can be removed after that.
+SIMPLE_404_PAGE = override_settings(TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': []}])
 
 
 class FeedTestCase(TestCase):
@@ -164,6 +169,7 @@ class FeedTestCase(TestCase):
         self.assertIn('Kuala Lumpur', description)
         self.assertIn('<strong>Important</strong>', description)
 
+    @SIMPLE_404_PAGE
     def test_unknown_feed_returns_not_found(self):
         self.assertEqual(self.client.get('/feeds/missing.xml').status_code, 404)
 
