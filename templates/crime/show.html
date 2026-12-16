@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block map_script %}
-    <script src="{% url main-icons-js %}" type="text/javascript"></script>
+    <script src="{% url 'main-icons-js' %}" type="text/javascript"></script>
     <script type="text/javascript">
         var map = null;
 
@@ -46,7 +46,7 @@
     <div class="details span-24 last">{{ crime.details|markdown:"safe" }}</div>
 
     <div class="update span-24 last">
-        <a href="{% url crime-update crime.id %}">Update this Crime Report</a>
+        <a href="{% url 'crime-update' crime.id %}">Update this Crime Report</a>
     </div>
 
     {% get_comment_list for crime as comments %}

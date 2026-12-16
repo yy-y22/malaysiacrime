@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% load comments %}
 
 {% block meta %}
@@ -7,13 +8,7 @@
 {% endblock %}
 
 {% block map_script %}
-    <script type="text/javascript">
-        // Compatibility shims for legacy icon definitions
-        function GIcon() {}
-        function GSize(w, h) { return [w, h]; }
-        function GPoint(x, y) { return [x, y]; }
-    </script>
-    <script src="{% url main-icons-js %}" type="text/javascript"></script>
+    <script src="{% url 'main-icons-js' %}" type="text/javascript"></script>
     <script type="text/javascript">
         var map = null;
 
@@ -32,25 +27,9 @@
             window.setTimeout(setupMarkers, 0);
         }
 
-        // Helper to convert legacy icon objects to Leaflet icon
-        function getLeafletIcon(icon) {
-            if (icon && icon.image) {
-                return L.icon({
-                    iconUrl: icon.image,
-                    shadowUrl: icon.shadow || undefined,
-                    iconSize: icon.iconSize || [39, 39],
-                    shadowSize: icon.shadowSize || [59, 39],
-                    iconAnchor: icon.iconAnchor || [20, 39],
-                    popupAnchor: icon.infoWindowAnchor || [0, -30]
-                });
-            }
-            return undefined;
-        }
-
-        // ----- create markers
+        // ----- create markers (icon is a Leaflet icon defined in icons.js)
         function createMarker(text, lat, lng, icon) {
-            var lIcon = getLeafletIcon(icon);
-            var marker = lIcon ? L.marker([lat, lng], {icon: lIcon}) : L.marker([lat, lng]);
+            var marker = L.marker([lat, lng], icon ? {icon: icon} : {});
             marker.bindPopup(text);
             return marker;
         }
@@ -68,7 +47,7 @@
                         + "// {{ comment_count }} comment{{ comment_count|pluralize }}"
                     {% endif %}
                     + "</span>",
-                    {{ crime.lat }}, {{ crime.lng }}, {{ crime.icon }}));
+                    {{ crime.lat }}, {{ crime.lng }}, {{ crime.icon|default:"G_DEFAULT_ICON" }}));
             {% endfor %}
         }
     </script>
@@ -111,7 +90,7 @@
 
     <div class="span-6 last" style="text-align: center">
         <a href="http://www.apptivitylab.com/released-apps/malaysia-crime/">
-            <img src="{{ MEDIA_URL }}images/iphone.jpg" alt="Malaysia Crime iPhone app" title="Malaysia Crime iPhone app"/>
+            <img src="{% static 'images/iphone.jpg' %}" alt="Malaysia Crime iPhone app" title="Malaysia Crime iPhone app"/>
         </a>
     </div>
 
