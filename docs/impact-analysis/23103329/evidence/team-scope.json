@@ -1,0 +1,14 @@
+{
+  "source": "User-supplied team roster plus published PR check; not explicit teammate confirmation",
+  "roster": {
+    "yun yu": "author removes crime report using edit password",
+    "malak": "approximate locations for privacy",
+    "anas": "modern Django URL routing; published PR16 additionally moderation",
+    "raiyan": "re-enable comments",
+    "arkana": "homepage 30-day window and pagination",
+    "wang zhe": "crime form latitude/longitude validation",
+    "gading": "local keyword search over headline/location/details"
+  },
+  "selected": "Pause/resume crime alerts while retaining subscription, UUID and monitored area",
+  "authorization": "User selected pause/resume and said: if it does not conflict with anyone, then it is free game."
+}

@@ -1,0 +1,198 @@
+{
+  "source": "Derived by the orchestrating assistant from actual stage2 response; subject to stage4 review and stage5 correction.",
+  "baseline": "3d58b3077520bdec4b0a13905119274adba012d1",
+  "rows": [
+    {
+      "id": "S1",
+      "path": "monitor/models.py",
+      "symbol": "Moniton",
+      "type": "data",
+      "level": "0",
+      "action": "modify"
+    },
+    {
+      "id": "S2",
+      "path": "monitor/views.py",
+      "symbol": "information",
+      "type": "call/data",
+      "level": "0",
+      "action": "modify"
+    },
+    {
+      "id": "S3",
+      "path": "monitor/management/commands/send_all.py",
+      "symbol": "Command.handle",
+      "type": "data",
+      "level": "0",
+      "action": "modify"
+    },
+    {
+      "id": "C01",
+      "path": "monitor/forms.py",
+      "symbol": "SubscribeForm.Meta",
+      "type": "data",
+      "level": "1",
+      "action": "modify"
+    },
+    {
+      "id": "C02",
+      "path": "templates/monitor/information.html",
+      "symbol": "production information",
+      "type": "data/configuration",
+      "level": "1",
+      "action": "modify"
+    },
+    {
+      "id": "C03",
+      "path": "monitor/templates/monitor/information.html",
+      "symbol": "app information",
+      "type": "data/configuration",
+      "level": "1",
+      "action": "modify"
+    },
+    {
+      "id": "C04",
+      "path": "monitor/tests.py",
+      "symbol": "MonitonTestCase",
+      "type": "call/data",
+      "level": "1",
+      "action": "modify"
+    },
+    {
+      "id": "C05",
+      "path": "monitor/tests.py",
+      "symbol": "AreaNotificationTestCase",
+      "type": "call/data",
+      "level": "1",
+      "action": "modify"
+    },
+    {
+      "id": "C06",
+      "path": "monitor/views.py",
+      "symbol": "subscribe",
+      "type": "call/data",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C07",
+      "path": "monitor/views.py",
+      "symbol": "unsubscribe",
+      "type": "call/data",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C08",
+      "path": "monitor/urls.py",
+      "symbol": "monitor-info binding",
+      "type": "configuration",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C09",
+      "path": "urls.py",
+      "symbol": "root monitor include",
+      "type": "configuration",
+      "level": "2",
+      "action": "retest"
+    },
+    {
+      "id": "C10",
+      "path": "monitor/fixtures/monitons.json",
+      "symbol": "serialized subscription",
+      "type": "data",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C11",
+      "path": "monitor/admin.py",
+      "symbol": "MonitonAdmin",
+      "type": "data",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C12",
+      "path": "templates/monitor/subscribe.html",
+      "symbol": "production subscribe",
+      "type": "data",
+      "level": "2",
+      "action": "retest"
+    },
+    {
+      "id": "C13",
+      "path": "monitor/templates/monitor/subscribe.html",
+      "symbol": "app subscribe",
+      "type": "data",
+      "level": "2",
+      "action": "retest"
+    },
+    {
+      "id": "C14",
+      "path": "monitor/templates/monitor/subscribe_email.txt",
+      "symbol": "subscription email links",
+      "type": "configuration",
+      "level": "2",
+      "action": "retest"
+    },
+    {
+      "id": "C15",
+      "path": "monitor/templates/monitor/notification_email.txt",
+      "symbol": "notification output",
+      "type": "data/configuration",
+      "level": "1",
+      "action": "retest"
+    },
+    {
+      "id": "C16",
+      "path": "settings_default.py",
+      "symbol": "configuration provider",
+      "type": "configuration",
+      "level": "provider",
+      "action": "retest"
+    },
+    {
+      "id": "C17",
+      "path": "Dockerfile",
+      "symbol": "startup provider",
+      "type": "configuration",
+      "level": "provider",
+      "action": "retest"
+    },
+    {
+      "id": "C18",
+      "path": "requirements.txt",
+      "symbol": "runtime dependency provider",
+      "type": "configuration",
+      "level": "provider",
+      "action": "retest"
+    },
+    {
+      "id": "N01",
+      "path": "monitor/migrations/__init__.py",
+      "symbol": "proposed package",
+      "type": "configuration",
+      "level": "proposed",
+      "action": "new"
+    },
+    {
+      "id": "N02",
+      "path": "monitor/migrations/0001_initial.py",
+      "symbol": "proposed baseline schema",
+      "type": "data",
+      "level": "proposed",
+      "action": "new"
+    },
+    {
+      "id": "N03",
+      "path": "monitor/migrations/0002_auto__add_field_moniton_is_active.py",
+      "symbol": "proposed state migration",
+      "type": "data",
+      "level": "proposed",
+      "action": "new"
+    }
+  ]
+}

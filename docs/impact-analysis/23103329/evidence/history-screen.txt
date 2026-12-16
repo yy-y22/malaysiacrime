@@ -1,0 +1,31 @@
+$ git show --format=short --stat ee2a749 308c353 5812aa2
+commit ee2a749343a9f913cc9f38b8bfdf4ee04b2659d1
+Author: Kegan Gan <kegan@kebook.local>
+
+    Updated Moniton with center lat lng. Updated the corresponding forms, tests, and fixtures.
+
+ monitor/fixtures/monitons.json | 6 ++++++
+ monitor/forms.py               | 8 ++++++++
+ monitor/models.py              | 2 ++
+ monitor/tests.py               | 2 ++
+ 4 files changed, 18 insertions(+)
+
+commit 308c3537ef3c62b032e7dfa13c26a46199d2fe7d
+Author: Kegan Gan <kegan@kebook.local>
+
+    Updated models and corresponding fixtures, tests.
+
+ monitor/fixtures/monitons.json | 24 ++++++++++++------------
+ monitor/models.py              | 12 ++++++------
+ monitor/tests.py               | 18 +++++++++---------
+ 3 files changed, 27 insertions(+), 27 deletions(-)
+
+commit 5812aa25085b88002a0c9e7b35e719438f000cfa
+Author: Kegan Gan <kegan@kebook.local>
+
+    Added area view, urls, and skeleton template.
+
+ monitor/templates/monitor/area.html |  6 ++++++
+ monitor/urls.py                     |  1 +
+ monitor/views.py                    | 14 ++++++++++++++
+ 3 files changed, 21 insertions(+)

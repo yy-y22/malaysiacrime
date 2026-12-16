@@ -1,0 +1,29 @@
+{
+  "report-preview.html": {
+    "images": [
+      {
+        "loaded": true,
+        "src": "evidence/static-analysis.png"
+      },
+      {
+        "loaded": true,
+        "src": "evidence/version-history.png"
+      },
+      {
+        "loaded": true,
+        "src": "graphs/baseline-dependencies.png"
+      },
+      {
+        "loaded": true,
+        "src": "graphs/ripple-impact.png"
+      }
+    ],
+    "tables": 5,
+    "overflow": false
+  },
+  "prompt-log-preview.html": {
+    "images": [],
+    "tables": 1,
+    "overflow": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "baseRefName": "master",
+  "headRefName": "assignment_anas",
+  "headRefOid": "2a90054f1b3f4128ea6cb4bf9ceb019c0e26dbd9",
+  "number": 16,
+  "state": "OPEN",
+  "title": "CR: New crime reports wait for admin approval before they are shown to the public",
+  "url": "https://github.com/yy-y22/malaysiacrime/pull/16",
+  "body_excerpt": "# CR: New crime reports wait for admin approval before they are shown to the public\r\n\r\n## A1. Describe and classify the CR\r\n\r\nNew crime reports should wait for an admin to approve them before they appear anywhere public: the home page, the Recent pages, the report page itself, the three RSS feeds, the sitemap and the Monitor alert emails. Until then the reporter sees a \"waiting for approval\" message. I wrote this CR myself, so it has no issue link.\r\n\r\nToday anyone can post a report without an account, and it goes live straight away (Figure 1). For a crime site that means a fake report, an insult or someone's personal details can be public before anyone checks it. After the change, a new report is only public once an admin ticks it as approved in the admin site, so users and subscribers will notice the difference.\r\n\r\nI classify it as perfective maintenance, which ISO/IEC 14764 describes as changing the software after delivery to give users an enhancement. The current behaviour is not a fault, because the site was built to publish reports straight away and it does that correctly. The environment has not changed either, so this is a new requirement from the site owner and not corrective or adaptive work.\r\n\r\n<img src=\"https://github.com/yy-y22/malaysiacrime/blob/assignment_anas/docs/impact-analysis/23108079/a1-report-goes-live.png?raw=true\" width=\"750\" alt=\"a1-report-goes-live\">\r\n\r\n*Figure 1: A test report I posted on the legacy app in Docker shows up on the home page straight after I submit it.*",
+  "captured_date": "2026-12-16",
+  "source_command": "gh pr view 16 --json number,title,state,baseRefName,headRefName,headRefOid,url,body",
+  "interpretation": "Proposed admin-approval CR targeting master; not merged behavior in the pinned baseline. No teammate agreement is claimed."
+}

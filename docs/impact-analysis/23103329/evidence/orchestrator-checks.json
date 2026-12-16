@@ -1,0 +1,18 @@
+{
+  "check_executed_by": "orchestrating assistant after stage3, not a student attestation",
+  "source_extracts_matching_baseline": 18,
+  "candidate_component_rows": 24,
+  "unique_files": 21,
+  "existing_edit_files": 7,
+  "new_proposed_files": 3,
+  "retest_only_files": 11,
+  "level_counts": {
+    "0": 3,
+    "1": 11,
+    "2": 4,
+    "provider": 3,
+    "proposed": 3
+  },
+  "confirmed_stage3_error": "The graph caption says 27 component nodes and 14 L1; its actual table has 24 component rows: 3 L0, 11 L1, 4 L2 and 6 provider/proposed rows. Do not conflate unique files (21) with component nodes (24).",
+  "source_reference_note": "Stage2 compared 16 source snapshots; Dockerfile and requirements snapshots were added before stage3. The orchestrating assistant has now verified all18 byte-for-byte."
+}

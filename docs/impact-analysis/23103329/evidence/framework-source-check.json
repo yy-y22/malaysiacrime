@@ -1,0 +1,35 @@
+{
+  "url": "https://raw.githubusercontent.com/django/django/1.3.1/django/forms/models.py",
+  "version": "Django1.3.1",
+  "sha256": "f88bc6906c6fbf3c230a31e0b02f11e1ddf53478f739c8084102315535625823",
+  "checks": [
+    {
+      "symbol_or_expression": "def fields_for_model(",
+      "lines": [
+        132
+      ]
+    },
+    {
+      "symbol_or_expression": "class ModelFormMetaclass(",
+      "lines": [
+        185
+      ]
+    },
+    {
+      "symbol_or_expression": "fields = fields_for_model(opts.model, opts.fields,",
+      "lines": [
+        204
+      ]
+    },
+    {
+      "symbol_or_expression": "if exclude and f.name in exclude:",
+      "lines": [
+        43,
+        117,
+        151
+      ]
+    }
+  ],
+  "finding": "ModelForm metaclass derives fields using model metadata and the Meta exclusion list. This is a source/framework check, not an AST-inferred resolved relationship.",
+  "executed_by": "assistant"
+}
