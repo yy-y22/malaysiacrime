@@ -1,0 +1,13 @@
+TOOL 2: Git history (raw git output follows)
+Baseline: 3d58b3077520bdec4b0a13905119274adba012d1
+$ git log -3 --format="%h %ad %s" --date=short --name-status BASELINE -- PATHS
+69088a2 2026-11-18 WP4: Move comment back to the moveend line in create page
+
+M	templates/crime/create.html
+75bb85f 2026-11-18 WP4: Start maps on page load after WP3 base.html change and remove duplicate Leaflet include
+
+M	templates/crime/create.html
+M	templates/crime/update.html
+d445373 2026-11-15 Merge pull request #2 from yy-y22/wp5-csrf-security
+Interpretation: 75bb85f changed both project-level map templates together.
+Co-change suggests a joint check; it does not prove a runtime dependency.

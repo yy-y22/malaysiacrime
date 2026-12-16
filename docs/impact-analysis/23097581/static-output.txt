@@ -1,0 +1,29 @@
+TOOL 1: Python standard-library AST (static source inspection)
+Baseline: 3d58b3077520bdec4b0a13905119274adba012d1
+No Django imports or application execution. Call names are syntactic.
+
+crime/forms.py:14 CrimeCreateForm.lat
+  forms.FloatField(widget=forms.HiddenInput())
+crime/forms.py:15 CrimeCreateForm.lng
+  forms.FloatField(widget=forms.HiddenInput())
+crime/forms.py:49 CrimeUpdateForm.lat
+  forms.FloatField(widget=forms.HiddenInput())
+crime/forms.py:50 CrimeUpdateForm.lng
+  forms.FloatField(widget=forms.HiddenInput())
+crime/models.py:15 Crime.lat
+  models.FloatField()
+crime/models.py:16 Crime.lng
+  models.FloatField()
+crime/views.py:37 create()
+  L42: form_class(request.POST)
+  L43: form.is_valid()
+  L44: form.save(commit=False)
+  L46: crime.save()
+  L49: form_class()
+crime/views.py:58 update()
+  L65: form_class(request.POST, instance=crime)
+  L66: form.is_valid()
+  L67: form.save()
+  L71: form_class(instance=crime)
+Interpretation: both forms declare hidden FloatFields with no range bounds;
+both public views check is_valid() before saving. This is not a runtime test.
