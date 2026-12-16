@@ -1,0 +1,159 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 84 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: feeds, humanize, main, messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, crime, django_comments, monitor, sessions, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying crime.0001_initial... OK
+  Applying sites.0001_initial... OK
+  Applying django_comments.0001_initial... OK
+  Applying django_comments.0002_update_user_email_field_length... OK
+  Applying django_comments.0003_add_submit_date_index... OK
+  Applying django_comments.0004_add_object_pk_is_removed_index... OK
+  Applying monitor.0001_initial... OK
+  Applying sessions.0001_initial... OK
+  Applying sites.0002_alter_domain_unique...test_create_view_uses_csrf_protection (crime.tests.create_tests.CreateTestCase.test_create_view_uses_csrf_protection) ... ok
+test_get_create (crime.tests.create_tests.CreateTestCase.test_get_create)
+Test accessing create page. ... ok
+test_post_create (crime.tests.create_tests.CreateTestCase.test_post_create)
+Test posting to create page. ... ok
+test_post_create_icon_invalid (crime.tests.create_tests.CreateTestCase.test_post_create_icon_invalid)
+Test creating with invalid icon string. ... ok
+test_post_create_password_not_match (crime.tests.create_tests.CreateTestCase.test_post_create_password_not_match)
+Test posting to create with password does not match. ... ok
+test_first_address_in_forwarded_list_is_used (crime.tests.forwarded_for_tests.ForwardedForTestCase.test_first_address_in_forwarded_list_is_used) ... ok
+test_invalid_forwarded_address_does_not_replace_remote_addr (crime.tests.forwarded_for_tests.ForwardedForTestCase.test_invalid_forwarded_address_does_not_replace_remote_addr) ... ok
+test_missing_forwarded_address_keeps_remote_addr (crime.tests.forwarded_for_tests.ForwardedForTestCase.test_missing_forwarded_address_keeps_remote_addr) ... ok
+test_valid_forwarded_address_is_used (crime.tests.forwarded_for_tests.ForwardedForTestCase.test_valid_forwarded_address_is_used) ... ok
+test_malformed_hash_is_rejected (crime.tests.password_tests.ReportPasswordTestCase.test_malformed_hash_is_rejected) ... ok
+test_password_hash_is_salted_and_verifiable (crime.tests.password_tests.ReportPasswordTestCase.test_password_hash_is_salted_and_verifiable) ... ok
+test_get_show_id (crime.tests.show_tests.ShowTestCase.test_get_show_id)
+Test accessing show id page which redirect to show title. ... ok
+test_get_show_title (crime.tests.show_tests.ShowTestCase.test_get_show_title)
+Test accessing show page via slug. ... ok
+test_get_update (crime.tests.update_tests.UpdateTestCase.test_get_update)
+Test accessing update page. ... ok
+test_post_update (crime.tests.update_tests.UpdateTestCase.test_post_update)
+Test post update page. ... ok
+test_post_update_icon_invalid (crime.tests.update_tests.UpdateTestCase.test_post_update_icon_invalid)
+Test post update with invalid icon. ... ok
+test_post_update_password_unmatch (crime.tests.update_tests.UpdateTestCase.test_post_update_password_unmatch)
+Test post update with unmatch password. ... ok
+test_import_preserves_references_credentials_and_timestamps (crime.test_data_layer.LegacyImportTests.test_import_preserves_references_credentials_and_timestamps) ... ok
+test_missing_destination_user_rolls_back_partial_import (crime.test_data_layer.LegacyImportTests.test_missing_destination_user_rolls_back_partial_import) ... ok
+test_report_slug_permalink_and_ipv6 (crime.test_data_layer.ModernModelTests.test_report_slug_permalink_and_ipv6) ... ok
+test_seed_comments_link_to_reports_under_modern_django (crime.test_data_layer.ModernModelTests.test_seed_comments_link_to_reports_under_modern_django) ... ok
+test_lists_10_most_recently_commented (main.tests.CommentedFeedTestCase.test_lists_10_most_recently_commented) ... ok
+test_no_comments (main.tests.CommentedFeedTestCase.test_no_comments) ... ok
+test_skips_missing_and_removed_crimes (main.tests.CommentedFeedTestCase.test_skips_missing_and_removed_crimes)
+Original code raised KeyError for the comment on a missing crime. ... ok
+test_empty_dataset_has_valid_first_page (main.tests.IndexPaginationTestCase.test_empty_dataset_has_valid_first_page) ... ok
+test_invalid_pages_return_404 (main.tests.IndexPaginationTestCase.test_invalid_pages_return_404) ... ok
+test_navigation_links (main.tests.IndexPaginationTestCase.test_navigation_links) ... ok
+test_pages_are_ordered_and_sized (main.tests.IndexPaginationTestCase.test_pages_are_ordered_and_sized) ... ok
+test_total_counts_only_browsable_reports (main.tests.IndexPaginationTestCase.test_total_counts_only_browsable_reports)
+45 active and 1 removed: the page must say 45, the number a user can browse. ... ok
+test_get_index (main.tests.MainTestCase.test_get_index)
+Test accessing index page. ... ok
+test_get_recent_commented (main.tests.MainTestCase.test_get_recent_commented)
+Test accessing most commented page. ... ok
+test_get_recent_updated (main.tests.MainTestCase.test_get_recent_updated)
+Test accessing most updated page. ... ok
+test_get_sitemap (main.tests.MainTestCase.test_get_sitemap)
+Test accessing sitemap.xml. ... ok
+test_201_commented_crimes_returns_latest_200 (main.tests.RecentCommentedTestCase.test_201_commented_crimes_returns_latest_200)
+Original code raised KeyError: it loaded 200 crimes but iterated all 201 ids. ... ok
+test_comment_on_missing_crime_is_skipped (main.tests.RecentCommentedTestCase.test_comment_on_missing_crime_is_skipped)
+Original code raised KeyError for a comment whose crime no longer exists. ... ok
+test_duplicate_comments_listed_once_by_latest_comment (main.tests.RecentCommentedTestCase.test_duplicate_comments_listed_once_by_latest_comment) ... ok
+test_exactly_200_commented_crimes (main.tests.RecentCommentedTestCase.test_exactly_200_commented_crimes) ... ok
+test_limit_counts_only_valid_crimes (main.tests.RecentCommentedTestCase.test_limit_counts_only_valid_crimes)
+The newest comments point at a missing and a removed crime; 200 valid ones still show. ... ok
+test_no_comments (main.tests.RecentCommentedTestCase.test_no_comments) ... ok
+test_non_numeric_object_pk_is_skipped (main.tests.RecentCommentedTestCase.test_non_numeric_object_pk_is_skipped)
+Original code raised ValueError from int('invalid-id'). ... ok
+test_only_latest_500_comments_are_considered (main.tests.RecentCommentedTestCase.test_only_latest_500_comments_are_considered) ... ok
+test_removed_crime_is_excluded (main.tests.RecentCommentedTestCase.test_removed_crime_is_excluded) ... ok
+test_area_with_negative_longitudes_sends_notification (monitor.tests.AreaNotificationTestCase.test_area_with_negative_longitudes_sends_notification) ... ok
+test_report_east_of_area_sends_no_notification (monitor.tests.AreaNotificationTestCase.test_report_east_of_area_sends_no_notification) ... ok
+test_report_inside_area_sends_notification (monitor.tests.AreaNotificationTestCase.test_report_inside_area_sends_notification) ... ok
+test_report_north_of_area_sends_no_notification (monitor.tests.AreaNotificationTestCase.test_report_north_of_area_sends_no_notification) ... ok
+test_report_on_east_boundary_sends_notification (monitor.tests.AreaNotificationTestCase.test_report_on_east_boundary_sends_notification) ... ok
+test_report_on_north_boundary_sends_notification (monitor.tests.AreaNotificationTestCase.test_report_on_north_boundary_sends_notification) ... ok
+test_report_on_south_boundary_sends_notification (monitor.tests.AreaNotificationTestCase.test_report_on_south_boundary_sends_notification) ... ok
+test_report_on_west_boundary_sends_notification (monitor.tests.AreaNotificationTestCase.test_report_on_west_boundary_sends_notification) ... ok
+test_report_south_of_area_sends_no_notification (monitor.tests.AreaNotificationTestCase.test_report_south_of_area_sends_no_notification) ... ok
+test_report_west_of_area_sends_no_notification (monitor.tests.AreaNotificationTestCase.test_report_west_of_area_sends_no_notification) ... ok
+test_get_information (monitor.tests.MonitonTestCase.test_get_information)
+Test showing the area of subscription. ... ok
+test_get_subscribe (monitor.tests.MonitonTestCase.test_get_subscribe)
+Test accessing subscribe page. ... ok
+test_get_unsubscribe (monitor.tests.MonitonTestCase.test_get_unsubscribe)
+Test getting an unsubscription. ... ok
+test_get_unsubscribe_uuid_invalid (monitor.tests.MonitonTestCase.test_get_unsubscribe_uuid_invalid)
+Test getting unsubscription with invalid uuid. ... ok
+test_notification (monitor.tests.MonitonTestCase.test_notification)
+Test the correctness of notifications. ... ok
+test_notification_none (monitor.tests.MonitonTestCase.test_notification_none)
+Test the correctness of notifications with no crimes in last 24 hours. ... ok
+test_post_subscribe (monitor.tests.MonitonTestCase.test_post_subscribe)
+Test subscribing to monitor. ... ok
+test_post_subscribe_email_invalid (monitor.tests.MonitonTestCase.test_post_subscribe_email_invalid)
+Test subscribing to monitor. ... ok
+test_post_unsubscribe (monitor.tests.MonitonTestCase.test_post_unsubscribe)
+Test unsubscription. ... ok
+test_post_unsubscribe_uuid_invalid (monitor.tests.MonitonTestCase.test_post_unsubscribe_uuid_invalid)
+Test unsubscription with invalid uuid. ... ok
+test_control_characters_are_removed (malaysiacrime.feeds.test_port.FeedPortTestCase.test_control_characters_are_removed)
+One bad character in a report should not break the feeds. ... ok
+test_feeds_are_the_same_as_the_old_app (malaysiacrime.feeds.test_port.FeedPortTestCase.test_feeds_are_the_same_as_the_old_app)
+The XML files in feeds/golden were saved from the old Django 1.3 app. ... ok
+test_wrong_addresses_give_404 (malaysiacrime.feeds.test_port.FeedPortTestCase.test_wrong_addresses_give_404)
+The old URL pattern accepted these two by mistake. ... ok
+test_html_is_removed (malaysiacrime.feeds.test_port.MarkdownFilterTestCase.test_html_is_removed) ... ok
+test_normal_markdown_works (malaysiacrime.feeds.test_port.MarkdownFilterTestCase.test_normal_markdown_works) ... ok
+test_safe_links_are_kept (malaysiacrime.feeds.test_port.MarkdownFilterTestCase.test_safe_links_are_kept) ... ok
+test_unsafe_links_are_emptied (malaysiacrime.feeds.test_port.MarkdownFilterTestCase.test_unsafe_links_are_emptied) ... ok
+test_commented_excludes_removed_reports (malaysiacrime.feeds.tests.FeedTestCase.test_commented_excludes_removed_reports) ... ok
+test_commented_feed_is_empty_without_comments (malaysiacrime.feeds.tests.FeedTestCase.test_commented_feed_is_empty_without_comments) ... ok
+test_commented_limits_results_to_ten_reports (malaysiacrime.feeds.tests.FeedTestCase.test_commented_limits_results_to_ten_reports) ... ok
+test_commented_orders_reports_and_removes_duplicates (malaysiacrime.feeds.tests.FeedTestCase.test_commented_orders_reports_and_removes_duplicates) ... ok
+test_feeds_are_valid_and_empty_without_reports (malaysiacrime.feeds.tests.FeedTestCase.test_feeds_are_valid_and_empty_without_reports) ... ok
+test_items_include_links_dates_authors_categories_and_coordinates (malaysiacrime.feeds.tests.FeedTestCase.test_items_include_links_dates_authors_categories_and_coordinates) ... ok
+test_latest_description_contains_location_and_formatted_details (malaysiacrime.feeds.tests.FeedTestCase.test_latest_description_contains_location_and_formatted_details) ... ok
+test_latest_excludes_removed_reports (malaysiacrime.feeds.tests.FeedTestCase.test_latest_excludes_removed_reports) ... ok
+test_latest_limits_results_to_fifty_reports (malaysiacrime.feeds.tests.FeedTestCase.test_latest_limits_results_to_fifty_reports) ... ok
+test_latest_orders_reports_by_creation_date (malaysiacrime.feeds.tests.FeedTestCase.test_latest_orders_reports_by_creation_date) ... ok
+test_titles_with_xml_characters_remain_valid (malaysiacrime.feeds.tests.FeedTestCase.test_titles_with_xml_characters_remain_valid) ... ok
+test_unknown_feed_returns_not_found (malaysiacrime.feeds.tests.FeedTestCase.test_unknown_feed_returns_not_found) ... ok
+test_updated_excludes_removed_reports (malaysiacrime.feeds.tests.FeedTestCase.test_updated_excludes_removed_reports) ... ok
+test_updated_limits_results_to_ten_reports (malaysiacrime.feeds.tests.FeedTestCase.test_updated_limits_results_to_ten_reports) ... ok
+test_updated_orders_reports_by_update_date (malaysiacrime.feeds.tests.FeedTestCase.test_updated_orders_reports_by_update_date) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 36.974s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

@@ -1,0 +1,15 @@
+Console email body from synthetic local subscription; delivery was not attempted.
+
+Thank you for subscribing to Malaysia Crime Monitor service.
+
+You can view your subscription information using the link below:
+http://www.malaysiacrime.com/monitor/info/c01b0f6cf8f311f1bd9759b908ee4bf8/
+
+You can, at anytime, unsubscribe using the link below:
+http://www.malaysiacrime.com/monitor/unsubscribe/c01b0f6cf8f311f1bd9759b908ee4bf8/
+
+cheers,
+Malaysia Crime
+
+http://www.malaysiacrime.com
+http://blog.malaysiacrime.com

@@ -1,0 +1,36 @@
+name: M8 integrated-port QA
+
+on:
+  push:
+    branches: [modernise, 'modernise-m8-*']
+  pull_request:
+    branches: [modernise]
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-ports:
+    name: Crime, data-layer and monitor checks (41-test baseline)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and verify the integrated applications
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SECRET_KEY="$(openssl rand -hex 32)"
+          docker compose build web
+          docker compose run --rm --no-deps -T web sh -ec '
+            python manage.py check
+            python manage.py makemigrations --check --dry-run
+            python manage.py test crime.tests crime.test_data_layer monitor.tests --noinput --verbosity=2
+          '
+
+      # Expand to crime.tests crime.test_data_layer main.tests monitor.tests feeds
+      # after M4, M5 and M7 merge. This job does not certify the full migration.
