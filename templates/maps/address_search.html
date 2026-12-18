@@ -1,0 +1,73 @@
+function setupAddressSearch(map, marker) {
+    var locationInput = document.getElementById("id_location");
+    var searchButton = document.getElementById("location-search-button");
+    var status = document.getElementById("location-search-status");
+    var apiKey = "{{ MAPTILER_API_KEY|escapejs }}";
+
+    async function searchAddress() {
+        var query = locationInput.value.trim();
+        if (!query) {
+            status.textContent = "Enter a location to search.";
+            locationInput.focus();
+            return;
+        }
+        if (!apiKey) {
+            status.textContent = "Address search is unavailable because the map key is not configured. You can still move the map manually.";
+            return;
+        }
+
+        searchButton.disabled = true;
+        status.textContent = "Searching for location...";
+
+        try {
+            var url = new URL(
+                "https://api.maptiler.com/geocoding/" + encodeURIComponent(query) + ".json"
+            );
+            url.searchParams.set("key", apiKey);
+            url.searchParams.set("country", "my");
+            url.searchParams.set("limit", "1");
+            url.searchParams.set(
+                "proximity",
+                map.getCenter().lng + "," + map.getCenter().lat
+            );
+
+            var response = await fetch(url.toString());
+            if (!response.ok) {
+                status.textContent = "Address search failed (HTTP " + response.status + "). Check the map key and try again.";
+                return;
+            }
+
+            var result = await response.json();
+            var feature = result.features && result.features[0];
+            if (!feature || !Array.isArray(feature.center) || feature.center.length < 2) {
+                status.textContent = "No matching location found. Try adding a city or state.";
+                return;
+            }
+
+            var longitude = Number(feature.center[0]);
+            var latitude = Number(feature.center[1]);
+            if (!Number.isFinite(latitude) || !Number.isFinite(longitude)
+                || latitude < -90 || latitude > 90
+                || longitude < -180 || longitude > 180) {
+                status.textContent = "The location service returned an invalid result. You can move the map manually.";
+                return;
+            }
+
+            marker.setLatLng([latitude, longitude]);
+            map.setView([latitude, longitude], Math.max(map.getZoom(), 15));
+            status.textContent = "Map moved to " + (feature.place_name || query) + ". Adjust the pin by dragging the map if needed.";
+        } catch (error) {
+            status.textContent = "Could not reach the location service. Check your internet connection and try again.";
+        } finally {
+            searchButton.disabled = false;
+        }
+    }
+
+    searchButton.addEventListener("click", searchAddress);
+    locationInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchAddress();
+        }
+    });
+}

@@ -63,7 +63,7 @@ You need Git and Docker Desktop with the Docker engine running.
 
 The container uses `settings_default.py` directly, applies Django migrations at startup, and uses the SQLite database `modernise.db`. This is kept separate from the legacy `dev.db` so the latter remains available as migration input. Both databases are local and ignored by Git.
 
-The maps use MapTiler raster tiles and OpenStreetMap attribution. The `MAPTILER_API_KEY` environment variable is required for map tiles; without it, the pages still load but no tile requests are made. MapTiler API keys are exposed to the browser by design, so restrict the key to the required website origins and follow the provider's plan and usage terms.
+The maps use MapTiler raster tiles and OpenStreetMap attribution. The `MAPTILER_API_KEY` environment variable enables both map tiles and address lookup on the report create/update forms; without it, the pages still load, but users must position the map manually. Address lookup is limited to Malaysia and runs only when the user clicks **Find on map** or presses Enter in the location field. MapTiler API keys are exposed to the browser by design, so restrict the key to the required website origins and follow the provider's plan and usage terms.
 
 ## Checks
 

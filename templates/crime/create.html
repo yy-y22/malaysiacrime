@@ -28,6 +28,8 @@
 
             {% include "maps/tile_layer.html" %}
 
+            {% include "maps/address_search.html" %}
+
             // pick the icon from the submitted form, or the default if it is not on the list
             var iconName = "{{ request.POST.icon }}";
             if (!ICONS.hasOwnProperty(iconName)) { iconName = "G_DEFAULT_ICON"; }
@@ -37,6 +39,7 @@
             document.getElementById("id_icon").value = iconName;
 
             setupHandler();
+            setupAddressSearch(map, marker);
         }
 
         // ----- setup event handler
@@ -91,7 +94,10 @@
         <div class="label span-4">Location :</div>
         <div class="field span-20 last">
             {% if form.location.errors %}<span class="errors">{{ form.location.errors|join:" // " }}</span><br />{% endif %}
-            {{ form.location }}<br /><em>What is the location of this crime? <strong>Eg. Jalan 9/1 Bandar Puteri, Puchong, Selangor</strong>.</em>
+            {{ form.location }}<br />
+            <button type="button" id="location-search-button">Find on map</button>
+            <span id="location-search-status" role="status" aria-live="polite"></span><br />
+            <em>What is the location of this crime? <strong>Eg. Jalan 9/1 Bandar Puteri, Puchong, Selangor</strong>. Search for an address or drag the map to adjust the pin.</em>
         </div>
 
         <div class="label span-4">&nbsp;</div>
