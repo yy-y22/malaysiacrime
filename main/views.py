@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from django.core.paginator import InvalidPage, Paginator
+from django.db.models import Q
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import render
 
@@ -57,5 +58,37 @@ def recent_commented(request, template_name='main/recent_commented.html'):
         'crimes': crimes,
         'crime_total': Crime.objects.count(),
         'now': datetime.now(),
+    }
+    return render(request, template_name, context)
+
+def search(request, template_name='main/search.html'):
+    """
+    Search active crime reports by headline, location, details, or author.
+    """
+    query = request.GET.get('q', '').strip()
+    crimes = []
+    page = None
+    crime_total = 0
+
+    if query:
+        results = Crime.objects.filter(is_removed=False).filter(
+            Q(headline__icontains=query)
+            | Q(location__icontains=query)
+            | Q(details__icontains=query)
+            | Q(author__icontains=query)
+        ).order_by('-created_at', '-id')
+        paginator = Paginator(results, 20)
+        try:
+            page = paginator.page(request.GET.get('page', 1))
+        except InvalidPage:
+            raise Http404
+        crimes = page.object_list
+        crime_total = paginator.count
+
+    context = {
+        'query': query,
+        'crimes': crimes,
+        'page': page,
+        'crime_total': crime_total,
     }
     return render(request, template_name, context)

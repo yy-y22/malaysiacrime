@@ -12,14 +12,42 @@
         <h2>Search Malaysia Crime</h2>
     </div>
 
-    <!-- Google Custom Search Element -->
-    <div id="cse" class="span-24 last" style="width:100%;">Loading</div>
-    <script src="http://www.google.com/jsapi" type="text/javascript"></script>
-    <script type="text/javascript">
-      google.load('search', '1');
-      google.setOnLoadCallback(function(){
-        var cse = new google.search.CustomSearchControl();
-        cse.enableAds('pub-4395278747027765');
-        cse.draw('cse');
-      }, true);
-    </script>{% endblock %}
+    <form action="{% url 'main-search' %}" method="get" class="span-24 last">
+        <label for="id_q">Search headlines, locations, report details, or authors:</label><br />
+        <input id="id_q" type="search" name="q" value="{{ query }}" maxlength="100" />
+        <button type="submit">Search</button>
+    </form>
+
+    {% if query %}
+        <div class="stats span-24 last">
+            Found <strong>{{ crime_total }}</strong> report{{ crime_total|pluralize }} for
+            <strong>{{ query }}</strong>.
+        </div>
+
+        {% for crime in crimes %}
+            <div class="linelist span-24 last">
+                <h2><a href="{{ crime.get_absolute_url }}">{{ crime.headline }}</a></h2>
+                <strong>{{ crime.date|date:"d M Y" }}</strong> at
+                <em>{{ crime.location }}</em>
+                reported by <strong>{{ crime.author }}</strong>
+                <p>{{ crime.details|truncatewords:30 }}</p>
+            </div>
+        {% empty %}
+            <p class="span-24 last">No reports matched your search. Try another word or place.</p>
+        {% endfor %}
+
+        {% if page and page.paginator.num_pages > 1 %}
+            <div class="pagination span-24 last">
+                {% if page.has_previous %}
+                    <a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">&laquo; Previous</a>
+                {% endif %}
+                Page {{ page.number }} of {{ page.paginator.num_pages }}
+                {% if page.has_next %}
+                    <a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next &raquo;</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <p class="span-24 last">Enter a word or place to search crime reports.</p>
+    {% endif %}
+{% endblock %}

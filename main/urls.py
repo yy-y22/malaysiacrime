@@ -15,7 +15,7 @@ urlpatterns = [
     path('', views.index, name='main-index'),
     path('recent/updated/', views.recent_updated, name='main-recent-updated'),
     path('recent/commented/', views.recent_commented, name='main-recent-commented'),
-    path('search/', TemplateView.as_view(template_name='main/search.html'), name='main-search'),
+    path('search/', views.search, name='main-search'),
 
     path('icons.js', TemplateView.as_view(template_name='main/icons.js', content_type='application/javascript'), name='main-icons-js'),
     path('robots.txt', TemplateView.as_view(template_name='main/robots.txt', content_type='text/plain')),

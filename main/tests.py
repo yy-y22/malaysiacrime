@@ -114,6 +114,63 @@ def make_crimes(count, prefix='crime', **fields):
         crimes.append(crime)
     return crimes
 
+
+class CrimeSearchTestCase(TestCase):
+    def setUp(self):
+        self.match = Crime.objects.create(
+            headline='Market Street Theft',
+            slug='market-street-theft',
+            date=datetime(2024, 1, 1),
+            location='Kuala Lumpur',
+            icon='G_DEFAULT_ICON',
+            lat=3.1,
+            lng=101.7,
+            zoom=10,
+            details='A bicycle was stolen near the station.',
+            author='Aina',
+            password='secret',
+        )
+        Crime.objects.create(
+            headline='Hidden report',
+            slug='hidden-report',
+            date=datetime(2024, 1, 2),
+            location='Kuala Lumpur',
+            icon='G_DEFAULT_ICON',
+            lat=3.1,
+            lng=101.7,
+            zoom=10,
+            details='A bicycle was stolen.',
+            author='Aina',
+            password='secret',
+            is_removed=True,
+        )
+
+    def test_search_matches_headline_location_details_and_author(self):
+        for query in ('market', 'KUALA', 'bicycle', 'aina'):
+            with self.subTest(query=query):
+                response = self.client.get('/search/', {'q': query})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    [crime.pk for crime in response.context['crimes']],
+                    [self.match.pk],
+                )
+                self.assertContains(response, self.match.headline)
+                self.assertNotContains(response, 'Hidden report')
+
+    def test_search_without_query_prompts_for_input(self):
+        response = self.client.get('/search/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Enter a word or place to search crime reports.')
+        self.assertEqual(list(response.context['crimes']), [])
+
+    def test_search_with_no_matches_shows_empty_state(self):
+        response = self.client.get('/search/', {'q': 'not found'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'No reports matched your search.')
+        self.assertEqual(response.context['crime_total'], 0)
+
 def comment_on(object_pk, minute):
     """Comment `minute` minutes after a fixed time; a larger minute is more recent."""
     return Comment.objects.create(
