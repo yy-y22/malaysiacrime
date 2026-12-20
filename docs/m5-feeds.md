@@ -39,7 +39,7 @@ With this test there are 7 new tests in `feeds/test_port.py`, so 22 in total. To
 docker compose run --rm --no-deps -T web python manage.py test feeds --noinput
 ```
 
-If the sample data changes, the XML files must be saved again. Start the old app from `master` with an empty database, load the two JSON files with `loaddata`, and download the three feeds. In `comments.json`, change `django_comments` to `comments` first, because the old app uses that name.
+If the sample data changes, the XML files must be saved again. Start the old app from commit `3d58b30` (the last legacy version, before `modernise` was merged into `master`) with an empty database, load the two JSON files with `loaddata`, and download the three feeds. In `comments.json`, change `django_comments` to `comments` first, because the old app uses that name.
 
 ## What works differently now
 
