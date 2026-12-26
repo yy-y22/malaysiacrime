@@ -22,22 +22,23 @@ These conventions are for the modernization work in WIF3005 Software Maintenance
 5. Request a review from a group member who did not make the change.
 6. Merge the pull request into `modernise` after approval. Do not merge `modernise` into `master` until the full migration is complete.
 
-M1 establishes the shared `modernise` branch and foundation. Coordinate changes to shared files such as settings, dependencies, Docker configuration, and root URLs with the M1 owner.
+Coordinate changes to shared files such as settings, dependencies, Docker configuration, and root URLs with the M1 owner.
 
 ## Changes and checks
 
 - The target runtime is Python 3.13 and Django 5.2 LTS.
 - Keep each pull request within its assigned work package. Coordinate app registration, URL routes, models, and migrations with the other package owners.
-- Before porting an application, check its documented behavior and tests in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- The pre-M1 baseline at commit `3d58b30` returned HTTP 200 on the home page and passed all 58 tests. Feature tests are expected to become runnable on `modernise` as their apps are ported.
-- For the M1 foundation, start the service using the [README](README.md) and run:
+- Before changing an application, check how it works in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- The legacy app at commit `3d58b30` passed 73 tests. The `modernise` branch has 110.
+- Start the service using the [README](README.md) and run the checks and all the tests:
 
   ```bash
   docker compose exec web python manage.py check
+  docker compose exec web python manage.py test crime.tests crime.test_data_layer main.tests monitor.tests feeds
   ```
 
 - When your change affects installation, running, or testing, update [README.md](README.md) in the same pull request. If it changes application interactions, update [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) too.
-- GitHub Actions do not run the test suite yet. Include the commands and actual results in your pull request description.
+- GitHub Actions runs the same tests on every push and pull request. Wait for it to pass before merging, and include the commands and actual results in your pull request description.
 
 ## Commits
 

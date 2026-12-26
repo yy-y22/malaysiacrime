@@ -6,9 +6,9 @@ Our group's repository, https://github.com/yy-y22/malaysiacrime, is a fork of [S
 
 ## Migration status
 
-The `master` branch preserves the legacy application. The `modernise` branch is the in-place migration to Python 3.13 and Django 5.2 LTS. M1 establishes the modern Django foundation; the crime, feed, and monitor features will be enabled as their work packages are ported.
+The `master` branch preserves the legacy application. The `modernise` branch is the in-place migration to Python 3.13 and Django 5.2 LTS. All four apps (`crime`, `main`, `feeds` and `monitor`), the comments and the templates now run on it. It has not been merged into `master` yet, and the site is not deployed on a public server.
 
-The pre-M1 baseline at commit `3d58b30` built and started in Docker, returned HTTP 200 on the home page, and passed all 58 tests. The legacy feature tests will be rerun as those apps are ported to the modern branch.
+Before the migration, the legacy app at commit `3d58b30` passed 73 tests in GitHub Actions. The modern branch has 110 tests: the ported legacy tests and new ones for the migrated features.
 
 ## Run the modernise branch with Docker
 
@@ -73,13 +73,27 @@ With the development server running, open a second terminal, set `SECRET_KEY` th
 docker compose exec web python manage.py check
 ```
 
-The crime and monitor data models are registered. Their public pages and routes are ported in later work packages. Run the M2 tests with `docker compose exec web python manage.py test crime.test_data_layer`.
+Run all the tests:
 
-The feeds work too (M5): `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. Run the M5 tests with `docker compose exec web python manage.py test feeds`. See [docs/m5-feeds.md](docs/m5-feeds.md) for what changed.
+```powershell
+docker compose exec web python manage.py test crime.tests crime.test_data_layer main.tests monitor.tests feeds
+```
 
-Visitors can comment on a crime report again. The form on each report page posts to `/comments/post/`, and the Commented tab (`/recent/commented/`) lists the reports with the newest comments. Run the comment tests with `docker compose exec web python manage.py test crime.tests.comment_tests`.
+It should end with `Ran 110 tests` and `OK`. GitHub Actions runs the same tests on every push and pull request.
+
+The RSS feeds are at `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. See [docs/m5-feeds.md](docs/m5-feeds.md) for what changed.
+
+Visitors can comment on a crime report. The form on each report page posts to `/comments/post/`, and the Commented tab (`/recent/commented/`) lists the reports with the newest comments.
 
 For a development database with no report records, load the sample reports and their linked comments with `docker compose exec web python manage.py loaddata main/fixtures/crimes.json main/fixtures/comments.json`.
+
+## Email
+
+By default, emails are printed in the server log and not sent. To send real emails, set `EMAIL_BACKEND` to `django.core.mail.backends.smtp.EmailBackend` and add Django's mail server settings.
+
+The links in the emails start with `APP_BASE_URL`, which is `http://127.0.0.1:8001` by default. Set it to the public address when the site is deployed.
+
+Send the area alerts for the last 24 hours with `docker compose exec web python manage.py send_all`. Nothing runs this command automatically yet.
 
 ## Import a legacy SQLite snapshot
 
@@ -92,16 +106,18 @@ docker compose exec web python manage.py import_legacy_data /malaysiacrime/dev.d
 
 The importer opens the source read-only and imports reports, area subscriptions, comments and comment flags in a single transaction. It preserves primary keys, timestamps, report slugs and subscription tokens. It preserves existing report password hashes and hashes pre-migration report passwords. The command refuses to write into a destination with domain records. If the old comments or flags reference user accounts, provision those accounts in the destination first with the same usernames. User credentials, sessions, and permission records are outside this import. Content types are matched by app label and model. Sites are matched or created by domain. If the imported site has a different primary key, set the container's `SITE_ID` to that key before testing comment display.
 
-Verify the reported counts, sample report permalinks and comment links on the migrated copy once their routes are available.
+A legacy report without a slug gets the slug `report-id-<id>`, because a report needs one to have an address.
+
+After the import, check the reported counts, some report pages and their comments.
 
 ## Project layout
 
 ```text
 malaysiacrime/
-├── crime/                 # Crime model and report pages (being ported)
-├── main/                  # Home page and report lists (being ported)
+├── crime/                 # Crime model and report pages
+├── main/                  # Home page, report lists and search
 ├── feeds/                 # GeoRSS feeds
-├── monitor/               # Area subscriptions (being ported)
+├── monitor/               # Area subscriptions and email alerts
 ├── templates/             # HTML templates
 ├── static/                # CSS, images and map icons
 ├── settings_default.py    # Modern Django settings
@@ -112,4 +128,4 @@ malaysiacrime/
 └── docker-compose.yml     # Development service on host port 8001
 ```
 
-For existing application structure and behavior, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branch, commit, and pull request conventions.
+For how the parts work together, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branch, commit, and pull request conventions.

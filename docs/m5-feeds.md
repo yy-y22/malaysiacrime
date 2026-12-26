@@ -39,7 +39,7 @@ With this test there are 7 new tests in `feeds/test_port.py`, so 22 in total. To
 docker compose run --rm --no-deps -T web python manage.py test feeds --noinput
 ```
 
-If the sample data changes, the XML files must be saved again. Start the old app from commit `3d58b30` (the last legacy version, before `modernise` was merged into `master`) with an empty database, load the two JSON files with `loaddata`, and download the three feeds. In `comments.json`, change `django_comments` to `comments` first, because the old app uses that name.
+If the sample data changes, the XML files must be saved again. Start the old app from commit `3d58b30` (the last legacy version) with an empty database, load the two JSON files with `loaddata`, and download the three feeds. In `comments.json`, change `django_comments` to `comments` first, because the old app uses that name.
 
 ## What works differently now
 
@@ -48,6 +48,6 @@ If the sample data changes, the XML files must be saved again. Start the old app
 - The old safe mode missed links that start with `javascript://`. Now they are removed too.
 - The old safe mode also removed some good links, such as Wikipedia links with `Help:Contents` in them. Now they are kept.
 
-## Known problem
+## Fixed after M5
 
-If a headline has only Chinese characters, for example, its slug is empty and the feeds give an error 500. The old app has the same problem. It should be fixed in `crime/models.py`, so we left it for M2 and M3.
+If a headline had only Chinese characters, for example, its slug was empty and the feeds gave an error 500. The old app has the same problem. `Crime.save()` in `crime/models.py` now always makes a slug, and the tests are in `crime/tests/slug_tests.py`.
