@@ -1,3 +1,5 @@
+import re
+
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.urls import reverse
@@ -25,11 +27,32 @@ class Crime(models.Model):
     updated_at     = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
-        self.slug = slugify(self.headline)
+        self.slug = self._unique_slug()
         update_fields = kwargs.get('update_fields')
         if update_fields is not None and 'headline' in update_fields:
             kwargs['update_fields'] = set(update_fields) | {'slug'}
         super().save(*args, **kwargs)
+
+    def _unique_slug(self):
+        """
+        Slug for the headline. Headlines without any Latin letters or numbers (for example
+        only Chinese characters) use 'report'. A number is added when the slug is taken.
+        """
+        base = slugify(self.headline) or 'report'
+        taken = set(
+            Crime.objects.exclude(pk=self.pk)
+            .filter(slug__startswith=base[:90])
+            .values_list('slug', flat=True)
+        )
+        # Keep the current address when it still fits the headline, so links do not break.
+        if self.slug not in taken and re.fullmatch(re.escape(base) + r'(-\d+)?', self.slug):
+            return self.slug
+        slug, number = base, 1
+        while slug in taken:
+            number += 1
+            suffix = f'-{number}'
+            slug = base[:100 - len(suffix)] + suffix
+        return slug
 
     def __str__(self):
         return self.headline

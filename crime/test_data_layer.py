@@ -69,7 +69,7 @@ class LegacyImportTests(TestCase):
                 INSERT INTO django_comment_flags VALUES (45, 77, 44, 'suggest removal', '2010-02-04 01:00:00');
             """)
             legacy.execute("""
-                INSERT INTO crime_crime SELECT 46, 'Another report', 'another-report', date, location,
+                INSERT INTO crime_crime SELECT 46, 'Another report', '', date, location,
                     icon, lat, lng, zoom, details, author, remote_address, ?, 1, created_at, updated_at
                 FROM crime_crime WHERE id = 42
             """, (self.existing_hash,))
@@ -88,6 +88,7 @@ class LegacyImportTests(TestCase):
         self.assertTrue(check_report_password("old-secret", crime.password))
         self.assertEqual(Crime.objects.get(pk=46).password, self.existing_hash)
         self.assertTrue(Crime.objects.get(pk=46).is_removed)
+        self.assertEqual(Crime.objects.get(pk=46).slug, "report-id-46")
         self.assertEqual(Moniton.objects.get(pk=43).uuid, "fixed-token")
         comment = Comment.objects.get(pk=44)
         self.assertEqual(comment.content_object, crime)

@@ -119,6 +119,8 @@ class Command(BaseCommand):
             record(
                 Crime, row, password=password, remote_address=remote_address or None,
                 is_removed=is_removed,
+                # The old app saved an empty slug for headlines without Latin letters.
+                slug=row["slug"] or f"report-id-{row['id']}",
             )
             report_count += 1
 
