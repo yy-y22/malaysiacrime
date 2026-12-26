@@ -29,7 +29,7 @@ Coordinate changes to shared files such as settings, dependencies, Docker config
 - The target runtime is Python 3.13 and Django 5.2 LTS.
 - Keep each pull request within its assigned work package. Coordinate app registration, URL routes, models, and migrations with the other package owners.
 - Before changing an application, check how it works in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- The legacy app at commit `3d58b30` passed 73 tests. The `modernise` branch has 110.
+- The legacy app at commit `3d58b30` passed 73 tests. The `modernise` branch has 117.
 - Start the service using the [README](README.md) and run the checks and all the tests:
 
   ```bash

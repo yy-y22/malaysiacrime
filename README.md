@@ -8,7 +8,7 @@ Our group's repository, https://github.com/yy-y22/malaysiacrime, is a fork of [S
 
 The `master` branch preserves the legacy application. The `modernise` branch is the in-place migration to Python 3.13 and Django 5.2 LTS. All four apps (`crime`, `main`, `feeds` and `monitor`), the comments and the templates now run on it. It has not been merged into `master` yet, and the site is not deployed on a public server.
 
-Before the migration, the legacy app at commit `3d58b30` passed 73 tests in GitHub Actions. The modern branch has 110 tests: the ported legacy tests and new ones for the migrated features.
+Before the migration, the legacy app at commit `3d58b30` passed 73 tests in GitHub Actions. The modern branch has 117 tests: the ported legacy tests and new ones for the migrated features.
 
 ## Run the modernise branch with Docker
 
@@ -79,7 +79,7 @@ Run all the tests:
 docker compose exec web python manage.py test crime.tests crime.test_data_layer main.tests monitor.tests feeds
 ```
 
-It should end with `Ran 110 tests` and `OK`. GitHub Actions runs the same tests on every push and pull request.
+It should end with `Ran 117 tests` and `OK`. GitHub Actions runs the same tests on every push and pull request.
 
 The RSS feeds are at `/feeds/latest.xml`, `/feeds/updated.xml` and `/feeds/commented.xml`. See [docs/m5-feeds.md](docs/m5-feeds.md) for what changed.
 
@@ -89,7 +89,7 @@ For a development database with no report records, load the sample reports and t
 
 ## Email
 
-By default, emails are printed in the server log and not sent. To send real emails, set `EMAIL_BACKEND` to `django.core.mail.backends.smtp.EmailBackend` and add Django's mail server settings.
+By default, emails are printed in the server log and not sent. To send real emails, change `EMAIL_BACKEND` in `settings_default.py` to `django.core.mail.backends.smtp.EmailBackend` and add Django's mail server settings (`EMAIL_HOST`, `EMAIL_PORT` and so on) there. Read the mail password from an environment variable, and pass that variable to the container in `docker-compose.yml`.
 
 The links in the emails start with `APP_BASE_URL`, which is `http://127.0.0.1:8001` by default. Set it to the public address when the site is deployed.
 
