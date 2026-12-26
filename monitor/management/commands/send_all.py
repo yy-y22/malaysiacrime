@@ -1,6 +1,7 @@
 import logging
 from datetime import datetime, timedelta
 
+from django.conf import settings
 from django.core.mail import send_mail
 from django.core.management.base import BaseCommand
 from django.template.loader import get_template
@@ -37,7 +38,8 @@ class Command(BaseCommand):
             if crimes:
                 try:
                     send_mail('[Malaysia Crime] Notification of Crimes',
-                        get_template('monitor/notification_email.txt').render({'uuid': m.uuid, 'crimes': crimes}),
+                        get_template('monitor/notification_email.txt').render({
+                            'uuid': m.uuid, 'crimes': crimes, 'base_url': settings.APP_BASE_URL}),
                         'noreply@malaysiacrime.com', [m.email])
                 except OSError as e:
                     logging.error(e)

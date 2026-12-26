@@ -1,5 +1,6 @@
 from uuid import uuid1
 
+from django.conf import settings
 from django.core.mail import send_mail
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
@@ -24,7 +25,8 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
             try:
                 send_mail(
                     'Malaysia Crime Monitor subscription',
-                    get_template('monitor/subscribe_email.txt').render({'uuid': moniton.uuid}),
+                    get_template('monitor/subscribe_email.txt').render({
+                        'uuid': moniton.uuid, 'base_url': settings.APP_BASE_URL}),
                     'noreply@malaysiacrime.com', [moniton.email])
             except OSError:
                 # OSError covers SMTPException and also a missing or unreachable mail server.

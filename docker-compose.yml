@@ -6,6 +6,7 @@ services:
     environment:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY before starting the service}
       SITE_ID: ${SITE_ID:-1}
+      APP_BASE_URL: ${APP_BASE_URL:-http://127.0.0.1:8001}
       MAPTILER_API_KEY: ${MAPTILER_API_KEY:-}
     volumes:
       - .:/malaysiacrime

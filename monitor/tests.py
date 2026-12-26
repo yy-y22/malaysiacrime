@@ -224,3 +224,27 @@ class AreaNotificationTestCase(TestCase):
         )
         self._notify_at(4.0, -102.0)
         self.assertEqual(len(mail.outbox), 1)
+
+
+@override_settings(APP_BASE_URL='https://crime.example.edu')
+class EmailLinkTestCase(TestCase):
+    """Links in emails must open the site that sent them, not the old domain."""
+    fixtures = ['monitor/fixtures/monitons.json', 'monitor/fixtures/crimes.json']
+
+    def _check(self, body, *paths):
+        self.assertNotIn('malaysiacrime.com', body)
+        for path in paths:
+            self.assertIn('https://crime.example.edu' + path, body)
+
+    def test_confirmation_email_links(self):
+        self.client.post('/monitor/subscribe/', {
+            'email': 'new@example.com', 'lat': 4, 'lng': 102,
+            'top': 5, 'bottom': 3, 'left': 101, 'right': 103, 'zoom': 9,
+        })
+        self._check(mail.outbox[0].body, '/monitor/info/', '/monitor/unsubscribe/')
+
+    def test_alert_email_links(self):
+        call_command('send_all', 2009, 1, 3, 0, 0, 0)
+        self.assertTrue(mail.outbox)
+        for message in mail.outbox:
+            self._check(message.body, '/crime/title/', '/monitor/info/', '/monitor/unsubscribe/')
