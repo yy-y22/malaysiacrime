@@ -5,7 +5,7 @@ graph TD
         cron["cron timer<br/>(once a day)"]
     end
 
-    maps["Leaflet + OpenStreetMap<br/>(map library and tiles)"]
+    maps["Leaflet + MapTiler<br/>(map library and tiles)"]
 
     subgraph L2[" "]
         h2["2. URL ROUTER<br/>reads the address,<br/>picks an app"]
@@ -14,7 +14,7 @@ graph TD
 
     subgraph L3[" "]
         h3["3. APPS<br/>Python code that<br/>builds each page"]
-        comments["comments<br/>(built into Django)"]
+        comments["comments<br/>(add-on package)"]
         main["main<br/>home page, lists"]
         feeds["feeds<br/>GeoRSS feeds"]
         crime["crime<br/>report, show, edit"]
@@ -33,7 +33,7 @@ graph TD
 
     subgraph L5[" "]
         h5["5. DATABASE<br/>the file that<br/>stores all data"]
-        db[("SQLite dev.db")]
+        db[("modernise.db")]
     end
 
     h1 ~~~ h2 ~~~ h3 ~~~ h4 ~~~ h5
