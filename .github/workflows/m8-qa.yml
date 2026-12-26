@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   integrated-ports:
-    name: Crime, data-layer and monitor checks (41-test baseline)
+    name: All application tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -29,8 +29,5 @@ jobs:
           docker compose run --rm --no-deps -T web sh -ec '
             python manage.py check
             python manage.py makemigrations --check --dry-run
-            python manage.py test crime.tests crime.test_data_layer monitor.tests --noinput --verbosity=2
+            python manage.py test crime.tests crime.test_data_layer main.tests monitor.tests feeds --noinput --verbosity=2
           '
-
-      # Expand to crime.tests crime.test_data_layer main.tests monitor.tests feeds
-      # after M4, M5 and M7 merge. This job does not certify the full migration.
