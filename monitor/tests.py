@@ -248,3 +248,9 @@ class EmailLinkTestCase(TestCase):
         self.assertTrue(mail.outbox)
         for message in mail.outbox:
             self._check(message.body, '/crime/title/', '/monitor/info/', '/monitor/unsubscribe/')
+
+    def test_alert_email_shows_special_characters(self):
+        Crime.objects.filter(pk=2).update(headline='Theft & "fraud"', location="Jalan O'Neil")
+        call_command('send_all', 2009, 1, 3, 0, 0, 0)
+        self.assertIn('Theft & "fraud"', mail.outbox[0].body)
+        self.assertIn("Jalan O'Neil", mail.outbox[0].body)

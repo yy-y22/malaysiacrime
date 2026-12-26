@@ -38,13 +38,17 @@ class Crime(models.Model):
         Slug for the headline. Headlines without any Latin letters or numbers (for example
         only Chinese characters) use 'report'. A number is added when the slug is taken.
         """
-        base = slugify(self.headline) or 'report'
+        # Keep the saved address when the headline did not change, so links do not break.
+        if self.slug and Crime.objects.filter(
+                pk=self.pk, slug=self.slug, headline=self.headline).exists():
+            return self.slug
+        base = slugify(self.headline)[:100] or 'report'
         taken = set(
             Crime.objects.exclude(pk=self.pk)
             .filter(slug__startswith=base[:90])
             .values_list('slug', flat=True)
         )
-        # Keep the current address when it still fits the headline, so links do not break.
+        # Also keep it when the new headline gives the same address.
         if self.slug not in taken and re.fullmatch(re.escape(base) + r'(-\d+)?', self.slug):
             return self.slug
         slug, number = base, 1

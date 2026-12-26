@@ -1,4 +1,4 @@
-Hi,
+{% autoescape off %}Hi,
 
 There are crimes reported in your monitored area.
 
@@ -21,3 +21,4 @@ You can view your subscription information using the link below:
 
 You can, at anytime, unsubscribe using the link below:
 {{ base_url }}{% url 'monitor-unsubscribe' uuid %}
+{% endautoescape %}

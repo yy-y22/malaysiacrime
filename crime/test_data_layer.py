@@ -104,6 +104,14 @@ class LegacyImportTests(TestCase):
             call_command("import_legacy_data", str(self.source))
         self.assertEqual(Crime.objects.count(), 2)
 
+    def test_import_avoids_an_address_that_is_already_used(self):
+        get_user_model().objects.create(username="member")
+        with closing(sqlite3.connect(self.source)) as legacy, legacy:
+            legacy.execute("UPDATE crime_crime SET slug = 'report-id-46' WHERE id = 42")
+        call_command("import_legacy_data", str(self.source), stdout=StringIO())
+        self.assertEqual(Crime.objects.get(pk=42).slug, "report-id-46")
+        self.assertEqual(Crime.objects.get(pk=46).slug, "report-id-46-x")
+
     def test_missing_destination_user_rolls_back_partial_import(self):
         with self.assertRaisesRegex(CommandError, "Missing destination user"):
             call_command("import_legacy_data", str(self.source))

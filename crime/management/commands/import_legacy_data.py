@@ -107,6 +107,9 @@ class Command(BaseCommand):
             )
             return site.pk
 
+        # The old app saved an empty slug for headlines without Latin letters.
+        used_slugs = {row["slug"] for row in rows(source, "crime_crime")}
+
         report_count = 0
         for row in rows(source, "crime_crime"):
             password = row["password"] or ""
@@ -115,12 +118,16 @@ class Command(BaseCommand):
                     raise CommandError(f"The edit password format for legacy report {row['id']} is unsupported.")
                 password = make_report_password(password)
             remote_address = row["remote_address"] if "remote_address" in row.keys() else None
+            slug = row["slug"]
+            if not slug:
+                slug = f"report-id-{row['id']}"
+                while slug in used_slugs:
+                    slug += "-x"
             is_removed = bool(row["is_removed"]) if "is_removed" in row.keys() else False
             record(
                 Crime, row, password=password, remote_address=remote_address or None,
                 is_removed=is_removed,
-                # The old app saved an empty slug for headlines without Latin letters.
-                slug=row["slug"] or f"report-id-{row['id']}",
+                slug=slug,
             )
             report_count += 1
 

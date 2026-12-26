@@ -5,7 +5,10 @@ def fill_empty_slugs(apps, schema_editor):
     """Reports saved with an empty slug have no address and break every list they are in."""
     Crime = apps.get_model('crime', 'Crime')
     for crime in Crime.objects.filter(slug=''):
-        Crime.objects.filter(pk=crime.pk).update(slug=f'report-id-{crime.pk}')
+        slug = f'report-id-{crime.pk}'
+        while Crime.objects.filter(slug=slug).exists():
+            slug += '-x'
+        Crime.objects.filter(pk=crime.pk).update(slug=slug)
 
 
 class Migration(migrations.Migration):

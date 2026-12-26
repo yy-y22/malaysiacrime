@@ -55,7 +55,7 @@ def update(request, id, form_class=CrimeUpdateForm, template_name='crime/update.
     """
     Update an existing crime report.
     """
-    crime = get_object_or_404(Crime, pk=id)
+    crime = get_object_or_404(Crime, pk=id, is_removed=False)
 
     if request.method == 'POST':
         form = form_class(request.POST, instance=crime)
